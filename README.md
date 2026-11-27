@@ -49,45 +49,17 @@ newer (on Windows from python.org, which includes tkinter), no other tools.
 
 The built images contain Ricoh firmware. Do not share them.
 
-## Build from source (developers)
+## For developers
 
-### What you need
-
-- Python 3.8+ (standard library only) for building the images
-- **K-3 II firmware 1.12** (`fwdc230b.bin`) and **K-1 firmware 2.51** (`fwdc228b.bin`) from Ricoh
-- Only for changing the patches: Linux (tested on Debian/Ubuntu under WSL2) and `./setup.sh`
-  (keystone, zig, unicorn, numpy; optionally pfwtool)
-
-### Build the images
-
-```bash
-cp /path/to/fwdc230b.bin firmware/
-mkdir -p build/k1 && cp /path/to/fwdc228b.bin build/k1/
-python3 tools/pfw_decrypt.py firmware/fwdc230b.bin build/fwdc230b_dec.bin
-python3 tools/k1_decompress.py build/k1/fwdc228b.bin build/k1/k1_dec.bin 6000
-
-# build one stage, compare with the pinned sha256, copy to flash/<folder>/fwdc230b.bin
-python3 tools/build_all.py --no-check --no-roundtrip --only 246 --install 246
-# or all stages (about 4 minutes)
-python3 tools/build_all.py --no-check --no-roundtrip
-```
-
-### Develop
-
-```bash
-./setup.sh
-# builder self tests (--check) plus all stages; the hppoll/hpdiag self tests need the intermediate
-# images of a previous full run, so run the plain build above once first
-PYTHONPATH=build/pytools:build/pylib python3 tools/build_all.py --no-roundtrip
-```
-
-The patch data that originates from Ricoh firmware (tone curves, K-1 look matrices) is not stored
-in this repository; it is read from your firmware files at build time and verified by sha256.
-If your build matches the pinned hash, you get exactly the image that was tested on a real body.
+The C sources of the mod code are in `tools/mod/`, `tools/c5/`, `tools/hp/`, `tools/fd3/` and `tools/eye2/`;
+`./setup.sh` installs the toolchain (zig, keystone, unicorn, numpy) to rebuild them. `tools/build_all.py`
+builds the stages and compares each image with its pinned sha256. The patch data that originates from
+Ricoh firmware (tone curves, K-1 look matrices) is not stored here; it is read from your firmware files
+at build time.
 
 ## Flash
 
-1. Copy `fwdc230b.bin` (from the installer output or `flash/<stage>/`) to the root of the card in slot 1.
+1. Copy `fwdc230b.bin` (from the installer output) to the root of the card in slot 1.
 2. Camera: MENU -> Setup -> Firmware Update (battery full!). Do not interrupt.
 3. To go back to stock, flash the official firmware 1.12 (`fwdc230b.bin`) the same way. The updater
    also accepts a lower version number, so no special rollback image is needed.
