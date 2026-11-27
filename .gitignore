@@ -1,0 +1,8 @@
+# Zwischenergebnisse, Datasets, Toolchain (regenerierbar bzw. zu gross)
+build/
+# Firmware-Images (Original + flash/-Stufen): nicht im Repo, Pruefsummen in flash/SHA256SUMS
+*.bin
+!.gitkeep
+__pycache__/
+# Original-Firmware (K-3 II und K-1) und alles daraus Gebaute nie einchecken
+firmware/*.bin
