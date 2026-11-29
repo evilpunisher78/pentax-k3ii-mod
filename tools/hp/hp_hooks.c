@@ -16,7 +16,17 @@
  * oeffnet/schliesst zusaetzlich pegelgesteuert. hp_tick_c entscheidet nur und liefert (op, Stufe) zurueck; den Aufruf
  * FUN_02316a4c(this, op, Stufe) macht die Huelle NACH der Rueckkehr von hp_tick_c (Stack am Aufruf = Hook-sp - 32, wie
  * beim Firmware-eigenen Aufruf FUN_0231857c -> FUN_02316eac -> FUN_02316a4c). Ohne -DHP_POLL entsteht bytegleich HPDC (1.76).
+ *
+ * Stufe 2.50 "hpfix" (notes/stage_hpfix.md, -DHP_FIX schliesst -DHP_POLL ein, Blob HPDC3 im selben Slot, Layout 3): die
+ * op-Huelle ruft VOR dem Senden hp_op_pre. Fuehrt FUN_02316a4c gerade op4 aus (0x10f == 4, f0 == 4), in MF und mit S1
+ * gehalten bzw. vor < 300 ms gehalten gesehen, setzt sie den Merker HP_PA_FLAG. Damit schliesst der Poll eine Halbdruck-Lupe
+ * auch dann, wenn kein Poll sie bei gehaltenem S1 gesehen hat (kurzer Tipp; CAVE10 oeffnet in der Steuer-Task) und das Up
+ * verloren ging. Ausserdem gibt hp_op_pre 0x10f/f0 vor dem Senden an hp_op_c weiter (op-Zaehlung). Ohne -DHP_FIX entstehen
+ * HPDC und HPDC2 bytegleich wie bisher.
  */
+#if defined(HP_FIX) && !defined(HP_POLL)
+#define HP_POLL 1
+#endif
 #include <stdint.h>
 #include "hp_layout.h"
 
@@ -216,12 +226,22 @@ void hp_down_c(uint32_t self, uint32_t key)
         return;
     if (key != 0) {
         inc(b + HP_DN_OTHER);
+#ifdef HP_FIX
+        WR32(b + HP_FX_S1OK, 0);                    /* andere Taste (z.B. OK) nach S1: Fenster zu, OK-Lupe setzt keinen Merker */
+#endif
         return;
     }
     hp_st s;
     hp_read(self, &s);
     uint32_t now = 0, mf = 0xFF, f3b = 0;
+#ifdef HP_FIX
+    if (otm_ms(&now)) {                             /* S1-Down am Handler: S1 "gehalten gesehen" (Fenster fuer hp_op_pre) */
+        WR32(b + HP_FX_S1T, now);
+        WR32(b + HP_FX_S1OK, 1);
+    }
+#else
     otm_ms(&now);
+#endif
     if (s.ok & HP_FL_CAM) {
         mf = fw_is_af(s.cam) & 0xFFu;
         f3b = fw_f3ba8(s.cam) != 0;
@@ -318,9 +338,16 @@ static int hp_run(uint32_t b, uint32_t off, int q, uint32_t now)
 
 /* Rueckgabe: 0 = nichts; sonst op (3 zu / 4 auf) in Bit 0..31 und die Lupenstufe in Bit 32..63 (r0 / r1 der Huelle).
  * mf/f3b/s2 kommen aus dem Diagnose-Teil (0xFF = dort nicht gelesen). */
+#ifdef HP_FIX
+#define HP_FX_GEN_P , uint32_t gen
+#define HP_FX_GEN_A , gen
+#else
+#define HP_FX_GEN_P
+#define HP_FX_GEN_A
+#endif
 __attribute__((noinline))
 static uint64_t hp_poll_act(uint32_t b, const hp_st *s, uint32_t s1, uint32_t mf, uint32_t f3b, uint32_t s2, uint32_t now,
-                            uint32_t have_now, uint32_t tot)
+                            uint32_t have_now, uint32_t tot HP_FX_GEN_P)
 {
     int all = (s->ok & HP_ALL) == HP_ALL;
     int open4 = (s->ok & HP_FL_THIS) && s->f0 == 4;
@@ -331,6 +358,10 @@ static uint64_t hp_poll_act(uint32_t b, const hp_st *s, uint32_t s1, uint32_t mf
         mf = fw_is_af(s->cam) & 0xFFu;              /* nur wenn gebraucht (Merker setzen / Schliessen pruefen) */
     if (open4 && all && s1 && mf == 0)
         flag = 1;
+#ifdef HP_FIX
+    if (RD32(b + HP_FX_SET) != gen)                 /* op-Hook (andere Task) hat den Merker nach dem Schnappschuss s gesetzt: */
+        flag = 1;                                   /* nicht mit dem veralteten f0 ueberschreiben */
+#endif
     WR32(b + HP_PA_FLAG, flag);
     if (!s1) {                                      /* S1 los: neue Oeffnen-Versuche erlaubt */
         WR32(b + HP_PA_TRIES, 0);
@@ -438,6 +469,13 @@ HP_TICK_RET hp_tick_c(uint32_t self)
 
     uint32_t s1 = fw_ison(0, 0) != 0;
     uint32_t prev = RD32(b + HP_PL_STATE);
+#ifdef HP_FIX
+    if (s1 && RD32(b + HP_TK_HAVE) == 1u) {         /* Poll sieht S1 gehalten (Uhr gueltig): Zeitpunkt fuer hp_op_pre */
+        WR32(b + HP_FX_S1T, now);
+        WR32(b + HP_FX_S1OK, 1);
+    }
+    uint32_t gen = RD32(b + HP_FX_SET);             /* vor dem Schnappschuss: Merker-Setzen des op-Hooks erkennen */
+#endif
     hp_st s;
     hp_read(self, &s);
     if (s1)
@@ -466,6 +504,9 @@ HP_TICK_RET hp_tick_c(uint32_t self)
         hp_ev(b, HP_RING_PL, HP_N_PL, HP_PL_SEQ, now, 'p', 'a' + obs, &s, hp_w5(&s, mf, s1, s2, f3b),
               RD32(b + HP_TK_TOTAL));
     }
+#ifndef HP_FIX
+    /* Analyse "S1 gehalten, MF, f0==1" (1.76, Vorarbeit fuer den Poll). Entfaellt in 2.50 aus Platzgruenden: der Poll oeffnet
+     * selbst (Ereignis 'A'), die Felder HP_PL_RUN..HP_PL_STOBS bleiben 0. */
     uint32_t run = 0;
     if (s1 && (s.ok & HP_ALL) == HP_ALL && s.f0 == 1 && mf == 0) {
         run = RD32(b + HP_PL_RUN);
@@ -484,21 +525,66 @@ HP_TICK_RET hp_tick_c(uint32_t self)
             WR32(b + HP_PL_STMAX, run);
     }
     WR32(b + HP_PL_RUN, run);
+#endif
     WR32(b + HP_PL_STATE, s1);
 #ifdef HP_POLL
-    return hp_poll_act(b, &s, s1, mf, f3b, s2, now, RD32(b + HP_TK_HAVE) == 1u, RD32(b + HP_TK_TOTAL));
+    return hp_poll_act(b, &s, s1, mf, f3b, s2, now, RD32(b + HP_TK_HAVE) == 1u, RD32(b + HP_TK_TOTAL) HP_FX_GEN_A);
 #endif
 }
 
+#ifdef HP_FIX
+/* ---- Stufe 2.50: FUN_02316a4c @0x02316E44 VOR dem Senden, r0 = this. Alle Aufrufer von FUN_02316a4c sind Methoden des
+ * LV-Screens (UI-Task bzw. Steuer-Task); FUN_02316a4c ruft fw_is_af selbst (0x02316B38) vor dieser Stelle, isOn rufen beide
+ * Tasks selbst. Gehandelt wird trotzdem nur bei op4 mit f0 == 4 (sonst nur Schnappschuss, kein Getter, kein Block-Zugriff).
+ * Rueckgabe: 0x10f | f0 << 8 | 1 << 16 (Schnappschuss gueltig) | Merker-Art << 24 (0xFF nicht geprueft, 0 geprueft und nicht
+ * gesetzt, 1 gesetzt: S1 gehalten, 2 gesetzt: S1 vor < HP_FX_WIN_MS gesehen). 0 = this ungueltig. */
+uint32_t hp_op_pre(uint32_t self)
+{
+    if (!ptr_ok(self, 0x170))
+        return 0;
+    uint32_t b10f = RD8(self + 0x10f), f0 = RD8(self + 0xf0), kind = 0xFFu;
+    if (b10f == 4u && f0 == 4u) {
+        uint32_t b = hp_get(0), cam = RD32(self + 0xb4);
+        if (b && ptr_ok(cam, 0x40) && fw_is_af(cam) == 0) {
+            uint32_t now = 0;
+            kind = 0;
+            if (fw_ison(0, 0) != 0)
+                kind = 1;
+            else if (RD32(b + HP_FX_S1OK) == 1u && otm_ms(&now) && now - RD32(b + HP_FX_S1T) < HP_FX_WIN_MS)
+                kind = 2;
+            if (kind) {
+                WR32(b + HP_PA_FLAG, 1);
+                WR32(b + HP_FX_SET, RD32(b + HP_FX_SET) + 1u);
+                if (kind == 2)
+                    inc(b + HP_FX_SETWIN);
+            }
+        }
+    }
+    return b10f | f0 << 8 | 1u << 16 | kind << 24;
+}
+#define HP_OP_PRE_P , uint32_t pre
+#else
+#define HP_OP_PRE_P
+#endif
+
 /* ---- FUN_02316a4c @0x02316E44: r0 = this, r1 = Rueckgabe FUN_026df03c (0 = nicht gesendet), r2 = ctrl+8 vorher ----
- * Legt den Block nicht an und ruft keine Getter (Aufrufer von FUN_02316a4c sind vielfaeltig). */
-void hp_op_c(uint32_t self, uint32_t rc, uint32_t c8pre)
+ * Legt den Block nicht an und ruft keine Getter (Aufrufer von FUN_02316a4c sind vielfaeltig).
+ * 2.50: r3 = Schnappschuss aus hp_op_pre (0x10f/f0 vor dem Senden; nach dem Senden kann eine andere Task sie geaendert haben). */
+void hp_op_c(uint32_t self, uint32_t rc, uint32_t c8pre HP_OP_PRE_P)
 {
     uint32_t b = hp_get(0);
     if (!b)
         return;
     hp_st s;
     hp_read(self, &s);
+#ifdef HP_FIX
+    uint32_t w5 = hp_w5(&s, 0xFF, 0xFF, 0xFF, 0);
+    if (pre & 0x10000u) {
+        s.b10f = pre & 0xFFu;
+        s.f0 = (pre >> 8) & 0xFFu;
+        w5 = (w5 & ~0xFF00u) | (pre >> 24) << 8;    /* Spalte S1 im op-Ring: Merker-Art aus hp_op_pre */
+    }
+#endif
     uint32_t now = 0;
     otm_ms(&now);
     uint32_t op = s.b10f & 15u;
@@ -511,7 +597,10 @@ void hp_op_c(uint32_t self, uint32_t rc, uint32_t c8pre)
         inc(b + HP_OP_NS + 4u * op);
         inc(b + ((c8pre & 0xFFu) == 0 ? HP_OP_NS_C80 : HP_OP_NS_C8X));
     }
-    hp_ev(b, HP_RING_OP, HP_N_OP, HP_OP_SEQ, now, 'O', rc != 0 ? '1' : '0', &s, hp_w5(&s, 0xFF, 0xFF, 0xFF, 0),
+#ifndef HP_FIX
+    uint32_t w5 = hp_w5(&s, 0xFF, 0xFF, 0xFF, 0);
+#endif
+    hp_ev(b, HP_RING_OP, HP_N_OP, HP_OP_SEQ, now, 'O', rc != 0 ? '1' : '0', &s, w5,
           (s.b10f & 0xFFu) | (c8pre & 0xFFu) << 8 | (rc != 0 ? 1u : 0u) << 16 | (rc & 0xFFu) << 24);
 }
 
@@ -572,6 +661,27 @@ __asm__(".section .text.hpd_entry,\"ax\",%progbits\n"
         "    pop   {r0, r1, r2, r3, ip, lr}\n"
         "    b     fw_da5e4\n"              /* Original-Ziel, kehrt nach 0x0231858C zurueck */
 #endif
+#ifdef HP_FIX
+        "hpd_v_op:\n"                       /* r0 = ctrl, r1 = Befehl, r4 = this; 2.50: hp_op_pre VOR dem Senden */
+        "    push  {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}\n"   /* 40 B: Stack bleibt 8-Byte-ausgerichtet */
+        "    mrs   r7, apsr\n"
+        "    ldrb  r5, [r0, #8]\n"          /* ctrl+8 vor dem Senden */
+        "    mov   r0, r4\n"
+        "    bl    hp_op_pre\n"             /* Merker setzen, Schnappschuss 0x10f/f0 */
+        "    mov   r6, r0\n"
+        "    msr   apsr_nzcvq, r7\n"        /* Flags wie am Hook */
+        "    ldm   sp, {r0, r1, r2, r3}\n"  /* Argumente des Originalaufrufs */
+        "    bl    fw_df03c\n"
+        "    mov   r8, r0\n"
+        "    mov   r1, r0\n"
+        "    mov   r0, r4\n"
+        "    mov   r2, r5\n"
+        "    mov   r3, r6\n"
+        "    bl    hp_op_c\n"
+        "    mov   r0, r8\n"
+        "    add   sp, sp, #16\n"
+        "    pop   {r4, r5, r6, r7, r8, pc}\n"
+#else
         "hpd_v_op:\n"                       /* r0 = ctrl, r1 = Befehl, r4 = this */
         "    push  {r4, r5, r6, lr}\n"
         "    ldrb  r5, [r0, #8]\n"          /* ctrl+8 vor dem Senden (liest FUN_026de858 gleich danach ebenso) */
@@ -583,4 +693,5 @@ __asm__(".section .text.hpd_entry,\"ax\",%progbits\n"
         "    bl    hp_op_c\n"
         "    mov   r0, r6\n"
         "    pop   {r4, r5, r6, pc}\n"
+#endif
         ".text\n");

@@ -110,7 +110,7 @@
 #define HP_PA_CLIM    0x2B0u    /* Schliessen faellig, Versuchsgrenze erreicht (einmal je Loslassen) */
 #define HP_PA_OFAIL   0x2B4u    /* nach op4 war f0 != 4 */
 #define HP_PA_CFAIL   0x2B8u    /* nach op3 war f0 == 4 */
-#define HP_PA_FLAG    0x2BCu    /* Merker "S1-Lupe": 1 = Poll sah f0==4, S1 gehalten, MF (oder Poll hat selbst geoeffnet) */
+#define HP_PA_FLAG    0x2BCu    /* Merker "S1-Lupe": 1 = Poll sah f0==4, S1 gehalten, MF (oder Poll hat selbst geoeffnet; 2.50: op-Hook) */
 #define HP_PA_OQN     0x2C0u    /* Oeffnen: Polls in Folge mit erfuellter Bedingung; +4 Zeit des ersten, +8 des letzten */
 #define HP_PA_OQT0    0x2C4u
 #define HP_PA_OQT1    0x2C8u
@@ -125,7 +125,18 @@
 #define HP_PA_LASTOP  0x2ECu    /* letzte Poll-Aktion: 0 keine, 3 zu, 4 auf */
 /* Zusaetzliche Eintraege im Poll-Ring (Art / Gate): 'A' Poll oeffnet ('1','2' = Versuch), 'Z' Poll schliesst ('1','2'),
  * 'B' gebremst ('o' Oeffnen / 'c' Schliessen), 'L' Versuchsgrenze ('o' / 'c') */
-#ifdef HP_POLL
+/* ---- Stufe 2.50 "hpfix" (notes/stage_hpfix.md, Blob HPDC3, nur mit -DHP_FIX, das -DHP_POLL einschliesst): der op-Hook setzt
+ * den Merker HP_PA_FLAG schon VOR dem Senden, wenn FUN_02316a4c op4 in MF bei gehaltenem (oder vor < HP_FX_WIN_MS gehaltenem)
+ * S1 ausfuehrt. Layoutnummer 3; neue Felder im letzten freien Stueck +0x2F0..0x2FF. */
+#define HP_LAYOUT3    3u
+#define HP_FX_WIN_MS  300u      /* S1 gilt als "gerade noch gehalten", wenn zuletzt vor weniger als so vielen ms gesehen */
+#define HP_FX_S1T     0x2F0u    /* otm ms, zu dem S1 zuletzt gehalten gesehen wurde (Poll mit S1, Down-Hook Taste 0) */
+#define HP_FX_S1OK    0x2F4u    /* 1 = HP_FX_S1T gueltig; 0 nach dem Down einer anderen Taste */
+#define HP_FX_SET     0x2F8u    /* op-Hook hat den Merker gesetzt (laeuft ueber, dient dem Poll als Generationszaehler) */
+#define HP_FX_SETWIN  0x2FCu    /* davon nur ueber das Zeitfenster (isOn(S1) war schon los) */
+#if defined(HP_FIX)
+#define HP_LAYOUT_CUR HP_LAYOUT3
+#elif defined(HP_POLL)
 #define HP_LAYOUT_CUR HP_LAYOUT2
 #else
 #define HP_LAYOUT_CUR HP_LAYOUT

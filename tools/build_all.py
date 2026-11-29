@@ -1280,5 +1280,48 @@ def main():
         sys.stdout = old
     return 1
 
+
+# Stufe 2.50 "hpfix" (tools/cave/build_stage_hpfix.py, notes/stage_hpfix.md): 2.46 mit HPDC3 statt HPDC2 (Merker "S1-Lupe" im
+# op-Hook, op-Zaehlung vor dem Senden). Kein Rollback-Image (Rueckweg = Original 1.12).
+_L250 = ["HPDC3" if k == "HPDC2" else k for k in STAGES["246"][2].replace(ver(246), ver(250)).split(",")]
+assert _L250.count("HPDC3") == 1 and "HPDC2" not in _L250
+STAGES["250"] = ("250_hpfix", "s250", ",".join(_L250),
+                 "47e5b4e7d1fe89be367820927390096731981933a7485dc2d8fa6e5a7323fded")
+
+# Builder-Abgleich build_stage_hpfix.py --check (Stufe 2.50) vor dem Lauf.
+_main_250 = main
+
+
+def main():
+    if "--no-check" in sys.argv:
+        return _main_250()
+    env = dict(os.environ, PYTHONPATH=f"{ROOT / 'build/pytools'}:{ROOT / 'build/pylib'}")
+    r = subprocess.run([sys.executable, str(ROOT / "tools/cave/build_stage_hpfix.py"), "--check"], capture_output=True,
+                       text=True, env=env)
+    ok = r.returncode == 0 and "MISMATCH" not in r.stdout
+    print(f"[{'OK ' if ok else 'BAD'}] --check build_stage_hpfix.py: {r.stdout.count(' OK')} OK" +
+          ("" if ok else f" | {r.stdout}{r.stderr}"), flush=True)
+    if ok:
+        return _main_250()
+
+    class _Filter:
+        def __init__(self, s):
+            self.s = s
+
+        def write(self, t):
+            return self.s.write(t.replace("ALLES GRUEN", "1 Builder-Abgleich fehlerhaft (2.50)"))
+
+        def flush(self):
+            self.s.flush()
+    old, sys.stdout = sys.stdout, _Filter(sys.stdout)
+    try:
+        _main_250()
+    finally:
+        sys.stdout = old
+    return 1
+# --- Ende Stufe 2.50 "hpfix" ---
+
+
+
 if __name__ == "__main__":
     raise SystemExit(main())

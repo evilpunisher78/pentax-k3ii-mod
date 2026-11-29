@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """
 read_hpdg.py — Auswerter fuer HPDGnnnn.TXT (Stufe 1.76, Halbdruck-Diagnose; notes/stage_hpdiag.md) und Stufe 1.80
-(Layout 2: zusaetzlich Poll-Aktion, notes/stage_hppoll.md). Liest beide Formate.
+(Layout 2: zusaetzlich Poll-Aktion, notes/stage_hppoll.md). Liest beide Formate. Ab Stufe 2.50 (Layout 3, Merker aus dem
+op-Hook) gibt es keine Datei mehr; dann liest --block einen Speicherabzug des Blocks (0x1700 B ab [lvs+0x83B0], binaer oder
+als Hexdump mit Zeilen "oooo: xx xx ...").
 
-  python3 tools/hp/read_hpdg.py HPDG0001.TXT [HPDG0002.TXT ...] [--ring N] [--raw]
+  python3 tools/hp/read_hpdg.py HPDG0001.TXT [HPDG0002.TXT ...] [--ring N]
+  python3 tools/hp/read_hpdg.py --block abzug.bin [--ring N]
 
 Gibt je Datei eine Klartext-Zusammenfassung aus: Zaehler, Gate-Histogramm der S1-Downs, Takt der Periodik
 FUN_0231857c, Poll-Flanken gegen Down/Up, "haette der pegelgesteuerte Fix geoeffnet", op-Sendeergebnis und die
@@ -39,6 +42,9 @@ HP_PA_OPEN, HP_PA_CLOSE, HP_PA_BRAKE, HP_PA_OLIM, HP_PA_CLIM, HP_PA_OFAIL, HP_PA
     0x2A0, 0x2A4, 0x2A8, 0x2AC, 0x2B0, 0x2B4, 0x2B8, 0x2BC
 HP_PA_OQN, HP_PA_OQT0, HP_PA_OQT1, HP_PA_CQN, HP_PA_CQT0, HP_PA_CQT1 = 0x2C0, 0x2C4, 0x2C8, 0x2CC, 0x2D0, 0x2D4
 HP_PA_TRIES, HP_PA_CTRIES, HP_PA_LATCH, HP_PA_LASTT, HP_PA_HAVE, HP_PA_LASTOP = 0x2D8, 0x2DC, 0x2E0, 0x2E4, 0x2E8, 0x2EC
+# Stufe 2.50 (Layout 3): Merker im op-Hook, letztes freies Stueck +0x2F0..0x2FF
+HP_LAYOUT3, HP_FX_WIN_MS = 3, 300
+HP_FX_S1T, HP_FX_S1OK, HP_FX_SET, HP_FX_SETWIN = 0x2F0, 0x2F4, 0x2F8, 0x2FC
 # Felder des Blocks als (Offset, Anzahl Worte) — der Builder prueft, dass sich nichts ueberlappt
 FIELDS = {"HDR": (0, 6), "DN_TOTAL": (HP_DN_TOTAL, 1), "DN_MF": (HP_DN_MF, 1), "DN_AF": (HP_DN_AF, 1), "DN_SEQ": (HP_DN_SEQ, 1),
           "DN_LAST": (HP_DN_LAST, 1), "DN_OTHER": (HP_DN_OTHER, 1), "DN_NOSNAP": (HP_DN_NOSNAP, 1), "DN_GATE": (HP_DN_GATE, 16),
@@ -57,6 +63,7 @@ FIELDS = {"HDR": (0, 6), "DN_TOTAL": (HP_DN_TOTAL, 1), "DN_MF": (HP_DN_MF, 1), "
           "PA_CLIM": (HP_PA_CLIM, 1), "PA_OFAIL": (HP_PA_OFAIL, 1), "PA_CFAIL": (HP_PA_CFAIL, 1), "PA_FLAG": (HP_PA_FLAG, 1),
           "PA_OQ": (HP_PA_OQN, 3), "PA_CQ": (HP_PA_CQN, 3), "PA_TRIES": (HP_PA_TRIES, 1), "PA_CTRIES": (HP_PA_CTRIES, 1),
           "PA_LATCH": (HP_PA_LATCH, 1), "PA_LASTT": (HP_PA_LASTT, 1), "PA_HAVE": (HP_PA_HAVE, 1), "PA_LASTOP": (HP_PA_LASTOP, 1),
+          "FX_S1T": (HP_FX_S1T, 1), "FX_S1OK": (HP_FX_S1OK, 1), "FX_SET": (HP_FX_SET, 1), "FX_SETWIN": (HP_FX_SETWIN, 1),
           "RING_DN": (HP_RING_DN, HP_N_DN * 8), "RING_UP": (HP_RING_UP, HP_N_UP * 8), "RING_PL": (HP_RING_PL, HP_N_PL * 8),
           "RING_OP": (HP_RING_OP, HP_N_OP * 8)}
 DT_LIMITS = (5, 10, 20, 35, 50, 70, 100, 150, 250, 500, 1000)
@@ -143,6 +150,53 @@ class Hpdg:
             if self.layout < HP_LAYOUT2 and have2:
                 self.err.append(f"Layout 1 mit Zeilen {have2}")
 
+    @classmethod
+    def from_block(cls, blk, t_now=None):
+        """Speicherabzug des Blocks (Layout 1..3) statt Datei: alle Felder und Ringe direkt aus den Bytes. t_now = Uhr beim
+        Abzug (ms); ohne Angabe die letzte Periodik-Zeit."""
+        h = cls.__new__(cls)
+        h.err, h.lvs, h.words, h.rings, h.end = [], {}, {}, {t: [] for t, *_ in RINGS}, True
+        if len(blk) < HP_SIZE:
+            raise ValueError(f"Block {len(blk)} B, erwartet {HP_SIZE}")
+        u = lambda o: struct.unpack_from("<I", blk, o)[0]
+        h.layout, h.ver, h.num, h.perr = u(12), "blk", 0, 0
+        h.blk = "OK" if u(0) == HP_MAGIC and u(8) == HP_SIZE else "BAD"
+        if h.blk != "OK":
+            h.err.append(f"Magic/Groesse falsch ({u(0):#x}, {u(8):#x})")
+        if h.layout not in (1, HP_LAYOUT2, HP_LAYOUT3):
+            h.err.append(f"Layout {h.layout}, Auswerter kennt 1..{HP_LAYOUT3}")
+        for _nm, (off, k) in FIELDS.items():
+            if not off >= HP_RING_DN:
+                for j in range(k):
+                    h.words[off + 4 * j] = u(off + 4 * j)
+        h.t = u(HP_TK_LAST) if t_now is None else t_now
+        for tag, ring, n, seqoff in RINGS:
+            seq = u(seqoff)
+            for s in range(max(0, seq - n), seq):
+                e = ring + (s % n) * HP_EV
+                raw = blk[e + 4:e + 24]
+                c14, = struct.unpack_from("<I", raw, 12)
+                h.rings[tag].append(dict(
+                    ring=tag, idx=s % n, t=u(e), kind=chr(raw[0]), gate=chr(raw[1]), f0=raw[2], f3=raw[3], b10f=raw[4],
+                    b110=raw[5], b113=raw[6], b168=raw[7], c8=raw[8], c13=raw[9], c11=raw[10], c19=raw[11], c14=c14,
+                    mf=raw[16], s1=raw[17], s2=raw[18], fl=raw[19], aux=u(e + 28)))
+        return h
+
+    @staticmethod
+    def parse_dump(data):
+        """Binaer (>= 0x1700 B) oder Hexdump-Text mit Zeilen 'oooo: xx xx ...' -> Bytes."""
+        if len(data) >= HP_SIZE and not re.match(rb"\s*[0-9a-fA-F]+: [0-9a-fA-F]{2} ", data[:40]):
+            return data[:HP_SIZE]
+        out = bytearray()
+        for ln in data.decode("ascii", "replace").splitlines():
+            m = re.match(r"\s*([0-9a-fA-F]+): ((?:[0-9a-fA-F]{2} ?){1,16})", ln)
+            if m:
+                off = int(m.group(1), 16)
+                if off != len(out):
+                    raise ValueError(f"Hexdump: Offset {off:#x}, erwartet {len(out):#x}")
+                out += bytes.fromhex(m.group(2).replace(" ", ""))
+        return bytes(out)
+
     def w(self, off, n=1):
         v = [self.words.get(off + 4 * i, 0) for i in range(n)]
         return v[0] if n == 1 else v
@@ -184,6 +238,8 @@ def ev_text(e, t_ref):
     elif k == "O":
         op, c8pre, sent = e["aux"] & 0xFF, (e["aux"] >> 8) & 0xFF, (e["aux"] >> 16) & 1
         s += f"op {op} {'gesendet' if sent else 'NICHT GESENDET'} (ctrl+8 vorher {c8pre})  "
+        if e["s1"] != 0xFF:                     # 2.50: Spalte S1 = Merker-Art aus hp_op_pre, Zustand = vor dem Senden
+            s += f"Merker {({0: 'nicht gesetzt', 1: 'GESETZT (S1)', 2: 'GESETZT (Fenster)'}).get(e['s1'], e['s1'])}  "
     s += f"{mf} S1={b(e['s1'])} S2={b(e['s2'])} | {st}"
     if e["fl"] & HP_FL_MOVIE:
         s += " | Movie"
@@ -199,6 +255,8 @@ def summary(h, n_ring=40):
       f"0x{h.perr:02X}")
     for e in h.err:
         p(f"  WARNUNG: {e}")
+    if h.ver == "blk":
+        return summary_blk(h, n_ring, out)
     l1, l2, l3 = h.lvs.get("LVS1", [0] * 6), h.lvs.get("LVS2", [0] * 4), h.lvs.get("LVS3", [0] * 5)
     p(f"  lvs: Blockzeiger {l1[0]:#010x} (Pruefwort {'ok' if l1[1] == l1[0] ^ HP_PTR_MAGIC else 'FALSCH'}), malloc-Versuche "
       f"{l1[2] & 0xFF}{' ABGELEHNT' if l1[2] >> 8 else ''}")
@@ -220,6 +278,18 @@ def summary(h, n_ring=40):
     if h.blk != "OK":
         p("  KEIN DIAGNOSEBLOCK: die Hooks liefen seit dem Einschalten nicht (kein LV?) oder malloc scheiterte (siehe oben).")
         return out
+    return summary_body(h, n_ring, out)
+
+
+def summary_blk(h, n_ring, out):
+    out[0] = f"Speicherabzug des Blocks, Layout {h.layout}, Uhr {h.t} ms (letzte Periodik), Block {h.blk}"
+    if h.blk != "OK":
+        return out
+    return summary_body(h, n_ring, out)
+
+
+def summary_body(h, n_ring, out):
+    p = out.append
     w = h.w
     dn, dmf, daf, dother = w(HP_DN_TOTAL), w(HP_DN_MF), w(HP_DN_AF), w(HP_DN_OTHER)
     up, upmf = w(HP_UP_TOTAL), w(HP_UP_MF)
@@ -268,7 +338,7 @@ def summary(h, n_ring=40):
     for i, t in enumerate(OBS_TXT):
         if so[i] and i:
             p(f"      {so[i]:6d}  Hindernis: {t}")
-    if h.layout == HP_LAYOUT2:
+    if h.layout >= HP_LAYOUT2:
         p("")
         p(f"Poll-Aktion (1.80, pegelgesteuert in der Periodik): GEOEFFNET {w(HP_PA_OPEN)}, GESCHLOSSEN {w(HP_PA_CLOSE)}, gebremst "
           f"{w(HP_PA_BRAKE)}, Versuchsgrenze Oeffnen {w(HP_PA_OLIM)} / Schliessen {w(HP_PA_CLIM)}")
@@ -282,6 +352,9 @@ def summary(h, n_ring=40):
         if rise:
             p(f"    Lesart: Poll-Flanken {rise}, Down am Handler {dn} -> der Poll sollte etwa {max(rise - dn, 0)} mal geoeffnet haben "
               f"(hat {w(HP_PA_OPEN)})")
+    if h.layout >= HP_LAYOUT3:
+        p(f"Merker aus dem op-Hook (2.50, op4 in MF bei S1): gesetzt {w(HP_FX_SET)}, davon nur ueber das {HP_FX_WIN_MS}-ms-Fenster "
+          f"{w(HP_FX_SETWIN)}; S1 zuletzt gehalten bei {w(HP_FX_S1T)} ms (gueltig {w(HP_FX_S1OK)})")
     p("")
     ot, osent, ons = w(HP_OP_TOTAL), w(HP_OP_SENT), w(HP_OP_NOTSENT)
     p(f"Lupen-Befehle FUN_02316a4c -> FUN_026df03c: {ot}, gesendet {osent}, NICHT gesendet {ons} "
@@ -300,10 +373,21 @@ def summary(h, n_ring=40):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("files", nargs="+")
+    ap.add_argument("files", nargs="*")
+    ap.add_argument("--block", action="append", default=[], help="Speicherabzug des Blocks (binaer oder Hexdump)")
     ap.add_argument("--ring", type=int, default=40, help="Anzahl der gezeigten Ereignisse (Default 40)")
     a = ap.parse_args()
     rc = 0
+    for f in a.block:
+        print(f"=== {f} (Block)")
+        try:
+            h = Hpdg.from_block(Hpdg.parse_dump(open(f, "rb").read()))
+        except (OSError, ValueError) as e:
+            print(f"  FEHLER: {e}")
+            rc = 1
+            continue
+        print("\n".join(summary(h, a.ring)))
+        rc |= bool(h.err)
     for f in a.files:
         print(f"=== {f}")
         try:
