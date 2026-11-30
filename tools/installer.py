@@ -3,7 +3,7 @@
 installer.py - builds a ready-to-flash K-3 II Mod image from your own official firmware files.
 
   python3 tools/installer.py                      window (tkinter)
-  python3 tools/installer.py --cli --k3 fwdc230b.bin --k1 fwdc228b.bin --out DIR [--release 2.46]
+  python3 tools/installer.py --cli --k3 fwdc230b.bin --k1 fwdc228b.bin --out DIR
 
 Needs only Python 3.8+ (standard library). Steps:
   1. check both firmware files by sha256 (K-3 II 1.12, K-1 2.51)
@@ -33,8 +33,8 @@ K3_DEC = ROOT / "build/fwdc230b_dec.bin"      # fixed paths, apply_patch.py read
 K1_DEC = ROOT / "build/k1/k1_dec.bin"
 
 # shown version -> stage id in tools/build_all.py
-RELEASES = {"2.46": "246"}                 # 2.46 = 2.30 with English menus
-DEFAULT_RELEASE = "2.46"
+RELEASES = {"2.76": "276"}                 # only the current release
+DEFAULT_RELEASE = "2.76"
 
 WARNING = ("Flashing modified firmware can permanently brick your camera. There is no official recovery.\n"
            "This is an unofficial, experimental modification without any warranty. Use at your own risk.\n"

@@ -9,6 +9,11 @@
  * 0 = keins. Gueltig nur, wenn die Profilbrennweite auf den aktuellen SR-Index (Setting 0x94) faellt; sonst gilt
  * "kein Profil" (z. B. nach Aenderung im Pentax-Dialog "Brennweite eingeben").
  * Nur Header-Funktionen (static), kein .data/.bss, keine Division.
+ *
+ * ML_DLY (Stufe 2.75, notes/stage_slow_aperture.md Abschnitt 10): optionales 4. Feld Wartezeit ms fuer die langsame
+ *   Blende, "LENSn = <Name>, <mm>, <Offenblende>, <ms>" (z. B. "M 50/1.4, 50, 1.4, 400"). Mit 4 Feldern ist die
+ *   Offenblende Pflicht; ms ganzzahlig 0..ML_DLY_MAX. Ungueltiges 4. Feld -> ganze Zeile ungueltig (wie bei den anderen
+ *   Feldern). Ohne ML_DLY ist der Parser unveraendert (alte Blobs bytegleich) und eine Zeile mit 4 Feldern ungueltig.
  */
 #ifndef MOD_LENS_H
 #define MOD_LENS_H
@@ -23,7 +28,17 @@ typedef struct {
     char     name[ML_NAMELEN];          /* getrimmt, 0-terminiert */
     uint32_t mm;
     uint32_t f10;                       /* Offenblende * 10, 0 = unbekannt */
+#ifdef ML_DLY
+    uint32_t dly;                       /* Wartezeit langsame Blende ms (4. Feld), 0 = keine */
+#endif
 } ml_prof;
+
+#ifdef ML_DLY
+#define ML_DLY_MAX  1500u
+#define ML_NF_MAX   3                   /* hoechstens 3 Kommas */
+#else
+#define ML_NF_MAX   2
+#endif
 
 extern int mod_cfg_str(const char *key, char *out, uint32_t n);
 
@@ -51,26 +66,46 @@ static inline int32_t ml_num(const char *s, const char *e, int frac)
     return frac ? v * 10 + f : v;
 }
 
-/* "Name, mm[, f]" -> 1 ok */
+/* "Name, mm[, f]" (ML_DLY: "Name, mm[, f[, ms]]") -> 1 ok */
 static inline int ml_parse(const char *s, ml_prof *p)
 {
     const char *c1 = 0, *c2 = 0, *e = s;
+#ifdef ML_DLY
+    const char *c3 = 0;
+#endif
     int n = 0;
     for (; *e; e++)
         if (*e == ',') {
             if (n == 0) c1 = e;
             else if (n == 1) c2 = e;
+#ifdef ML_DLY
+            else if (n == 2) c3 = e;
+#endif
             n++;
         }
-    if (n < 1 || n > 2) return 0;
+    if (n < 1 || n > ML_NF_MAX) return 0;
     const char *a = s, *b = c1;
     while (a < b && ml_sp(*a)) a++;
     while (b > a && ml_sp(b[-1])) b--;
     if (b == a || (uint32_t)(b - a) >= ML_NAMELEN) return 0;
+#ifdef ML_DLY
+    int32_t mm = ml_num(c1 + 1, n >= 2 ? c2 : e, 0);
+#else
     int32_t mm = ml_num(c1 + 1, n == 2 ? c2 : e, 0);
+#endif
     if (mm < 1 || mm > (int32_t)ML_MM_MAX) return 0;
     int32_t f10 = 0;
+#ifdef ML_DLY
+    int32_t dly = 0;
+    if (n == 3) {
+        dly = ml_num(c3 + 1, e, 0);
+        if (dly < 0 || dly > (int32_t)ML_DLY_MAX) return 0;
+        e = c3;                         /* Offenblende endet am 3. Komma */
+    }
+    if (n >= 2) {
+#else
     if (n == 2) {
+#endif
         f10 = ml_num(c2 + 1, e, 1);
         if (f10 < 7 || f10 > 640) return 0;
     }
@@ -79,10 +114,16 @@ static inline int ml_parse(const char *s, ml_prof *p)
     for (; i < ML_NAMELEN; i++) p->name[i] = 0;
     p->mm = (uint32_t)mm;
     p->f10 = (uint32_t)f10;
+#ifdef ML_DLY
+    p->dly = (uint32_t)dly;
+#endif
     return 1;
 }
 
-/* Profil k (1..9) aus der INI -> 1 ok */
+/* Profil k (1..9) aus der INI -> 1 ok. ML_DLY: genau eine Kopie je Blob (noinline), Builder testet sie direkt */
+#ifdef ML_DLY
+__attribute__((noinline, used))
+#endif
 static inline int ml_get(uint32_t k, ml_prof *p)
 {
     char key[6], v[32];

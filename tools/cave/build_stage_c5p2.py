@@ -25,6 +25,7 @@ import build_stage_aisolbl as AL                # noqa: E402
 
 ROM = C5.ROM
 P2_ID, P2_PAGE, P2_SW, P2_INV = 0x2AD, 0x80, 5, 0x04
+P2_SKIP = 0                                      # 2.56 (build_stage_mlens.py): Bits ohne Zeile, rechts ohne Wirkung
 P2_OFF = 0x14 + 0x1C0 + (P2_ID - 0x180)          # FUN_02701ef4 -> FUN_026fdfac (global, wie 0x2AC in build_stage_lens)
 MSW_LICHT, MSW_WARN, MSW_AISO, MSW_PROF, MSW_FOCUS = 1, 2, 4, 8, 16
 P2_TEXT = (("LICHTERMESSUNG: AN", "LICHTERMESSUNG: AUS"), ("ZEITWARNUNG LV: AN", "ZEITWARNUNG LV: AUS"),
@@ -253,7 +254,7 @@ def selftest_c5_event(e, sym):
                         assert calls == [], st["calls"]                       # MLENS nur auf Seite 1, Objektivzeile
                         assert len(calls) == len(st["calls"]) or (not p2 & P2_PAGE and i == Cc.ROW_FOC), st["calls"]
                         if p2 & P2_PAGE:
-                            if ev == 0x21 and i < P2_SW:
+                            if ev == 0x21 and i < P2_SW and not (P2_SKIP >> i) & 1:
                                 np2 = p2 ^ (1 << i)
                                 assert log == [("put", STORE, P2_ID, np2, 0), ("find", PAGE, R + Cc.ROWT(i)),
                                                ("text", P2_TEXT[i][(((np2 ^ P2_INV) >> i) & 1) ^ 1])], (i, hex(p2), log)

@@ -1323,5 +1323,64 @@ def main():
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+# Stufe 2.76 "public" (tools/cave/build_stage_public276.py, notes/stage_public276.md, OEFFENTLICH): 2.50 (2.46 "en" +
+# Halbdruck-Fix) + Present-Optimierung FDSO (ohne Messblock) + M-Objektiv (2.56) + Av mit M-Objektiv auch im LV (MLAVP, ohne
+# Diagnose/Lab) + langsame Blende je Objektivprofil (SLAPP, MLENS3/MLAP2 wie 2.75 Teil B). Kein Rollback-Image.
+_R276 = {"C5C8": "C5C9", "C5DAT5": "C5DAT6", **{f"HC5K{_n}": f"HC5J{_n}" for _n in "1234"}, "MLVP": "MLVQ",
+         "HLXV": "HLXV2", "MLENS2": "MLENS3"}
+STAGES["276"] = ("276_public", "s276", ",".join([_R276.get(_x, _x) for _x in
+                                                STAGES["250"][2].replace(ver(250), ver(276)).split(",")] +
+                                               ["FDSO", "HCLUT", "HPGATE", "MLAP2", "HMLR", "HMLG1", "HMLG2", "HMLG3",
+                                                "HMAV", "HMAM", "HMVAL", "HMLV", "HMST", "HLXF", "MLAVP", "HAVT", "HAVL",
+                                                "HAVP", "HSHOT", "SLAPP", "HSLAP"]),
+                 "ed18c10795260b5a23776d547ba0bfa5b75147a4b11b96981e2d615251b8166c")
+assert all(STAGES["276"][2].split(",").count(_n) == 1 and _o not in STAGES["276"][2].split(",") for _o, _n in _R276.items())
+
+_main_276 = main
+
+
+def main():
+    if "--no-check" in sys.argv:
+        return _main_276()
+    env = dict(os.environ, PYTHONPATH=f"{ROOT / 'build/pytools'}:{ROOT / 'build/pylib'}")
+    r = subprocess.run([sys.executable, str(ROOT / "tools/cave/build_stage_public276.py"), "--check"], capture_output=True,
+                       text=True, env=env)
+    ok = r.returncode == 0 and "MISMATCH" not in r.stdout
+    print(f"[{'OK ' if ok else 'BAD'}] --check build_stage_public276.py: {r.stdout.count(' OK')} OK" +
+          ("" if ok else f" | {r.stdout}{r.stderr}"), flush=True)
+    if ok:
+        return _main_276()
+
+    class _Filter:
+        def __init__(self, s):
+            self.s = s
+
+        def write(self, t):
+            return self.s.write(t.replace("ALLES GRUEN", "1 Builder-Abgleich fehlerhaft (2.76)"))
+
+        def flush(self):
+            self.s.flush()
+    old, sys.stdout = sys.stdout, _Filter(sys.stdout)
+    try:
+        _main_276()
+    finally:
+        sys.stdout = old
+    return 1
+# --- Ende Stufe 2.76 "public" ---
+
+
+
+
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -108,6 +108,10 @@ static u32 c5_bits(void *st)
 #define P2_ID       0x2AD
 #if defined(C5_PEAK) || defined(C5_BLINK)
 #define P2_SW       6                                          /* Bit 5: 2.34 PEAKING DUNKEL (verworfen) bzw. 2.36 PEAKING BLINKT */
+#elif defined(C5_MLENS)
+#define P2_SW       7                                          /* 2.56: Zeile 6 leer (Bit 5 = PEAKING BLINKT der 2.36-Linie,
+                                                                  hier ohne Funktion), Zeile 7 = Bit 6 M LENS APERTURE */
+#define P2_SKIP     0x20                                       /* Bits ohne Zeile: kein Text, rechts ohne Wirkung */
 #else
 #define P2_SW       5
 #endif
@@ -124,6 +128,10 @@ static const char *const p2_txt[P2_SW][2] = {               /* [Zeile][0 = an, 1
 #endif
 #ifdef C5_BLINK
     { T("PEAKING BLINKT: AN", "PEAKING BLINK: ON"), T("PEAKING BLINKT: AUS", "PEAKING BLINK: OFF") },
+#endif
+#ifdef C5_MLENS
+    { " ", " " },                                              /* Bit 5: nicht belegt (P2_SKIP) */
+    { T("M OBJ BLENDE: AN", "M LENS APERTURE: ON"), T("M OBJ BLENDE: AUS", "M LENS APERTURE: OFF") },
 #endif
 };
 
@@ -375,6 +383,10 @@ void c5_event(void *page, u32 ev, u32 p3, u32 p4)
         if (ev == EV_RIGHT && st2) {
             for (i = 0; i < P2_SW; i++) {
                 if (focus == ROWC(i)) {
+#ifdef P2_SKIP
+                    if (P2_SKIP & (1u << i))
+                        break;                                 /* leere Zeile: ohne Wirkung */
+#endif
                     fw_set_put(st2, P2_ID, (int)(p2_bits(st2) ^ (1u << i)), 0);
                     c5_label(page, i);
                     break;
