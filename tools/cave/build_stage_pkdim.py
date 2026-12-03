@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_pkdim.py — Stufe 2.34 "pkdim" (notes/stage_pkdim.md, Autor 2026-11-23): Fokus-Peaking mit dunklem/grauem
+build_stage_pkdim.py — Stufe 2.34 "pkdim" (notes/stage_pkdim.md): Fokus-Peaking mit dunklem/grauem
 Grundbild (Naeherung "Extract Edge" der KP), schaltbar auf C5 Seite 2. Basis 2.30, Rueckweg 2.35.
 
   C5C6   0x02AF0800  C5-Blob tools/c5/c5_menu3.c -DC5_LENS -DC5_PAGE2 -DC5_PEAK: wie C5C5 + Zeile 6 "PEAKING DUNKEL"

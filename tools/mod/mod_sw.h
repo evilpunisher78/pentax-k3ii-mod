@@ -15,6 +15,8 @@
 #define MSW_FOCUS    0x10u            /* LV Fokuswert */
 #define MSW_PEAK     0x20u            /* 2.34 PKDIM (verworfen); dasselbe Bit ab 2.36 = MSW_BLINK */
 #define MSW_BLINK    0x20u            /* Peaking blinkt (PKBLK, Stufe 2.36), Zeile 6 "PEAKING BLINKT" */
+#define MSW_RVZ      0x20u            /* Rueckschau-Zoom auf AF-Punkt (RVZ, Stufe 2.80), Zeile 6 "REVIEW ZOOM AF";
+                                         nur 2.56/2.77-Linie (dort Bit 5 frei), in der 2.36-Linie = MSW_BLINK */
 #define MSW_MAPV     0x40u            /* M-Objektiv-Blende (MLAP, Stufe 2.56), Zeile 7 "M LENS APERTURE" */
 #define MSW_PAGE     0x80u            /* C5 zeigt Seite 2 (kein Funktionsschalter) */
 #define MSW_INV      MSW_AISO         /* Bits mit umgekehrtem Sinn */

@@ -1382,5 +1382,150 @@ def main():
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Stufe 2.87 "public" (tools/cave/build_stage_public287.py, notes/stage_public287.md, OEFFENTLICH): 2.76 + Rueckschau-/
+# PLAY-Zoom auf die Fokusstelle (RVZ3/HSNAP/HRVZ, RVZP4/HPZE/HPZN/HMNB/HMNT) + Augenerkennung mit Rahmen auf OSD-Ebene 1
+# hinter einem Schalter C5 "EYE DETECTION" (LYESP/LYVB8/LYVB0/HLYFD/HEOSL/HEYEG/GAFL1/GLUP5/GCAF5), C5 Seite 1 mit 4
+# Schaltern (C5CC/C5DAT9/HC5G1..4/MLVT statt C5C9/C5DAT6/HC5J1..4/MLVQ). Kein Rollback-Image.
+_R287 = {"C5C9": "C5CC", "C5DAT6": "C5DAT9", **{f"HC5J{_n}": f"HC5G{_n}" for _n in "1234"}, "MLVQ": "MLVT"}
+STAGES["287"] = ("287_public", "s287", ",".join([_R287.get(_x, _x) for _x in
+                                                STAGES["276"][2].replace(ver(276), ver(287)).split(",")] +
+                                               ["RVZ3", "HSNAP", "HRVZ", "RVZP4", "HPZE", "HPZN", "HMNB", "HMNT", "LYESP",
+                                                "LYVB8", "LYVB0", "HLYFD", "HEOSL", "HEYEG", "GAFL1", "GLUP5", "GCAF5"]),
+                 "3cc07dc59c6f1efc88205d97923b5e87bb43053c48d0f688023aedcaca775892")
+assert all(STAGES["287"][2].split(",").count(_n) == 1 and _o not in STAGES["287"][2].split(",") for _o, _n in _R287.items())
+
+_main_287 = main
+
+
+def main():
+    if "--no-check" in sys.argv:
+        return _main_287()
+    env = dict(os.environ, PYTHONPATH=f"{ROOT / 'build/pytools'}:{ROOT / 'build/pylib'}")
+    r = subprocess.run([sys.executable, str(ROOT / "tools/cave/build_stage_public287.py"), "--check"], capture_output=True,
+                       text=True, env=env)
+    ok = r.returncode == 0 and "MISMATCH" not in r.stdout
+    print(f"[{'OK ' if ok else 'BAD'}] --check build_stage_public287.py: {r.stdout.count(' OK')} OK" +
+          ("" if ok else f" | {r.stdout}{r.stderr}"), flush=True)
+    if ok:
+        return _main_287()
+
+    class _Filter:
+        def __init__(self, s):
+            self.s = s
+
+        def write(self, t):
+            return self.s.write(t.replace("ALLES GRUEN", "1 Builder-Abgleich fehlerhaft (2.87)"))
+
+        def flush(self):
+            self.s.flush()
+    old, sys.stdout = sys.stdout, _Filter(sys.stdout)
+    try:
+        _main_287()
+    finally:
+        sys.stdout = old
+    return 1
+# --- Ende Stufe 2.87 "public" ---
+
+
+# Stufe 2.88 "monoicon" (tools/cave/build_stage_mono.py, notes/stage_monoicon.md): 2.87 + HMONO/CAVEMI (Monochrome-Icon
+# fuer Deep Tone / B&W-Hebel, nur Anzeige). Kein Rollback-Image.
+STAGES["288"] = ("288_monoicon", "s288", STAGES["287"][2].replace(ver(287), "HMONO,CAVEMI," + ver(288)),
+                 "f1494359affab9695ee3bd23515c12adb7c2878dd16ce3c677df112cbc0aaeb9")
+assert STAGES["288"][2].split(",").count("HMONO") == 1
+# --- Ende Stufe 2.88 "monoicon" ---
+
+
+# Stufe 2.89 "golden" (tools/cave/build_stage_golden.py, notes/stage_golden.md): 2.88 + Goldene/Blaue Stunde (GOLD,
+# LYESG statt LYESP, C5CD/C5DATA/HC5E1..4/MLVU statt C5CC/C5DAT9/HC5G1..4/MLVT). Kein Rollback-Image.
+_R289 = {"LYESP": "LYESG", "C5CC": "C5CD", "C5DAT9": "C5DATA", **{f"HC5G{_n}": f"HC5E{_n}" for _n in "1234"}, "MLVT": "MLVU"}
+STAGES["289"] = ("289_golden", "s289", ",".join([_R289.get(_x, _x) for _x in
+                                                STAGES["288"][2].replace(ver(288), ver(289)).split(",")] + ["GOLD"]),
+                 "e4f6495ab91fcbbd10f4a5756fc3ffadc5fc41cfefbb980c1069000919e4b03d")
+assert all(STAGES["289"][2].split(",").count(_n) == 1 and _o not in STAGES["289"][2].split(",") for _o, _n in _R289.items())
+# --- Ende Stufe 2.89 "golden" ---
+
+
+# Stufe 2.90 "golden2" (tools/cave/build_stage_golden.py): 2.89 mit GOLD2 statt GOLD (veraltete GPS-Daten -> Kasten aus).
+STAGES["290"] = ("290_golden2", "s290", ",".join(["GOLD2" if _x == "GOLD" else _x for _x in
+                                                 STAGES["289"][2].replace(ver(289), ver(290)).split(",")]),
+                 "5dd7dba14d98e672680c61a16af695fb65f70844aaa03b799628eaa743b82af2")
+assert STAGES["290"][2].split(",").count("GOLD2") == 1 and "GOLD" not in STAGES["290"][2].split(",")
+# --- Ende Stufe 2.90 "golden2" ---
+
+
+# Stufe 2.91 "c5order" (tools/cave/build_stage_c5gold2.py): 2.90 mit C5 Seite 5 Zeile 5 GOLDEN HOUR, Objektivzeile unten.
+_R291 = {"C5CD": "C5CE", "C5DATA": "C5DATB", **{f"HC5E{_n}": f"HC5D{_n}" for _n in "1234"}, "MLVU": "MLVV"}
+STAGES["291"] = ("291_c5order", "s291", ",".join([_R291.get(_x, _x) for _x in
+                                                 STAGES["290"][2].replace(ver(290), ver(291)).split(",")]),
+                 "c6828588aea3924462c9f13d0210505696d529084b793f1127f75f86f36323c8")
+assert all(STAGES["291"][2].split(",").count(_n) == 1 and _o not in STAGES["291"][2].split(",") for _o, _n in _R291.items())
+# --- Ende Stufe 2.91 "c5order" ---
+
+
+# Stufe 2.92 "c5ui" (tools/cave/build_stage_c5ui.py, notes/stage_c5ui.md): 2.91 mit neu gestalteten Menueseiten C5/C6
+# (C5UI/C5DATC/C5F2/HC5U1..4/MLVW statt C5CE/C5DATB/C5F/HC5D1..4/MLVV, C5GRP3 entfaellt). Review notes/review_c5ui.md GO.
+_R292 = {"C5CE": "C5UI", "C5DATB": "C5DATC", "C5F": "C5F2", "MLVV": "MLVW", **{f"HC5D{_n}": f"HC5U{_n}" for _n in "1234"}}
+STAGES["292"] = ("292_c5ui", "s292", ",".join([_R292.get(_x, _x) for _x in
+                                              STAGES["291"][2].replace(ver(291), ver(292)).split(",") if _x != "C5GRP3"]),
+                 "6de2b4561ba76ffc52f65996d1c724441012cf2b7de68290d6b270349833ae2e")
+assert all(STAGES["292"][2].split(",").count(_n) == 1 and _o not in STAGES["292"][2].split(",") for _o, _n in _R292.items())
+assert "C5GRP3" not in STAGES["292"][2].split(",")
+# --- Ende Stufe 2.92 "c5ui" ---
+
+
+# Entwicklungsnummern x.yy.n (tools/cave/build_stage_devver.py): Body-Testbilder heissen x.yy.n, die
+# Versionsfelder bleiben x.yy; FD3SN5 statt FD3SN4 zeigt "Ver:x.yy.n" in [Firmware Info]. Die oeffentliche Fassung ist
+# das zuletzt am Body abgenommene x.yy.n-Bild selbst (kein Neubau ohne Nummer).
+def dev(base, n, folder, sha=None):
+    """Stufe base (z. B. "292") als Entwicklungsbild n: FD3SN4 -> FD3SN5, VDnA/VDnB dazu"""
+    pl = [("FD3SN5" if _x == "FD3SN4" else _x) for _x in STAGES[base][2].split(",")]
+    assert "FD3SN5" in pl, base
+    return (folder, f"s{base}.{n}", ",".join(pl + [f"VD{n}A", f"VD{n}B"]), sha)
+
+
+# 2.92 (faf4bcd5.., Commit a173592) war ein Testbild (Seitenwechsel beim Eintritt sichtbar); die Stufe 292
+# oben ist der korrigierte Stand (9388a96) und nur noch Basis, ohne Ordner in flash/. 2.92.1 = 292 mit Nummer.
+STAGES["292.1"] = dev("292", 1, "292_1_c5ui", "2851de33bb74b55a48939f6c7667efb222a5671d2ff57691c167b314b5bb2d20")
+# 2.92.2 (tools/cave/build_stage_c5ui2.py, notes/stage_c5ui.md 11): 2.92.1 mit c5_menu4.c -DC5UI_V2 (MENU zur letzten
+# Stelle in C5/C6, Reiterziffern fett, Menuehintergrund wie C4); neue Namen, 292/292.1 bleiben bytegleich.
+_R2922 = {"C5UI": "C5UJ", "C5DATC": "C5DATD", "MLVW": "MLVX", "VD1A": "VD2A", "VD1B": "VD2B",
+          **{f"HC5U{_n}": f"HC5V{_n}" for _n in "1234"}}
+STAGES["292.2"] = ("292_2_c5ui", "s292.2", ",".join(_R2922.get(_x, _x) for _x in STAGES["292.1"][2].split(",")), "f06c618c49a0805686bab11f274b63d5ee1b613e5e684b7be6e635530252ece8")
+assert all(STAGES["292.2"][2].split(",").count(_n) == 1 and _o not in STAGES["292.2"][2].split(",") for _o, _n in _R2922.items())
+# 2.92.3 (tools/cave/build_stage_c5ui3.py, notes/stage_c5ui.md 12): 2.92.2 mit -DC5UI_V3 (C5/C6-Zeile in 0xde mit
+# Kennbit 0x80 -> nach Aus/Ein oeffnet MENU Aufnahme 1 ohne geerbte C5-Zeile); neue Namen, 292..292.2 bleiben bytegleich.
+_R2923 = {"C5UJ": "C5UK", "C5DATD": "C5DATE", "MLVX": "MLVY", "VD2A": "VD3A", "VD2B": "VD3B",
+          **{f"HC5V{_n}": f"HC5W{_n}" for _n in "1234"}}
+STAGES["292.3"] = ("292_3_c5ui", "s292.3", ",".join(_R2923.get(_x, _x) for _x in STAGES["292.2"][2].split(",")), "38ecf7403b460b6657cfd4cba200cdd2c1dbcc64ddba30ec18ae2736304df0d9")
+assert all(STAGES["292.3"][2].split(",").count(_n) == 1 and _o not in STAGES["292.3"][2].split(",") for _o, _n in _R2923.items())
+# 2.92.4 (tools/cave/build_stage_gold3.py, notes/stage_golden.md 10): 2.92.3 mit GOLD3 (Golden-Kasten deckend mit Alpha
+# 0xFE statt 0xFF: blinkte am Body im 0,5-s-Takt); 292..292.3 bleiben bytegleich.
+_R2924 = {"GOLD2": "GOLD3", "VD3A": "VD4A", "VD3B": "VD4B"}
+STAGES["292.4"] = ("292_4_gold", "s292.4", ",".join(_R2924.get(_x, _x) for _x in STAGES["292.3"][2].split(",")), "5f24463c5ef395d788f8988ab46d8daf9cd0601d71eb2ea35dc5856d404dd99d")
+assert all(STAGES["292.4"][2].split(",").count(_n) == 1 and _o not in STAGES["292.4"][2].split(",") for _o, _n in _R2924.items())
+# 3.00 (tools/cave/build_stage_release300.py): oeffentliche Fassung = 2.92.4 mit Version 3.00, Firmware-Info mit FD3SN4
+# (ohne Entwicklungsnummer).
+_R300 = {"FD3SN5": "FD3SN4", "V292A": "V300A", "V292B": "V300B", "VN292A": "VN300A", "VN292B": "VN300B"}
+STAGES["300"] = ("300_release", "s300", ",".join(_R300.get(_x, _x) for _x in STAGES["292.4"][2].split(",")
+                                                 if _x not in ("VD4A", "VD4B")), "03574522fc742b3dcdc2a5f068f02025b25ad2e2922e12fad3047f1aa312c0ed")
+# --- Ende Entwicklungsnummern ---
+
+
 if __name__ == "__main__":
     raise SystemExit(main())

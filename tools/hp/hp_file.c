@@ -487,6 +487,16 @@ static void hpf_shot_text(uint32_t widget, const char *txt)
     int n = 0;
     if (txt)
         while (n < 12 && txt[n]) { buf[n] = txt[n]; n++; }
+#ifdef HP_DEVVER
+    /* Entwicklungsnummer: "Ver:2.92" + ".1" aus dem ROM-Versionstext hinter den 4 Ziffern
+     * (0x02000168, im Original Leerzeichen; Patches VDnA/VDnB). Nur '.' und Ziffern, hoechstens 4 Zeichen. */
+    for (int i = 0; i < 4; i++) {
+        char c = *(volatile const char *)(uintptr_t)(0x02000168u + (uint32_t)i);
+        if (c != '.' && (c < '0' || c > '9'))
+            break;
+        buf[n++] = c;
+    }
+#endif
     buf[n++] = ' ';
     uint32_t m = fw_cam_mgr(), p = 0;
     if (ptr_ok(m, 0x44u))

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_en.py — Stufe 2.46 "en" (Autor 2026-11-26): 2.30 mit englischen Texten fuer die oeffentliche Fassung. Rueckweg 2.47.
+build_stage_en.py — Stufe 2.46 "en": 2.30 mit englischen Texten fuer die oeffentliche Fassung. Rueckweg 2.47.
 Gleiche Funktionen, gleiche Einsprungadressen; nur Strings und ein INI-Schluessel.
 
   C5C8    0x02AF0800  C5-Blob tools/c5/c5_menu3.c -DC5_LENS -DC5_PAGE2 -DC5_EN: Menuetexte C5 Seite 1/2 und "SR FOCAL: "

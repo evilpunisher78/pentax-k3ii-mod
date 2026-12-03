@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_pkblk.py — Stufe 2.36 "pkblk" (notes/stage_pkblk.md, Machbarkeit notes/feas_peak_blink.md, Autor 2026-11-23):
+build_stage_pkblk.py — Stufe 2.36 "pkblk" (notes/stage_pkblk.md, Machbarkeit notes/feas_peak_blink.md):
 blinkendes Fokus-Peaking, schaltbar auf C5 Seite 2. Basis 2.30 (2.34 pkdim verworfen), Rueckweg 2.37.
 
   C5C7   0x02AF0800  C5-Blob tools/c5/c5_menu3.c -DC5_LENS -DC5_PAGE2 -DC5_BLINK: wie C5C6 (2.34), nur Text der Zeile 6

@@ -540,7 +540,7 @@ def selftest_positions(e):
         got = check(e, val, RULES, typ=5, f100=5000)
         assert got == exp[val], (val, got)
         n += 1
-    # Autor-Beispiel: 1.5XF bei 50 mm -> 1/75s, auch als SR-Brennweite und mit Kleinbuchstaben/Komma
+    # Beispiel: 1.5XF bei 50 mm -> 1/75s, auch als SR-Brennweite und mit Kleinbuchstaben/Komma
     for v in ("1.5XF", "1,5xf", "1.5F", "1.5f", "1.5XF # x", "1.5XF;k"):
         assert check(e, 0, {"AISO_STD": v}, typ=0, idx=12) == "1/75s", v
         n += 1

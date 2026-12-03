@@ -63,9 +63,9 @@ def build_mb():
     return code, sym
 
 
-def build_sn4(nofiles=True):
+def build_sn4(nofiles=True, extra=()):
     elf = Path(tempfile.mkdtemp()) / "fd3sn4.elf"
-    defs = ["-DHP_POLL=1", "-DHP_SHOTCNT=1"] + (["-DHP_NOFILES=1"] if nofiles else [])
+    defs = ["-DHP_POLL=1", "-DHP_SHOTCNT=1"] + (["-DHP_NOFILES=1"] if nofiles else []) + list(extra)
     e2.zig("cc", *SH.F.CFLAGS, *H.file_defines(), *defs, "-I", str(SH.F.FD3_DIR), "-I", str(SH.HP_DIR),
            str(SH.HP_DIR / "hp_file.c"), "-o", str(elf), "-T", str(SH.HP_DIR / "hp_file.ld"), "-Wl,--gc-sections",
            "-Wl,--entry=hpf_entry", capture=True)

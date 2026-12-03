@@ -10,7 +10,7 @@ Needs only Python 3.8+ (standard library). Steps:
   2. decrypt the K-3 II image (tools/pfw_decrypt.py) and unpack the K-1 image (tools/k1_decompress.py),
      both GPL-2.0 programs, run as separate processes
   3. apply the patches of the chosen release (tools/apply_patch.py)
-  4. write the images only if their sha256 equals the pinned value of the image tested on a real body
+  4. write the images only if their sha256 equals the pinned sha256 of the release image
 Output: <out>/K3II-Mod-<ver>/fwdc230b.bin, original_1.12/fwdc230b.bin (your official file, unchanged, to flash
         back), MODCFG.INI, README.txt
 """
@@ -33,8 +33,8 @@ K3_DEC = ROOT / "build/fwdc230b_dec.bin"      # fixed paths, apply_patch.py read
 K1_DEC = ROOT / "build/k1/k1_dec.bin"
 
 # shown version -> stage id in tools/build_all.py
-RELEASES = {"2.76": "276"}                 # only the current release
-DEFAULT_RELEASE = "2.76"
+RELEASES = {"3.00": "300"}                 # only the current release
+DEFAULT_RELEASE = "3.00"
 
 WARNING = ("Flashing modified firmware can permanently brick your camera. There is no official recovery.\n"
            "This is an unofficial, experimental modification without any warranty. Use at your own risk.\n"
@@ -98,8 +98,8 @@ def build_stage(sid, k3, log):
         run([ROOT / "tools/apply_patch.py", "--enc", k3, "--dec", K3_DEC, "--patches", plist, "--tag", tag], log)
         h = sha256_file(enc)
         if h != exp:
-            raise BuildError(f"{folder}: sha256 {h[:16]}... differs from the tested image {exp[:16]}... - not written.")
-        log(f"  sha256 {h[:16]}... matches the image tested on a real body")
+            raise BuildError(f"{folder}: sha256 {h[:16]}... differs from the pinned release image {exp[:16]}... - not written.")
+        log(f"  sha256 {h[:16]}... matches the pinned release image")
         return enc.read_bytes()
     finally:
         dec.unlink(missing_ok=True)
@@ -116,7 +116,7 @@ Install
   1. Copy fwdc230b.bin from this folder to the root of the SD card in slot 1.
   2. Optional: copy MODCFG.INI to the root of the SD card in slot 2 (values for Auto ISO, lens profiles, metering).
   3. Camera: MENU -> Setup -> Firmware Update. Do not switch off or open the battery door.
-  4. MENU -> Firmware Info must show "Ver:{ver}". The mod switches are on menu page C5.
+  4. MENU -> Firmware Info must show "Ver:{ver}". The mod switches are on the menu pages C5 and C6 (after C4).
 
 Roll back
   Flash original_1.12/fwdc230b.bin (the official firmware 1.12) the same way. The updater also accepts a

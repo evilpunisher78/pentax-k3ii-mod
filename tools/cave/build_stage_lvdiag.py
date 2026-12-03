@@ -31,7 +31,7 @@ MOD_DIR = ROOT / "tools/mod"
 S210_PATH = ROOT / "build/fwdc230b_dec_s210.bin"
 LV_ADDR, LV_SLOT = 0x02B20000, 0x2000
 CAVE_FLASH = (0x02AA0000, 0x02BA0000)          # notes/code_cave.md: Sektoren 0x55..0x5C, vom Updater geschrieben
-CAVE_MINE = (0x02B20000, 0x02B40000)           # Session-Vergabe 2.20..2.29 (Autor)
+CAVE_MINE = (0x02B20000, 0x02B40000)           # Session-Vergabe 2.20..2.29
 
 HLVF_AT, HLVF_ORIG = 0x0230CDDC, bytes.fromhex("4400000a")          # beq 0x0230cef4
 HPER_AT, HPER_ORIG = 0x023186C4, bytes.fromhex("580194e5")          # ldr r0,[r4,#0x158]

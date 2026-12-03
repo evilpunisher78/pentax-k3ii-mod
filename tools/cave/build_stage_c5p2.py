@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_c5p2.py — Stufe 2.30, Teil "Schalter auf C5 Seite 2" (notes/stage_c5p2.md, Autor 2026-11-22):
+build_stage_c5p2.py — Stufe 2.30, Teil "Schalter auf C5 Seite 2" (notes/stage_c5p2.md):
   C5C5/C5DAT5/HC5K1..4   C5-Blob = tools/c5/c5_menu3.c mit -DC5_LENS -DC5_PAGE2 (Seite 2 "6": LICHTERMESSUNG, ZEITWARNUNG
                          LV, AUTO ISO ZEIT, PROFILNAME LV, FOKUSWERT LV; Bitmaske Setting 0x2AD, tools/mod/mod_sw.h)
   MAISO2 / MALBL2        Auto-ISO (2.02) / AUTO-ISO-Dialog (2.06) mit -DMOD_SW: an/aus ueber 0x2AD Bit 2 statt AISO = 0

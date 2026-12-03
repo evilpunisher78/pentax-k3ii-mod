@@ -50,16 +50,76 @@ extern const u8   c5_group[];                                  /* eigene GUI-Gru
 #define RES(n)      (0x01410000u + (n))
 #define C5_SCREEN   0x68
 #define COL(n)      ((int)(((n) & 0xfff) << 4))                /* = FUN_0270b29c / FUN_0270b2a8 */
+#if defined(C5_EYE1) && !(defined(C5_EYESW) && defined(C5_PAGE2))
+#error "C5_EYE1 nur zusammen mit C5_EYESW und C5_PAGE2"
+#endif
+#if defined(C5_EYE1) && defined(C5_EYESW)
+/* Stufe 2.87: EIN Augenschalter. Die Zeilen "ZOOM TO EYE" (Bit 3) und "CAF TO EYE" (Bit 4) entfallen; "EYE DETECTION"
+ * (Bit 5, gesetzt = AUS) schaltet alles Augen-Bezogene (die Lupe/CAF-Stubs testen nur noch Bit 5, Bits 3/4 wirken nicht
+ * mehr). Seite 1: Zeilen 0..2 Schalter (Bits 0..2), Zeile 3 Schalter Bit 5, Zeile 4 Brennweite/Objektiv, Zeilen 5/6 leer
+ * (ohne Wirkung und per Fokuskette c5_chain nicht ansteuerbar; die Zeilen-Widgets teilt sich Seite 1 mit Seite 2, die 7
+ * Zeilen braucht). */
+#define C5_ROWS     7
+#if defined(C5_GOLD2)
+/* Stufe 2.91: Zeile 5 (Index 4) "GOLDEN HOUR" = Bit 7, gesetzt = AN (C5_INV, Vorgabe AUS), die
+ * Objektivzeile wieder ganz unten (Zeile 6, Index 5), Zeile 7 leer. GOLDEN HOUR ist eine gewoehnliche Schalterzeile;
+ * Fokuskette wie 2.87 (Objektivzeile = letzte ansteuerbare Zeile der Seite 1). */
+#if defined(C5_GOLD)
+#error "C5_GOLD2 nicht zusammen mit C5_GOLD"
+#endif
+#define C5_SW       5
+#define ROW_FOC     5
+#define ROW_BIT(i)  ((i) < 3 ? (i) : (i) == 3 ? 5 : 7)
+#else
+#define C5_SW       4
+#define ROW_FOC     4
+#endif
+#ifdef C5_GOLD
+/* Stufe 2.89: Zeile 6 (Index 5, hinter der Objektivzeile) "GOLDEN HOUR" = Bit 7, gesetzt = AN (C5_INV): Bit 7 hatte nie
+ * eine Zeile -> bei allen 0 -> Vorgabe AUS. Liest der Blob GOLD (mod_golden.c). Dieselbe Schalter-Logik wie die Zeilen
+ * 0..3 (Tabelle c5_txt mit leerem Eintrag fuer die Objektivzeile, die vorher behandelt wird). */
+#define ROW_GOLD    5
+#define C5_LOOP     6
+#define ROW_BIT(i)  ((i) < 3 ? (i) : (i) == 3 ? 5 : 7)
+#elif !defined(C5_GOLD2)
+#define ROW_BIT(i)  ((i) < 3 ? (i) : 5)                        /* Zeile -> Bit von Setting 0x151 */
+#endif
+#elif defined(C5_EYESW)
+/* Stufe 2.85: die Zeile "PENTAX AUGENSUCHE" (Bit 6) entfaellt (AHFD-Flags fest 1,
+ * Patch GAFL1), Zeile 6 heisst "AUGENERKENNUNG" (Bit 5 wie bisher, gesetzt = AUS). Sieben Zeilen: 0..5 Schalter,
+ * Zeile 6 Brennweite/Objektiv. Bitpositionen 0..5 unveraendert -> gespeicherte Werte bleiben gueltig. */
+#define C5_ROWS     7
+#define C5_SW       6
+#define ROW_FOC     6
+#else
 #define C5_ROWS     8                                          /* Zeilen 0..6 Schalter, Zeile 7 Brennweite */
 #define C5_SW       7
 #define ROW_FOC     7
+#endif
+#ifndef ROW_BIT
+#define ROW_BIT(i)  (i)                                        /* Zeile i gehoert Bit i */
+#endif
+#if defined(C5_GOLD) || defined(C5_GOLD2)
+#define MINSZ       __attribute__((minsize))                   /* 2.89/2.91: Platz im 4-KiB-Slot */
+#else
+#define MINSZ
+#endif
+#ifndef C5_LOOP
+#define C5_LOOP     C5_SW                                      /* Zeilen 0..C5_LOOP-1 koennen Schalter sein */
+#endif
 #define ROW_Y(i)    (80 + 43 * (i))                            /* Markierungsbalken; Text und Pfeil 2 hoeher (48er-Box) */
 #define FOC_ID      0x94                                       /* Setting "Input Focal Length": Index 0..37 */
 #define FOC_N       38
 #define FOC_MRU     9
 #define BANK_CUR    0xff
 #define C5_ID       0x151
+#if defined(C5_GOLD) || defined(C5_GOLD2)
+#define C5_INV      0x80                                       /* Bit 7 GOLDEN HOUR: gesetzt = an */
+#elif defined(C5_EYESW)
+#define C5_INV      0x00                                       /* Bit 6 hat keine Zeile mehr */
+#else
 #define C5_INV      0x40                                       /* Bits mit umgekehrtem Sinn (gesetzt = an) */
+#endif
 /* Ressourcen je Zeile: 0..5 wie die TEST-MODE-Seite, Zeilen 6/7 eigene Nummern (0x009/0x021/0x022 sind Fuss) */
 #define ROWC(i)     RES((i) < 6 ? 0x003 + (i) : 0x030 + 4 * ((i) - 6))        /* Container */
 #define ROWT(i)     RES((i) < 6 ? 0x00f + 3 * (i) : 0x031 + 4 * ((i) - 6))    /* Text */
@@ -85,14 +145,27 @@ static void *c5_store(void)
 #else
 #define T(de, en)   de
 #endif
-static const char *const c5_txt[C5_SW][2] = {               /* [Zeile][0 = an, 1 = aus] */
+static const char *const c5_txt[C5_LOOP][2] = {             /* [Zeile][0 = an, 1 = aus] */
     { T("BW HEBEL: AN", "BW LEVER: ON"), T("BW HEBEL: AUS", "BW LEVER: OFF") },
     { T("FX LOOKS: AN", "FX LOOKS: ON"), T("FX LOOKS: AUS", "FX LOOKS: OFF") },
     { T("HALBDRUCK LUPE: AN", "HALF PRESS ZOOM: ON"), T("HALBDRUCK LUPE: AUS", "HALF PRESS ZOOM: OFF") },
+#ifndef C5_EYE1
     { T("LUPE AUF AUGE: AN", "ZOOM TO EYE: ON"), T("LUPE AUF AUGE: AUS", "ZOOM TO EYE: OFF") },
     { T("CAF AUF AUGE: AN", "CAF TO EYE: ON"), T("CAF AUF AUGE: AUS", "CAF TO EYE: OFF") },
+#endif
+#ifdef C5_EYESW
+    { T("AUGENERKENNUNG: AN", "EYE DETECTION: ON"), T("AUGENERKENNUNG: AUS", "EYE DETECTION: OFF") },
+#ifdef C5_GOLD
+    { 0, 0 },                                                  /* Objektivzeile (eigene Beschriftung) */
+    { "GOLDEN HOUR: ON", "GOLDEN HOUR: OFF" },
+#endif
+#ifdef C5_GOLD2
+    { "GOLDEN HOUR: ON", "GOLDEN HOUR: OFF" },                 /* Zeile 5, Bit 7 */
+#endif
+#else
     { T("AUGENRAHMEN: AN", "EYE FRAME: ON"), T("AUGENRAHMEN: AUS", "EYE FRAME: OFF") },
     { T("PENTAX AUGENSUCHE: AN", "PENTAX EYE DETECT: ON"), T("PENTAX AUGENSUCHE: AUS", "PENTAX EYE DETECT: OFF") },
+#endif
 };
 
 static u32 c5_bits(void *st)
@@ -106,14 +179,23 @@ static u32 c5_bits(void *st)
  * Bit 7 = C5 zeigt Seite 2 (bleibt beim Verlassen stehen: vorwaerts
  * verlaesst man C5 nur von Seite 2, rueckwaerts nur von Seite 1 -> Wiedereintritt landet auf der passenden Seite). */
 #define P2_ID       0x2AD
+#if defined(C5_RVZ) && !defined(C5_MLENS)
+#error "C5_RVZ nur zusammen mit C5_MLENS"
+#endif
 #if defined(C5_PEAK) || defined(C5_BLINK)
 #define P2_SW       6                                          /* Bit 5: 2.34 PEAKING DUNKEL (verworfen) bzw. 2.36 PEAKING BLINKT */
+#elif defined(C5_MLENS) && defined(C5_RVZ)
+#define P2_SW       7                                          /* 2.80: Zeile 6 = Bit 5 REVIEW ZOOM AF (mod_sw.h MSW_RVZ),
+                                                                  Zeile 7 = Bit 6 M LENS APERTURE, kein P2_SKIP */
 #elif defined(C5_MLENS)
 #define P2_SW       7                                          /* 2.56: Zeile 6 leer (Bit 5 = PEAKING BLINKT der 2.36-Linie,
                                                                   hier ohne Funktion), Zeile 7 = Bit 6 M LENS APERTURE */
 #define P2_SKIP     0x20                                       /* Bits ohne Zeile: kein Text, rechts ohne Wirkung */
 #else
 #define P2_SW       5
+#endif
+#if P2_SW > C5_ROWS
+#error "Seite 2 hat mehr Schalter als C5 Zeilen"
 #endif
 #define P2_PAGE     0x80
 #define P2_INV      0x04                                       /* Bits mit umgekehrtem Sinn (mod_sw.h MSW_INV) */
@@ -129,7 +211,10 @@ static const char *const p2_txt[P2_SW][2] = {               /* [Zeile][0 = an, 1
 #ifdef C5_BLINK
     { T("PEAKING BLINKT: AN", "PEAKING BLINK: ON"), T("PEAKING BLINKT: AUS", "PEAKING BLINK: OFF") },
 #endif
-#ifdef C5_MLENS
+#if defined(C5_MLENS) && defined(C5_RVZ)
+    { T("ZOOM AUF FOKUS: AN", "REVIEW ZOOM AF: ON"), T("ZOOM AUF FOKUS: AUS", "REVIEW ZOOM AF: OFF") },  /* Bit 5 */
+    { T("M OBJ BLENDE: AN", "M LENS APERTURE: ON"), T("M OBJ BLENDE: AUS", "M LENS APERTURE: OFF") },
+#elif defined(C5_MLENS)
     { " ", " " },                                              /* Bit 5: nicht belegt (P2_SKIP) */
     { T("M OBJ BLENDE: AN", "M LENS APERTURE: ON"), T("M OBJ BLENDE: AUS", "M LENS APERTURE: OFF") },
 #endif
@@ -242,7 +327,13 @@ static void c5_label(void *page, int row)
         fw_set_text(w, buf);
         return;
     }
-    off = ((c5_bits(c5_store()) ^ C5_INV) >> row) & 1;
+#ifdef C5_EYE1
+    if (row >= C5_LOOP) {                                      /* leere Zeilen hinter der Objektivzeile */
+        fw_set_text(w, " ");
+        return;
+    }
+#endif
+    off = ((c5_bits(c5_store()) ^ C5_INV) >> ROW_BIT(row)) & 1;
     fw_set_text(w, c5_txt[row][off]);
 }
 
@@ -271,7 +362,48 @@ static void c5_reg(void *b)
 #define FIVE_SLOT_X 464
 static const unsigned short c5_tab_x[TAB_ICONS] = { 16, 64, 112, 160, 208, 224, 272, 320, 368, 416 };
 
-void c5_build(void *page)
+#ifdef C5_EYE1
+/* Fokuskette je Seite (Review 2.87 N60): auf Seite 1 sind die Zeilen hinter der Objektivzeile leer und sollen nicht
+ * ansteuerbar sein. Die Firmware nimmt je Richtung den ERSTEN Eintrag der Verweisliste des fokussierten Widgets
+ * (FUN_02707fb8: Vektor +0x28, begin = [+0x2C], end = [+0x30], Eintrag {Ziel, Richtung}, angelegt von fw_link). Hier wird das
+ * Ziel dieses Eintrags umgehaengt (kein malloc, keine neue Liste): Seite 1 Objektivzeile RUNTER -> Tab-Zeile und Tab-Zeile
+ * HOCH -> Objektivzeile; Seite 2 wie gebaut (RUNTER -> naechste Zeile, HOCH -> letzte Zeile). */
+#define DIR_UP      0x1e
+#define DIR_DOWN    0x1f
+#ifdef C5_GOLD
+__attribute__((noinline))                                      /* 2.89: Platz im 4-KiB-Slot (sonst zweimal eingebettet) */
+#endif
+static void c5_relink(void *from, void *to, u32 dir)
+{
+    u32 **p, **e;
+    if (!from || !to)
+        return;
+    p = *(u32 ***)((u8 *)from + 0x2c);
+    e = *(u32 ***)((u8 *)from + 0x30);
+    for (; p != e; p++) {
+        if ((*p)[1] == dir) {
+            (*p)[0] = (u32)to;
+            return;
+        }
+    }
+}
+
+static void c5_chain(void *tab, void *foc, void *next, void *last, u32 page2)
+{
+#ifdef C5_GOLD
+    /* Seite 1: Objektivzeile RUNTER -> GOLDEN HOUR (= next, wie gebaut), GOLDEN HOUR RUNTER -> Tab, Tab HOCH ->
+     * GOLDEN HOUR; Seite 2 wie gebaut (next RUNTER -> letzte Zeile, Tab HOCH -> letzte Zeile) */
+    (void)foc;
+    c5_relink(next, page2 ? last : tab, DIR_DOWN);
+    c5_relink(tab, page2 ? last : next, DIR_UP);
+#else
+    c5_relink(foc, page2 ? next : tab, DIR_DOWN);
+    c5_relink(tab, page2 ? last : foc, DIR_UP);
+#endif
+}
+#endif
+
+MINSZ void c5_build(void *page)
 {
     void *b, *root, *head, *tab, *foot, *row[C5_ROWS], *w;
     int i;
@@ -318,6 +450,9 @@ void c5_build(void *page)
         fw_link(row[i], i ? row[i - 1] : tab, 0x1e);
         fw_link(row[i], i + 1 < C5_ROWS ? row[i + 1] : tab, 0x1f);
     }
+#ifdef C5_EYE1
+    c5_chain(tab, row[ROW_FOC], row[ROW_FOC + 1], row[C5_ROWS - 1], p2_bits(c5_store()) & P2_PAGE);
+#endif
     fw_set_root((u8 *)page + 0xc, root);
     for (i = 0; i < C5_ROWS; i++)
         c5_label(page, i);
@@ -339,6 +474,13 @@ static void p2_flip(void *page, void *st)
     int i;
     u32 b = p2_bits(st) ^ P2_PAGE;
     fw_set_put(st, P2_ID, (int)b, 0);
+#ifdef C5_EYE1
+    {
+        void *tab = fw_find(page, RES(0x002)), *foc = fw_find(page, ROWC(ROW_FOC));
+        void *next = fw_find(page, ROWC(ROW_FOC + 1)), *last = fw_find(page, ROWC(C5_ROWS - 1));
+        c5_chain(tab, foc, next, last, b & P2_PAGE);
+    }
+#endif
     for (i = 0; i < C5_ROWS; i++)
         c5_label(page, i);
     w = fw_find(page, R_FIVE);
@@ -370,7 +512,7 @@ u32 c5_focus(void *page, u32 res)
     return res == RES(0x000) ? RES(0x002) : res;
 }
 
-void c5_event(void *page, u32 ev, u32 p3, u32 p4)
+MINSZ void c5_event(void *page, u32 ev, u32 p3, u32 p4)
 {
     u32 focus = *(u32 *)((u8 *)page + PAGE_FOCUS);
     u32 dir, step, group, dbg, next;
@@ -418,11 +560,11 @@ void c5_event(void *page, u32 ev, u32 p3, u32 p4)
     }
     if (ev == EV_RIGHT && focus != RES(0x002)) {               /* rechts auf einer Zeile: Bit der Zeile umschalten */
         int i;
-        for (i = 0; i < C5_SW; i++) {
+        for (i = 0; i < C5_LOOP; i++) {
             if (focus == ROWC(i)) {
                 void *st = c5_store();
                 if (st) {
-                    fw_set_put(st, C5_ID, (int)(c5_bits(st) ^ (1u << i)), 0);
+                    fw_set_put(st, C5_ID, (int)(c5_bits(st) ^ (1u << ROW_BIT(i))), 0);
                     c5_label(page, i);
                 }
                 break;
