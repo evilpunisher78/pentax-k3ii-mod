@@ -37,6 +37,9 @@ trademarks of their respective owners and are used here only to describe compati
 - **B&W mode on the movie switch**, Fx button cycles the looks Satobi and Gold (from the K-1 firmware)
 - **Auto-ISO minimum shutter speed** (fixed or k x focal length), **ISO 50 / 64 / 80**, **shutter count** in Firmware Info
 
+**More details:** [FEATURES.md](FEATURES.md) explains every function: what it does, how to switch it on and use it,
+what you see on screen and its limits.
+
 ## Menus C5 and C6 (after C4)
 
 Two extra tabs **5** and **6** follow C4; the rear dial or the tab row moves between them like between the camera's own
@@ -66,7 +69,7 @@ OK = toggle**. Lens row: right or OK starts editing, then left/right or the rear
 | 38 | Mono Lever | B&W mode on the movie switch |
 | 39 | Fx Looks | Fx button cycles Satobi and Gold |
 
-Defaults: Eye Detection on; Zoom to AF Point, M Lens Aperture and LV Golden Hour off until you switch them on.
+Defaults, grey values and details of every row: [FEATURES.md](FEATURES.md#menus-c5-and-c6).
 
 Settings from 2.76 are kept (same setting bits). Note for 2.76 users: the old "EYE FRAME: OFF"
 now means "Eye Detection: Off"; the old ZOOM TO EYE / CAF TO EYE settings have no effect any more.
@@ -94,6 +97,12 @@ LENS2 = Pentax-M 50/1.4, 50, 1.4, 400
 AISO_SLOW = 1XF
 AISO_STD  = 1.5XF
 AISO_FAST = 1/250
+
+# Highlight metering (C5 row 30 "CW Meter" = Highlight), values in 1/3 EV (0..9)
+#   HIGHLIGHT_MAX = max brightening (3 = +1 EV, 0 = darken only)
+#   HIGHLIGHT_RES = headroom to clipping (3 = 1 EV; sky blown out -> larger, too dark -> smaller)
+HIGHLIGHT_MAX = 3
+HIGHLIGHT_RES = 3
 ```
 
 - **A lens:** power on, select the profile in C5 row 27 "Lens". Leave the ring on "A".
@@ -102,7 +111,7 @@ AISO_FAST = 1/250
 - **Auto ISO:** switch on C5 row 29 "Auto ISO Shutter", choose Slow/Standard/Fast in the camera's Auto-ISO menu. With
   a manual lens the focal length comes from the selected profile.
 - **Highlight metering:** C5 row 30 "CW Meter" = Highlight, choose center-weighted metering; Live View shows the
-  offset ("L-1.3"). Tuning with `HIGHLIGHT_MAX` / `HIGHLIGHT_RES`, see `sdcard/MODCFG.INI`.
+  offset ("L-1.3"), tuning with `HIGHLIGHT_MAX` / `HIGHLIGHT_RES`.
 
 ## Quick start: installer
 
