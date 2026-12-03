@@ -121,7 +121,11 @@ F 1234 #######--- 1750
 ### Golden / blue hour indicator
 
 C6 row 37 **LV Golden Hour** (default Off). A small box in the top icon row of the Live View, left of the GPS icon,
-shows the time until or the time left of the golden and the blue hour, calculated from the built-in GPS:
+shows the time until or the time left of the golden and the blue hour, calculated from the built-in GPS.
+
+**The box only appears around sunrise and sunset:** from one hour before the phases start until they are over.
+In the evening that is from one hour before the golden hour until the end of the blue hour, in the morning from one
+hour before the blue hour until the end of the golden hour. The rest of the day nothing is shown.
 
 | Text | Meaning |
 |---|---|
@@ -138,8 +142,7 @@ Use: switch row 37 on, switch on the camera's GPS and wait outdoors for a GPS fi
 
 - without GPS fix, or when the GPS data has not been updated for 10 seconds,
 - in movie Live View,
-- outside the time window: more than one hour before the golden hour (evening) or the blue hour (morning), and after
-  the phase has ended.
+- outside the time window described above.
 
 ## Eye detection
 
@@ -435,8 +438,9 @@ aperture.
 **"Highlight" in row 30 is grey.** The current metering mode is not center-weighted. Highlight metering only replaces
 center-weighted metering, and only in Live View.
 
-**No golden hour box.** Row 37 on, camera GPS on, GPS fix outdoors, still-photo Live View, and within one hour before
-the golden (evening) or blue (morning) hour until the end of the phase.
+**No golden hour box.** Normal most of the day: it only appears from one hour before the golden (evening) or blue
+(morning) hour until the end of the phases. Also needed: row 37 on, camera GPS on, GPS fix outdoors, still-photo
+Live View.
 
 **No green eye frame.** Eye Detection must be on, Live View must run with AF area "Face Detection", and a face must be
 detected.
