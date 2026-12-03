@@ -1,4 +1,4 @@
-/* hp_layout.h — Stufe 1.76 (notes/stage_hpdiag.md): Layout des Halbdruck-Diagnoseblocks und der lvs-Zellen.
+/* hp_layout.h — Stufe 1.76 (private notes): Layout des Halbdruck-Diagnoseblocks und der lvs-Zellen.
  * Gemeinsam fuer tools/hp/hp_hooks.c (Blob HPDC, schreibt) und tools/hp/hp_file.c (Blob FD3SN, liest/schreibt Datei).
  * Spiegel in Python: tools/hp/read_hpdg.py (Auswerter) und tools/cave/build_stage_hpdiag.py (Referenz). */
 #ifndef HP_LAYOUT_H
@@ -94,7 +94,7 @@
 #define HP_FL_F3BA8   0x08u
 #define HP_FL_MOVIE   0x80u     /* this+0xef (= FUN_026f1ac0 beim LV-Init, Movie-Schalterstellung) */
 
-/* ---- Stufe 1.80 (notes/stage_hppoll.md, Blob HPDC2 / FD3SN2, nur mit -DHP_POLL): pegelgesteuertes Oeffnen/Schliessen im
+/* ---- Stufe 1.80 (private notes, Blob HPDC2 / FD3SN2, nur mit -DHP_POLL): pegelgesteuertes Oeffnen/Schliessen im
  * Periodik-Hook. Der Block bleibt 0x1700 B ("HPD1"), Layoutnummer 2; die Felder liegen im bisher ungenutzten Bereich
  * +0x2A0..0x2FF. Alle Zellen schreibt nur der Periodik-Hook (hp_tick_c / hp_tick_post). */
 #define HP_LAYOUT2    2u
@@ -125,7 +125,7 @@
 #define HP_PA_LASTOP  0x2ECu    /* letzte Poll-Aktion: 0 keine, 3 zu, 4 auf */
 /* Zusaetzliche Eintraege im Poll-Ring (Art / Gate): 'A' Poll oeffnet ('1','2' = Versuch), 'Z' Poll schliesst ('1','2'),
  * 'B' gebremst ('o' Oeffnen / 'c' Schliessen), 'L' Versuchsgrenze ('o' / 'c') */
-/* ---- Stufe 2.50 "hpfix" (notes/stage_hpfix.md, Blob HPDC3, nur mit -DHP_FIX, das -DHP_POLL einschliesst): der op-Hook setzt
+/* ---- Stufe 2.50 "hpfix" (private notes, Blob HPDC3, nur mit -DHP_FIX, das -DHP_POLL einschliesst): der op-Hook setzt
  * den Merker HP_PA_FLAG schon VOR dem Senden, wenn FUN_02316a4c op4 in MF bei gehaltenem (oder vor < HP_FX_WIN_MS gehaltenem)
  * S1 ausfuehrt. Layoutnummer 3; neue Felder im letzten freien Stueck +0x2F0..0x2FF. */
 #define HP_LAYOUT3    3u

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_fd3.py — Quelle + Assembler + C-Blob + Selbsttests fuer Stufe "fd3" (eigene Augensuche/-verfolgung).
-Basis Stufe 48 (eye2 Hi-Res). Notiz: notes/stage_fd3.md.
+Basis Stufe 48 (eye2 Hi-Res). Notiz: private notes.
 
   CAVE4E/HEYED  Augen-Producer = CAVE4C (Stufe 13, Quelltext 1:1) + drei eingefuegte Aufrufe:
                 (1) nach R/S: `bl pre_glue; mov r11, r0` -> C fd3_pre: eye_locate auf dem LV-Hauptframe mit der
@@ -40,7 +40,7 @@ M32 = 0xFFFFFFFF
 FD3_DIR = ROOT / "tools/fd3"
 ZIG_VERSION = e2.ZIG_VERSION
 # Modell: austauschbar (paralleler Agent trainiert eye_model_<Name>.h); jede Aenderung aendert FD3M/FD3C/FD3CT
-EM_MODEL = FD3_DIR / "eye_model_D.h"     # Runde 3: Modell D (notes/fd3_model_training.md), vorher eye_model.h (A)
+EM_MODEL = FD3_DIR / "eye_model_D.h"     # Runde 3: Modell D (private notes), vorher eye_model.h (A)
 EM_MODEL_SIZE = 148_572                  # exakte Groesse .model: Tests+Blaetter 148 440 B + Stufentabelle 11x12 B (Audit)
 
 # ---------------------------------------------------------------------------
@@ -93,14 +93,14 @@ HOOK_FRM, HOOK_FRM_ORIG, RING_ADV = 0x02673A40, "69fbffeb", 0x026727EC
 HOOK_FREE, HOOK_FREE_ORIG, FREE_CONT = 0x0266510C, "f0472de9", 0x02665110
 # In Basis 48 belegt + Reservierungen: fd3 darf nichts davon beruehren
 BUSY = e2.BUSY + [(0x02AA8000, 0x02AAC000, "eye2 (CAVE4D/CAVEV2/EYE2C2)")]
-CAVE_END = 0x02BA0000      # Ende Kandidat 1 (notes/code_cave.md, MMU 1:1 Section, XN=0, lesbar/ausfuehrbar)
+CAVE_END = 0x02BA0000      # Ende Kandidat 1 (private notes, MMU 1:1 Section, XN=0, lesbar/ausfuehrbar)
 
 VERSIONS = {52: "fd3 Augensuche (eye_locate im FDS-Task)", 53: "Rollback 13r nach Stufe 1.52",
             54: "fd3 Augensuche + Tracker-Task", 55: "Rollback 13r nach Stufe 1.54",
             56: "fd3 Diagnose (1.52 + Histogramm/Stellen/Zeiger)", 57: "Rollback 13r nach Stufe 1.56",
             58: "fd3 Fix Zeigerfenster bis 0xC0000000 (1.56 + FD3CH/EYE2C4)", 59: "Rollback 13r nach Stufe 1.58",
             60: "fd3 schnell: erst kopieren, dann rechnen (1.58 + FD3CF statt FD3CH)", 61: "Rollback 13r nach Stufe 1.60"}
-# 1.56 (notes/stage_fd3.md 15): Diagnose-Variante FD3CD = FD3C + -DFD3_DIAG=1, gleicher Slot 0x02AAD000 (wie FD3CT,
+# 1.56 (private notes 15): Diagnose-Variante FD3CD = FD3C + -DFD3_DIAG=1, gleicher Slot 0x02AAD000 (wie FD3CT,
 # schliesst FD3C/FD3CT aus). Diagnosefelder im Block ab 0x3ac (fd3_glue.c OFFCHK), nur FDS-Task schreibt.
 DG_QMAGIC = 0xFD3DA000
 DG_HIST, DG_QCNT, DG_LCNT, DG_QFPTR, DG_QLPTR, DG_QLCHK = 0x3ac, 0x3c4, 0x3ce, 0x3d0, 0x3d4, 0x3d8
@@ -237,7 +237,7 @@ BLOBS = [("FD3C", 0, "C-Blob fd3 1.52 (zig, fd3_glue.c+eye_locate.c, Modell in F
 DIAG_BLOBS, HIRAM_BLOBS = ("FD3CD", "FD3CH"), ("FD3CH",)
 SAME_SLOT = ("FD3CT", "FD3CD", "FD3CH")          # weitere Varianten im Slot 0x02AAD000 (neben FD3C)
 EYE2_FOR = {"FD3CH": "EYE2C4"}                     # eye2-Blob je fd3-Blob (sonst EYE2_BLOB)
-# ---- 1.60 (notes/stage_fd3.md 17): FD3CF = FD3CH + -DFD3_FAST=1 (erst kopieren, dann rechnen; eye_fast.c statt
+# ---- 1.60 (private notes 17): FD3CF = FD3CH + -DFD3_FAST=1 (erst kopieren, dann rechnen; eye_fast.c statt
 # eye_locate.c; eye2 aus; Zeitklassen + CPU-Eichung). Gleicher Slot, gleiches Modell FD3M, EYE2C4 bleibt im Image (tot).
 FAST_BLOBS = ("FD3CF",)
 BLOBS.append(("FD3CF", 0, "C-Blob fd3 1.60 (zig, fd3_glue.c -DFD3_DIAG=1 -DFD3_HIRAM=1 -DFD3_FAST=1: Gesichtsausschnitt "
@@ -523,7 +523,7 @@ class fastcfg:
 
 
 class layout:
-    """1.58 (notes/stage_fd3.md 16): Adress-Layout fuer Emulator + Referenz setzen (e2.LAYOUTS: fds/raw/fdls/P/Puffer/
+    """1.58 (private notes 16): Adress-Layout fuer Emulator + Referenz setzen (e2.LAYOUTS: fds/raw/fdls/P/Puffer/
     Halde gemischt hoch/niedrig, je eine Struktur genau bis 0xC0000000, HS/HX ueber 0x80000000). hiram = Referenz mit
     DRAM_HI 0xC0000000 (FD3CH/EYE2C4). Emu/Uni NACH dem Setzen anlegen (Mapping im Konstruktor)."""
     def __init__(self, name, hiram):
@@ -3593,7 +3593,7 @@ def selftest_tracker(emu, res, quick):
 
 
 # ---------------------------------------------------------------------------
-# 1.58: FD3CH (+ EYE2C4) mit Zeigern/Puffern/Block oberhalb 0x80000000 (notes/stage_fd3.md 16)
+# 1.58: FD3CH (+ EYE2C4) mit Zeigern/Puffern/Block oberhalb 0x80000000 (private notes 16)
 # ---------------------------------------------------------------------------
 def selftest_hiram(res, quick):
     """FD3CH (DRAM_HI 0xC0000000, mit EYE2C4) gegen die Referenz (DRAM_HI 0xC0000000) in allen Adress-Layouts
@@ -3633,7 +3633,7 @@ def selftest_hiram(res, quick):
 
 
 # ---------------------------------------------------------------------------
-# 1.60: FD3CF (erst kopieren, dann rechnen; notes/stage_fd3.md 17)
+# 1.60: FD3CF (erst kopieren, dann rechnen; private notes 17)
 # ---------------------------------------------------------------------------
 def selftest_cal(emu, seed=611):
     """Eichlauf (jedes 64. FD-Ergebnis): Emulator == Referenz (Bloecke je Fenster, min/EMA/max), Instruktionen je Block

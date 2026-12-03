@@ -1,5 +1,5 @@
 /*
- * mod_slap.c — Blob SLAP (Stufe 2.71 "slow_aperture", notes/stage_slow_aperture.md, Machbarkeit notes/feas_slow_aperture.md)
+ * mod_slap.c — Blob SLAP (Stufe 2.71 "slow_aperture", private notes, Machbarkeit private notes)
  * @0x02B52000. "Langsame Blende": Wartezeit zwischen Abblenden (Kmd 1) und Belichtung (Kmd 2) fuer Objektive mit
  * traegen Lamellen (Body 2026-11-30, M 50/1.4: Hebel frei -> ~0,4 s bis f/8).
  *
@@ -16,13 +16,13 @@
  *   && kein LV (Capture+0x340 == 0) && Verschluss wird benutzt (cps+0xCBD == 0)
  * wartet sie, bis Kmd 1 fertig ist (fe+0x37 != 1 = Meldung 0x400001: Spiegel oben, Hebel am Ziel; hoechstens 2000 ms),
  * prueft seq+0x4B4 == 0 (keine el. Blende) und schlaeft dann ms per FUN_0270bf34 (tk_dly_tsk-Huelle).
- * SLAP_LV (Stufe 2.73, notes/stage_mlav_lv.md): kein LV-Ausschluss mehr (LV-Aufnahme = FUN_02637d80 mit Kmd 1; der
+ * SLAP_LV (Stufe 2.73, private notes): kein LV-Ausschluss mehr (LV-Aufnahme = FUN_02637d80 mit Kmd 1; der
  * Hebel ist im LV ab 2.73 frei, wenn MLAV gilt). Grund 7 kommt dann nicht mehr vor.
  * Diagnose: Satz SLAP_REC (0x40 B, Adresse per -DSLAP_REC, mod_slap.h), je Einschalten neu angelegt.
  * SLAP_MIN (Stufe 2.76, oeffentlich): Satz nur 0x10 B (Magic, Boot-Fingerabdruck, letztes otm, Kmd-1-Zaehler fuer
  * Grund 2), alle Diagnosefelder entfallen; Ablauf und Gruende unveraendert.
  *
- * SLAP_PROF (Stufe 2.75, notes/stage_slow_aperture.md Abschnitt 10): Wartezeit je Objektivprofil statt global.
+ * SLAP_PROF (Stufe 2.75, private notes Abschnitt 10): Wartezeit je Objektivprofil statt global.
  *   ms = 4. Feld des aktiven Profils (Setting 0x2AC, nur gueltig wenn seine Brennweite auf den SR-Index 0x94 faellt,
  *   wie prof_f10 in mod_mlav.c; Parser mod_lens.h -DML_DLY). SLOW_APERTURE_MS wird NICHT mehr gelesen (Grund 4 kommt
  *   nicht mehr vor). Neue Gruende: 11 kein gueltiges Profil, 12 Profil ohne Wartezeit (4. Feld fehlt oder 0),

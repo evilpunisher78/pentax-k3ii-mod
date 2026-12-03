@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_lvdiag2.py — Stufe 2.24 "lvdiag2" (Diagnose in RAM sammeln, Datei nur beim Oeffnen von [Firmware Info]),
-Basis 2.10 (LV-Zeile wie 2.10: HLVF2 bleibt), Rueckweg 2.25. Notiz: notes/stage_lvdiag2.md. Quelle tools/mod/mod_lvdiag2.c.
+Basis 2.10 (LV-Zeile wie 2.10: HLVF2 bleibt), Rueckweg 2.25. Notiz: private notes. Quelle tools/mod/mod_lvdiag2.c.
 Image 2.24 = s210 + MLVK + HPER3/HETA3/HETB3 (Stellen wie HPER/HETA/HETB) + HFWI + Version.
 
   MLVK   C-Blob 0x02B26000 (Slot 0x4000): +0 hper_stub, +4 heta_stub, +8 hetb_stub, +0xC hfwi_stub.

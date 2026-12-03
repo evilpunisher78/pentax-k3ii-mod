@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_aisolbl.py — Stufe 2.06 AUTO-ISO-Dialog zeigt die wirksame Zeit (Basis 2.04, Rueckweg 2.07).
-Notiz: notes/stage_aisolbl.md, Grundlage notes/feas_aiso_label.md. Quelle tools/mod/mod_aisolbl.c + .ld, Parser
+Notiz: private notes, Grundlage private notes. Quelle tools/mod/mod_aisolbl.c + .ld, Parser
 tools/mod/mod_aiso_rule.h (gemeinsam mit MAISO 2.02). Image 2.06 = s204 + MALBL + HALBL + Version.
 
   MALBL  C-Blob 0x02AF6800 (Slot 0x800): nach dem Original-Label-Setzer FUN_024ed518 eigener Text "1/Ns" in den
@@ -744,7 +744,7 @@ def selftest_pointers(e):
 
 def selftest_consistency(e):
     """Regel-Erkennung Anzeige == MAISO: eigener Text genau dann, wenn die MAISO-Referenz eine eigene Regel sieht
-    (nur der Parser ist gemeinsam; Zahlenabweichungen siehe notes/stage_aisolbl.md 1, review_aisolbl N1)"""
+    (nur der Parser ist gemeinsam; Zahlenabweichungen siehe private notes 1, review_aisolbl N1)"""
     vals = ["FW", "1/500", "1/1", "1/8000", "1/8001", "1/0", "2XF", "1.5xf", "1,5F", "0.1XF", "10XF", "10.1XF", "0XF",
             "XF", "2.XF", "2.55XF", "1/500 #c", "1/500;c", "2XF\tx", "#1/500", " 1/500", "1 / 500", "", "abc", "1/12a",
             "1/99999999999", "100XF", "1.0XF", "01/500", "1/0500", "0010XF"]

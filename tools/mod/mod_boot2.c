@@ -1,5 +1,5 @@
 /*
- * mod_boot2.c — Stufe 2.00 "A" (notes/stage_cfg.md): Blob MBOOT2 @0x02AF4000, Boot-Task laedt MODCFG.INI von D:.
+ * mod_boot2.c — Stufe 2.00 "A" (private notes): Blob MBOOT2 @0x02AF4000, Boot-Task laedt MODCFG.INI von D:.
  *
  * Nachfolger von mod_boot.c (1.98, am Body ok). Hook HBOOT 0x0230A480 unveraendert (`bl 0x0270c3cc` -> `bl MBOOT2`).
  * Huelle und Hook-Teil wie 1.98 (Einmal-Pruefung, Task-ID-Reserve, tk_cre_tsk + tk_sta_tsk), aber Anker-Layout 2

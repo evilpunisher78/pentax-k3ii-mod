@@ -1,5 +1,5 @@
 /*
- * mod_cfgd.c — Stufe 2.00 "A" (notes/stage_cfg.md): Blob MODC2 @0x02AF2400, MODCFG.INI automatisch nach dem Boot + Log.
+ * mod_cfgd.c — Stufe 2.00 "A" (private notes): Blob MODC2 @0x02AF2400, MODCFG.INI automatisch nach dem Boot + Log.
  *
  * Nachfolger von mod_ini.c (1.96, nie am Body). Einsprung +0 nur aus der Boot-Task von MBOOT2 (mod_boot2.c), einmal je
  * Einschalten, nachdem D: gemountet ist. Kein Hook im Menue, kein Datei-IO aus anderen Tasks, nur Laufwerk D: (SD2).

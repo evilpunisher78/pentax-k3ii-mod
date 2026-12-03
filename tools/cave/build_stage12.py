@@ -3,7 +3,7 @@
 build_stage12.py — Quelle + Assembler fuer Stufe 12 "face_eye_af" (Ver:1.21).
 
 Einzige Quelle der Cave-Bytes fuer die apply_patch.py-Eintraege
-CAVE4/HEYE, CAVE5/HEYZ, CAVE6/HCAF, CAVE7/HLUP (siehe notes/stage12_face_eye_af.md).
+CAVE4/HEYE, CAVE5/HEYZ, CAVE6/HCAF, CAVE7/HLUP (siehe private notes).
 
   PYTHONPATH=build/pylib python3 tools/cave/build_stage12.py            # Listing + Hex + Selbsttest
   PYTHONPATH=build/pylib python3 tools/cave/build_stage12.py --entries  # Python-Eintraege fuer apply_patch.py

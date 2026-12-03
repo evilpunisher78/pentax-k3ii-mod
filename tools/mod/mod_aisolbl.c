@@ -1,10 +1,10 @@
 /*
- * mod_aisolbl.c — Blob MALBL (Stufe 2.06, notes/stage_aisolbl.md): AUTO-ISO-Dialog des Statusbilds zeigt die wirksame
+ * mod_aisolbl.c — Blob MALBL (Stufe 2.06, private notes): AUTO-ISO-Dialog des Statusbilds zeigt die wirksame
  * Mindestzeit der eigenen Regel (AISO_SLOW/AISO_STD/AISO_FAST aus MODCFG.INI, Stufe 2.02) statt "Slow/Standard/Fast".
  *
  * Hook HALBL 0x023C2F50 in FUN_023c2ef0 (Fokus-ein des Unterdialogs Gruppe 0x131b, vtable 0x02A6022C +0x64):
  *     bl 0x024ed518  ->  bl MALBL      (r0 = Optionslisten-Widget 0x0131B007, r1 = Stellung 0xFF/0/1 aus this+0xe7)
- * Nach dem Aufruf sind r0..r3/r12 tot, Rueckgabe ungenutzt (notes/feas_aiso_label.md 2).
+ * Nach dem Aufruf sind r0..r3/r12 tot, Rueckgabe ungenutzt (private notes 2).
  *
  * Ablauf (immer genau EIN Aufruf des Originals FUN_024ed518 mit unveraenderten Argumenten):
  *  1. Steht im Textobjekt t = *(w+4) noch unsere Zeile (t+0x90 == Zeile im RAM): Cache w+0x25 = 0, damit das Original

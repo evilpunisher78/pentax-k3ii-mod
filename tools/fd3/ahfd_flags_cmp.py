@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ahfd_flags_cmp.py — 1.82 (notes/stage_fd3.md 25): AHFD mit Flags 9 (Original) gegen Flags 1 (Patch AFL1) im Emulator.
+"""ahfd_flags_cmp.py — 1.82 (private notes 25): AHFD mit Flags 9 (Original) gegen Flags 1 (Patch AFL1) im Emulator.
 Prueft: Patchstelle im Image, AHIP-Konfiguration (cfg0/cfg1/Tabelle), Gesichter (Box/Yaw/Konfidenz/ID) ueber Frontal- und
 Yaw-Klassen inkl. Tracking ohne HW-Kandidat. Erwartet: nur cfg0+4 Bit 3, Augen und Roll unterscheiden sich.
   PYTHONPATH=build/pytools:build/pylib python3 tools/fd3/ahfd_flags_cmp.py     (aus dem Repo-Wurzelverzeichnis, ~2 min)"""

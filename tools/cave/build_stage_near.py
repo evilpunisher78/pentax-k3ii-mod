@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_near.py — Stufe 1.72 (Rueckweg 1.73): 1.68 + Vorgabe "kameranahes Auge" bei gedrehtem Kopf (Yaw).
-Notiz: notes/stage_fd3.md Abschnitt 23.
+Notiz: private notes Abschnitt 23.
 
   FD3CN  C-Blob 0x02AAD000 (Slot wie FD3CS; tools/fd3/fd3_glue.c -DFD3_NEAR=1 auf den FD3CS-Schaltern): wie 1.68; zusaetzlich
          Befund aus dem AHFD-Yaw (Rohliste +0x44) mit Hysterese 3, bei Vorgabe beide Augen-Slots des ersetzten Records auf

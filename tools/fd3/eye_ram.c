@@ -1,5 +1,5 @@
 /*
- * eye_ram.c — Stufe fd3 1.70 (notes/stage_fd3.md 22): Kaskade wie ez_run (eye_fast.c), aber Modelldaten ueber Zeiger
+ * eye_ram.c — Stufe fd3 1.70 (private notes 22): Kaskade wie ez_run (eye_fast.c), aber Modelldaten ueber Zeiger
  * je Stufe aus einem Parameterblock (er_params, beginnt mit ez_params) — damit kann die Suche dasselbe Modell aus dem
  * Flash-Cave ODER aus einer kompakten RAM-Kopie lesen (nur die ER_NT ersten Baeume je Stufe, die die schnelle Suche
  * benutzt). Rechnung identisch zu ez_run, solange die Daten gleich sind (gleiche Baeume, gleiche Reihenfolge).

@@ -1,5 +1,5 @@
 /*
- * c5_menu2.c — Stufe 1.90 (notes/stage_c5menu.md Abschnitt 8): Menueseite "C5" hinter C4 mit C5_ROWS Schaltern.
+ * c5_menu2.c — Stufe 1.90 (private notes Abschnitt 8): Menueseite "C5" hinter C4 mit C5_ROWS Schaltern.
  *
  * Aufbau wie c5_menu.c (1.88): eigener Screen C5_SCREEN als Objekt der TEST-MODE-Seitenklasse mit vtable-Kopie
  * (c5_build statt FUN_024ac3bc, c5_focus statt 0x024acc20, c5_event statt FUN_024acc9c), eigene GUI-Gruppe 0x1410.

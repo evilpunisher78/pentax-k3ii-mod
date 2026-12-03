@@ -1,4 +1,4 @@
-/* mod_ini.ld — Blob MODC (Stufe 1.96, notes/stage_ini.md) @0x02AF2400, Hook HMENS2; danach weiter nach FD3SN3. */
+/* mod_ini.ld — Blob MODC (Stufe 1.96, private notes) @0x02AF2400, Hook HMENS2; danach weiter nach FD3SN3. */
 ENTRY(mod_entry)
 fw_get_otm   = 0x024C4768;   /* tk_get_otm-Stub (svc #6) */
 fw_malloc    = 0x0270C56C;   /* Firmware-Malloc (Pool, TMO_POL), 0 = Fehler */

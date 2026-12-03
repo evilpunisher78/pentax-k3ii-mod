@@ -1,5 +1,5 @@
 /*
- * eye_track.c — fd3 (2): Augenpaar von Frame zu Frame verfolgen (notes/fd3_eye_locate_track.md).
+ * eye_track.c — fd3 (2): Augenpaar von Frame zu Frame verfolgen (private notes).
  *
  * Je Frame und Auge:
  *  1. Vorhersage (konstante Geschwindigkeit, gedaempft).

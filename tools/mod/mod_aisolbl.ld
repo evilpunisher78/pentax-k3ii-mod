@@ -1,4 +1,4 @@
-/* mod_aisolbl.ld — Blob MALBL (Stufe 2.06, notes/stage_aisolbl.md) @0x02AF6800, Hook HALBL 0x023C2F50. */
+/* mod_aisolbl.ld — Blob MALBL (Stufe 2.06, private notes) @0x02AF6800, Hook HALBL 0x023C2F50. */
 ENTRY(malbl_entry)
 fw_lbl_orig  = 0x024ED518;   /* Optionsliste: Label zum Wert (Original-Ziel des Hooks) */
 fw_cam       = 0x026F1708;   /* Kamera-Singleton */

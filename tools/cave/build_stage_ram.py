@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_ram.py — Stufe 1.70 (Rueckweg 1.71): 1.68 + kompakte Modellkopie im RAM.
-Notiz: notes/stage_fd3.md Abschnitt 22.
+Notiz: private notes Abschnitt 22.
 
   FD3CR  C-Blob 0x02AAD000 (Slot wie FD3CS; tools/fd3/fd3_glue.c -DFD3_RAM=1 auf den FD3CS-Schaltern, eye_ram.c):
          Suche/Parameter/Stabilisierung wie 1.68; Modell aus einer kompakten RAM-Kopie (6 von 30 Baeumen je Stufe,

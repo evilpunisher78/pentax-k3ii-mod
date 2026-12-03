@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_gold3.py - Stufe 2.92.4 (notes/stage_golden.md 10): 2.92.3 mit GOLD3 statt GOLD2.
+build_stage_gold3.py - Stufe 2.92.4 (private notes 10): 2.92.3 mit GOLD3 statt GOLD2.
 Body 2.92.3 (Fotos + Video 240 fps): der Golden-Kasten blinkt im 0,5-s-Takt; dabei verschwinden genau die
 deckenden Pixel (Schrift, Leiste, Striche, Alpha 0xFF), der halbtransparente Hintergrund (Alpha 0x8C) und die
 Kantenglaettung bleiben. Ebene und Zeichnen selbst laufen unauffaellig (kein Takt im eigenen Code). Die Augenrahmen auf

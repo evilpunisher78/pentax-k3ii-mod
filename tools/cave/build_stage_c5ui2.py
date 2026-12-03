@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_c5ui2.py - Stufe 2.92.2 (notes/stage_c5ui.md Abschnitt 11): 2.92.1 mit c5_menu4.c -DC5UI_V2:
+build_stage_c5ui2.py - Stufe 2.92.2 (private notes Abschnitt 11): 2.92.1 mit c5_menu4.c -DC5UI_V2:
   - MENU fuehrt wie bei den Firmware-Reitern zur zuletzt gezeigten Stelle in C5/C6 zurueck (Satz von Screen 0x68 als
     Menuereiter, Settings 0xdd/0xde wie C1..C4, nur mit C4-23 "Menueposition speichern" = 2)
   - Reiterziffern 5/6 in der fetten Ziffernschrift (Textmodus 2) mit den Farben der Reiter-Icons

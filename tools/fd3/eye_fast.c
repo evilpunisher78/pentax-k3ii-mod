@@ -1,5 +1,5 @@
 /*
- * eye_fast.c — Stufe fd3 1.60 (notes/stage_fd3.md 17): Augensuche wie eye_locate.c, aber auf einer KOPIE.
+ * eye_fast.c — Stufe fd3 1.60 (private notes 17): Augensuche wie eye_locate.c, aber auf einer KOPIE.
  *
  * (1) ez_geom/ez_copy: Gesichtsausschnitt in einem Zug in einen eigenen Puffer EZ_N x EZ_N (Stride EZ_N) kopieren,
  *     unterabgetastet auf einen festen Ziel-Augenabstand iodn (nur verkleinern, nie vergroessern; naechster Nachbar

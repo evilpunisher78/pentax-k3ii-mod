@@ -1,4 +1,4 @@
-/* c5_menu4.ld — Blob C5UI (Stufe 2.92 "c5ui", notes/stage_c5ui.md) @0x02B5D000, Slot 0x3000. Daten C5DATC @0x02AF0000
+/* c5_menu4.ld — Blob C5UI (Stufe 2.92 "c5ui", private notes) @0x02B5D000, Slot 0x3000. Daten C5DATC @0x02AF0000
    (vtable-Kopie), Factory C5F2 @0x02AF0380; die GUI-Gruppe 0x1410 (c5_group) liegt im Blob. Texte in .c5txt
    (__c5txt_start..__c5txt_end) kodiert der Builder nach dem Linken in die Firmware-Kodierung um. */
 fw_page_begin    = 0x026D5FE4;

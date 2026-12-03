@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_crop.py — Stufe 1.64 (Rueckweg 1.65): 1.62 + Ausschnitt-Dump C:\\FD3CROP.BIN.
-Notiz: notes/stage_fd3.md Abschnitt 19.
+Notiz: private notes Abschnitt 19.
 
   FD3CG  C-Blob 0x02AAD000 (Slot wie FD3CF; tools/fd3/fd3_glue.c -DFD3_CROP=1 auf den FD3CF-Schaltern): Verhalten 1.60/1.62
          + zweiter malloc-Block (Dump, 0x5500 B) mit Schnappschuessen der 64x64-Kopie (letzter / letzter A / erster C ab

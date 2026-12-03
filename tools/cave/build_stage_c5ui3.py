@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_c5ui3.py - Stufe 2.92.3 (notes/stage_c5ui.md Abschnitt 12): 2.92.2 mit c5_menu4.c -DC5UI_V2 -DC5UI_V3.
+build_stage_c5ui3.py - Stufe 2.92.3 (private notes Abschnitt 12): 2.92.2 mit c5_menu4.c -DC5UI_V2 -DC5UI_V3.
 Ziel: nach Aus/Ein beginnt MENU wie in der Original-Firmware mit Aufnahme 1; die C5/C6-Position gilt nur, solange die
 Kamera an ist.
   - C5/C6 schreibt die gemerkte Zeile 0xde mit Kennbit 0x80 (0x80..0x86). Alle 14 Startfokus-Leser der Firmware werten

@@ -1,5 +1,5 @@
 /*
- * mod_ini.c — Stufe 1.96 (notes/stage_ini.md): Blob MODC @0x02AF2400, Konfig-Datei MODCFG.INI + Log-Ring + Logdateien.
+ * mod_ini.c — Stufe 1.96 (private notes): Blob MODC @0x02AF2400, Konfig-Datei MODCFG.INI + Log-Ring + Logdateien.
  *
  * Einsprung nur aus dem GUI-Kontext: Hook HMENS2 (0x0245F710, FUN_0245f62c baut die Zeile [Firmware Info]) ersetzt
  * HMENS. Ablauf je Oeffnen (Entprellung MOD_GAP_MS gegen Redraws):
@@ -11,7 +11,7 @@
  *   4. Nur wenn LOG=1 in der INI: Ladeergebnis + Eintraege in den Ring, dann neuer Ring-Inhalt in C:\MODLnnnn.TXT
  *      (sonst D:), erste freie Nummer nach der zuletzt benutzten, Existenzprobe open(Modus 1); eine vorhandene Datei
  *      wird nie zum Schreiben geoeffnet.
- *   5. Menuetext "Ver:1.96 sss" (sss = Status, notes/stage_ini.md) im Block; die Huelle springt mit diesem Text
+ *   5. Menuetext "Ver:1.96 sss" (sss = Status, private notes) im Block; die Huelle springt mit diesem Text
  *      nach FD3SN3 (0x02AE0000, Ausloesezaehler + Diagnosedateien wie 1.94) bei unveraendertem sp/lr.
  * Alle Puffer liegen im Block (flacher Stack an den Datei-API-Aufrufen, Grenze wie FD3SN3).
  * Kein .data/.bss; Firmware-Adressen in mod_ini.ld.

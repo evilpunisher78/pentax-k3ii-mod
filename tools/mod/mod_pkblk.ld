@@ -1,4 +1,4 @@
-/* mod_pkblk.ld — Blob PKBLK (Stufe 2.36, notes/stage_pkblk.md) @0x02B3C000, Patch HPKB 0x024E3184 (Peaking-Getter). */
+/* mod_pkblk.ld — Blob PKBLK (Stufe 2.36, private notes) @0x02B3C000, Patch HPKB 0x024E3184 (Peaking-Getter). */
 ENTRY(pkb_get)
 fw_get_otm   = 0x024C4768;   /* tk_get_otm-Stub: 0 = ok, ms in t[1] */
 fw_cam       = 0x026F1708;   /* Kamera-Singleton */

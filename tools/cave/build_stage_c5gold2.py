@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_c5gold2.py - Stufe 2.91 "c5order" (notes/stage_golden.md 9): 2.90 mit neuer Reihenfolge auf C5 Seite 5:
+build_stage_c5gold2.py - Stufe 2.91 "c5order" (private notes 9): 2.90 mit neuer Reihenfolge auf C5 Seite 5:
 Zeile 5 GOLDEN HOUR (Setting 0x151 Bit 7, gesetzt = AN), Zeile 6 Objektivprofil/SR-Brennweite wieder ganz unten,
 Zeile 7 leer. Nur der C5-Teil aendert sich (c5_menu3.c -DC5_GOLD2 statt -DC5_GOLD). Kein Rollback (Rueckweg 1.12).
 

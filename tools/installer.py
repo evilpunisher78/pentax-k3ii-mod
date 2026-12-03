@@ -33,8 +33,8 @@ K3_DEC = ROOT / "build/fwdc230b_dec.bin"      # fixed paths, apply_patch.py read
 K1_DEC = ROOT / "build/k1/k1_dec.bin"
 
 # shown version -> stage id in tools/build_all.py
-RELEASES = {"3.00": "300"}                 # only the current release
-DEFAULT_RELEASE = "3.00"
+RELEASES = {"3.01": "301"}                 # only the current release
+DEFAULT_RELEASE = "3.01"
 
 WARNING = ("Flashing modified firmware can permanently brick your camera. There is no official recovery.\n"
            "This is an unofficial, experimental modification without any warranty. Use at your own risk.\n"

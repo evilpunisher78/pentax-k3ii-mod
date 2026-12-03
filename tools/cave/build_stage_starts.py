@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_starts.py — Stufe 1.68 (Rueckweg 1.69): 1.66 + Startgruppen + zeitliche Stabilisierung.
-Notiz: notes/stage_fd3.md Abschnitt 21.
+Notiz: private notes Abschnitt 21.
 
   FD3CS  C-Blob 0x02AAD000 (Slot wie FD3CA; tools/fd3/fd3_glue.c -DFD3_GRP=1 -DFD3_STAB=1 auf den FD3CA-Schaltern,
          conf 160): Suche mit 3 Startgruppen (eye_grp.c), Halten/Ausreisserschutz im Hauptblock (+0x450..+0x47F,

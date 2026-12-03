@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-c5_gates.py — Schalter-Stubs der Stufe 1.90 (notes/stage_c5menu.md Abschnitt 8): macht bestehende Hooks zur Laufzeit
+c5_gates.py — Schalter-Stubs der Stufe 1.90 (private notes Abschnitt 8): macht bestehende Hooks zur Laufzeit
 abschaltbar, ohne die Cave-Blobs der Funktionen anzufassen. Jeder Hook zeigt statt auf seinen Cave auf einen Stub im
 Blob C5G; der Stub liest das Einstellungsbyte (Setting 0x151 Bank 0, Bitmaske, vom Menue C5 geschrieben) und springt
 entweder in den bisherigen Cave (Bit 0 = Funktion an, Auslieferung) oder fuehrt genau den Original-Befehl der Firmware

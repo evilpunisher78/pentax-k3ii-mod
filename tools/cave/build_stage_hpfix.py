@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_hpfix.py — Stufe 2.50 "hpfix": 2.46 mit HPDC3 statt HPDC2 (korrigierter Halbdruck-Poll). Notiz: notes/stage_hpfix.md.
+build_stage_hpfix.py — Stufe 2.50 "hpfix": 2.46 mit HPDC3 statt HPDC2 (korrigierter Halbdruck-Poll). Notiz: private notes.
 
   HPDC3  C-Blob 0x02AA2000 (tools/hp/hp_hooks.c mit -DHP_FIX, Linkerskript hp_poll.ld), ersetzt HPDC2 im selben Slot. Die
          Sprungtabelle +0/+4/+8/+0xc bleibt, die Hook-Worte HDG2/HUP/HOP und der Schalter-Hook GHTK sind unveraendert.

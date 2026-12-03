@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_public276.py — Stufe 2.76 "public" (oeffentliche Fassung, notes/stage_public276.md): 2.46 "en" plus die am
+build_stage_public276.py — Stufe 2.76 "public" (oeffentliche Fassung, private notes): 2.46 "en" plus die am
 Body bestaetigten Funktionen der privaten Linie, ohne Mess-/Diagnoseteile. Kein Rollback-Image (Rueckweg 1.12).
 
 Basis 2.50 (= 2.46 + Halbdruck-Fix HPDC3). Dazu:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-near_ref.py — 1.72 (notes/stage_fd3.md 23): Python-Referenz der Vorgabe "kameranahes Auge" (fd3_glue.c FD3_NEAR),
+near_ref.py — 1.72 (private notes 23): Python-Referenz der Vorgabe "kameranahes Auge" (fd3_glue.c FD3_NEAR),
 wortgenau wie nr_step/nr_force. Benutzt von build_stage_near.py und der Folgen-Simulation (python3 near_ref.py).
 
 Zustand (Hauptblock): w0 +0x390 = P | C<<8 | n<<16, w1 +0x394 = Track-ID, w2 +0x398 = w0 ^ w1 ^ NR_MAGIC.

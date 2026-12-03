@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_golden.py - Stufe 2.90 "golden2" (= 2.89 "golden" mit GOLD2: veraltete GPS-Daten -> aus); Stufe 2.89 (notes/stage_golden.md, Plan notes/plan_golden.md): 2.88 + Kasten
+build_stage_golden.py - Stufe 2.90 "golden2" (= 2.89 "golden" mit GOLD2: veraltete GPS-Daten -> aus); Stufe 2.89 (private notes, Plan private notes): 2.88 + Kasten
 "Goldene/Blaue Stunde" (2c-schmal) in der LV-Symbolzeile auf OSD-Ebene 1, Schalter C5 Seite 5 "GOLDEN HOUR" (Vorgabe AUS).
 Kein Rollback-Image (Rueckweg Original 1.12).
 

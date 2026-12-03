@@ -1,5 +1,5 @@
 /*
- * fd3_sdlog.c — Stufe 1.62 (notes/stage_fd3.md 18): Diagnose der Stufe 1.60 zusaetzlich als Textdatei auf die Karte.
+ * fd3_sdlog.c — Stufe 1.62 (private notes 18): Diagnose der Stufe 1.60 zusaetzlich als Textdatei auf die Karte.
  *
  * fd3_glue.c wird UNVERAENDERT mit denselben Schaltern wie FD3CF (-DFD3_DIAG=1 -DFD3_HIRAM=1 -DFD3_FAST=1 ...)
  * eingebunden: Blocklayout, get_blk, dg_views (alle Ansichten) sind damit bytegenau die von 1.60. Der Linker behaelt
@@ -20,7 +20,7 @@
 #include "fd3_glue.c"
 
 #ifndef FD3S_CROP
-#define FD3S_CROP 0           /* 1 = 1.64 (notes/stage_fd3.md 19): zusaetzlich C:\FD3CROP.BIN (Ausschnitt-Dump) */
+#define FD3S_CROP 0           /* 1 = 1.64 (private notes 19): zusaetzlich C:\FD3CROP.BIN (Ausschnitt-Dump) */
 #endif
 #if FD3S_CROP && !FD3_CROP
 #error "FD3S_CROP setzt FD3_CROP voraus (Blocklayout/Dump-Block wie FD3CG)"

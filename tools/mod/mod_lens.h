@@ -1,16 +1,16 @@
 /*
- * mod_lens.h — Objektivprofile aus MODCFG.INI (Stufe 2.04, notes/stage_lens.md). Gemeinsam fuer C5-Zeile und EXIF-Teil.
+ * mod_lens.h — Objektivprofile aus MODCFG.INI (Stufe 2.04, private notes). Gemeinsam fuer C5-Zeile und EXIF-Teil.
  *
  * INI:  LENS1 .. LENS9 = <Name>, <mm>[, <Offenblende>]      z. B. "LENS1 = Takumar 50/1.4, 50, 1.4"
  *   Name 1..31 Zeichen (ohne Komma), mm 1..2000 (ganzzahlig), Offenblende 0.7..64 mit hoechstens einer
  *   Nachkommastelle ('.'), optional. Die ganze Zeile hinter '=' ist auf 31 Zeichen begrenzt (MOD_VALLEN).
  *   Ab dem ersten '#' oder ';' ist der Rest Kommentar.
- * Aktives Profil = Setting 0x2AC (global, frei, mitgesichert; notes/feas_lensprofiles.md 6.5) = Profilnummer 1..9,
+ * Aktives Profil = Setting 0x2AC (global, frei, mitgesichert; private notes 6.5) = Profilnummer 1..9,
  * 0 = keins. Gueltig nur, wenn die Profilbrennweite auf den aktuellen SR-Index (Setting 0x94) faellt; sonst gilt
  * "kein Profil" (z. B. nach Aenderung im Pentax-Dialog "Brennweite eingeben").
  * Nur Header-Funktionen (static), kein .data/.bss, keine Division.
  *
- * ML_DLY (Stufe 2.75, notes/stage_slow_aperture.md Abschnitt 10): optionales 4. Feld Wartezeit ms fuer die langsame
+ * ML_DLY (Stufe 2.75, private notes Abschnitt 10): optionales 4. Feld Wartezeit ms fuer die langsame
  *   Blende, "LENSn = <Name>, <mm>, <Offenblende>, <ms>" (z. B. "M 50/1.4, 50, 1.4, 400"). Mit 4 Feldern ist die
  *   Offenblende Pflicht; ms ganzzahlig 0..ML_DLY_MAX. Ungueltiges 4. Feld -> ganze Zeile ungueltig (wie bei den anderen
  *   Feldern). Ohne ML_DLY ist der Parser unveraendert (alte Blobs bytegleich) und eine Zeile mit 4 Feldern ungueltig.

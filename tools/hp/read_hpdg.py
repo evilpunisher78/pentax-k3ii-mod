@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-read_hpdg.py — Auswerter fuer HPDGnnnn.TXT (Stufe 1.76, Halbdruck-Diagnose; notes/stage_hpdiag.md) und Stufe 1.80
-(Layout 2: zusaetzlich Poll-Aktion, notes/stage_hppoll.md). Liest beide Formate. Ab Stufe 2.50 (Layout 3, Merker aus dem
+read_hpdg.py — Auswerter fuer HPDGnnnn.TXT (Stufe 1.76, Halbdruck-Diagnose; private notes) und Stufe 1.80
+(Layout 2: zusaetzlich Poll-Aktion, private notes). Liest beide Formate. Ab Stufe 2.50 (Layout 3, Merker aus dem
 op-Hook) gibt es keine Datei mehr; dann liest --block einen Speicherabzug des Blocks (0x1700 B ab [lvs+0x83B0], binaer oder
 als Hexdump mit Zeilen "oooo: xx xx ...").
 

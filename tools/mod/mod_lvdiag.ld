@@ -1,4 +1,4 @@
-/* mod_lvdiag.ld — Blob MLVI (Stufe 2.20 lvdiag, notes/stage_lvdiag.md) @0x02B20000, Hooks HLVF3/HPER/HETA/HETB. */
+/* mod_lvdiag.ld — Blob MLVI (Stufe 2.20 lvdiag, private notes) @0x02B20000, Hooks HLVF3/HPER/HETA/HETB. */
 ENTRY(lvd_entry)
 mod_cfg_int  = 0x02AF2408;   /* MODC2-Sprungtabelle +8 */
 fw_malloc    = 0x0270C56C;   /* Firmware-Malloc (Pool), 0 = Fehler */

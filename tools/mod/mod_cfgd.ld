@@ -1,4 +1,4 @@
-/* mod_cfgd.ld — Blob MODC2 (Stufe 2.00, notes/stage_cfg.md) @0x02AF2400; Einsprung +0 nur aus der MBOOT2-Task. */
+/* mod_cfgd.ld — Blob MODC2 (Stufe 2.00, private notes) @0x02AF2400; Einsprung +0 nur aus der MBOOT2-Task. */
 ENTRY(mod_entry)
 fw_get_otm   = 0x024C4768;   /* tk_get_otm-Stub (svc #6) */
 fw_malloc    = 0x0270C56C;   /* Firmware-Malloc (Pool, TMO_POL), 0 = Fehler */

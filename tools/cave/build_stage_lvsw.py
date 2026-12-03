@@ -3,7 +3,7 @@
 build_stage_lvsw.py — Stufe 2.30 Teil 2: LV-Blob MLVN = tools/mod/mod_lvmeter.c mit -DMOD_SW (LVPROF/LVWARN/LVFOCUS/LICHTER
 aus Setting 0x2AD = C5 Seite 2 statt INI; mod_sw.h), Hooks HLVF7/HPER6/HETA6/HETB6/HFWI4 an den 2.28-Stellen, Versionen
 2.30/2.31 und das Gesamt-Image (s210 + C5C5/C5DAT5/HC5K1..4/MAISO2/MALBL2 aus build_stage_c5p2.py + MLVN). Basis 2.10,
-Rueckweg 2.31. Notiz notes/stage_c5p2.md. Abgeleitet aus build_stage_lvmeter.py (2.28 bleibt nachbaubar).
+Rueckweg 2.31. Notiz private notes. Abgeleitet aus build_stage_lvmeter.py (2.28 bleibt nachbaubar).
 
   PYTHONPATH=build/pytools:build/pylib python3 tools/cave/build_stage_lvsw.py [--quick|--entries|--check]
 """

@@ -1,7 +1,7 @@
 /*
- * mod_boot.c — Stufe 1.98 (notes/stage_boot.md): Blob MODB @0x02AF4000, Probe "Boot fertig" ohne INI.
+ * mod_boot.c — Stufe 1.98 (private notes): Blob MODB @0x02AF4000, Probe "Boot fertig" ohne INI.
  *
- * Hook HBOOT 0x0230A480 (Steuer-Task FUN_0230a324 vor der Ereignisschleife, einmal je Einschalten, notes/feas_boot_ready.md
+ * Hook HBOOT 0x0230A480 (Steuer-Task FUN_0230a324 vor der Ereignisschleife, einmal je Einschalten, private notes
  * K2): `bl 0x0270c3cc` -> `bl MODB`. Die Huelle sichert r0-r3/r12/lr, ruft mb_hook und springt mit den Original-
  * Argumenten nach 0x0270c3cc (set_flg). mb_hook macht NUR: Einmal-Pruefung im Anker, Task-Objekt fuellen,
  * tk_cre_tsk + tk_sta_tsk ueber die Firmware-Wrapper (Muster fd3 1.54). Kein Datei-IO, kein Warten, kein Malloc.

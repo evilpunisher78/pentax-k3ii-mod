@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_eye2.py — Quelle + Assembler + C-Blob + Selbsttests fuer Stufe "eye2" (Iris-/Pupillenmitte im
-Augen-Producer). Basis Stufe 44 (L13B_NOFX + S14E + SBWE42). Notiz: notes/stage_eye2.md.
+Augen-Producer). Basis Stufe 44 (L13B_NOFX + S14E + SBWE42). Notiz: private notes.
 
   CAVE4D/HEYEC  Augen-Producer = CAVE4C (Stufe 13, Bytes 1:1 aus build_stage13.src_eye2) + an `use_sel` ein
                 `bl glue`: Assembler-Stub baut den Kontext auf dem Stack und ruft den C-Blob EYE2C; der darf die
@@ -10,7 +10,7 @@ Augen-Producer). Basis Stufe 44 (L13B_NOFX + S14E + SBWE42). Notiz: notes/stage_
   EYE2C/EYE2CF  C-Blob 0x02AA9000 (tools/eye2/eye2_glue.c + eye_refine.c, zig cc, eye2.ld):
                 EYE2C  = Bildquelle 1 LV-Hauptframe-Ring lvs+0x9b00 (Ver 1.48),
                 EYE2CF = Bildquelle 2 FD-Bild (Ver 1.50). Gleiche Adresse, schliessen sich aus.
-                EYE2C4 = EYE2C3 mit -DEYE2_HIRAM=1 (Zeigerfenster bis 0xC0000000, Stufe 1.58, notes/stage_fd3.md 16).
+                EYE2C4 = EYE2C3 mit -DEYE2_HIRAM=1 (Zeigerfenster bis 0xC0000000, Stufe 1.58, private notes 16).
   CAVEV2/HVER2  Menue-Versionszeile wie CAVEV (Stufe 14), Fokus-Segment ersetzt durch eye2 "UU/RRgT".
 
   PYTHONPATH=build/pylib:build/pytools python3 tools/cave/build_stage_eye2.py            # Selbsttests + Listing
@@ -967,7 +967,7 @@ A_FDS, A_RAW, A_FDLS, A_P = 0x40200000, 0x40210000, 0x40220000, 0x40230000
 A_FDIMG = 0x40500000
 A_FB = 0x48000000
 STK_LO, STK_SP = 0x40E00000, 0x40F00000
-# 1.58 (notes/stage_fd3.md 16): Adress-Layouts fuer die Tests der HIRAM-Blobs. Am Body (1.56) lag die AHFD-Rohliste
+# 1.58 (private notes 16): Adress-Layouts fuer die Tests der HIRAM-Blobs. Am Body (1.56) lag die AHFD-Rohliste
 # bei 0x84E8..0x87D5 (Kernel-Region 2 0x80020000..0xBFFFFFFF). Jedes Layout mischt hohe und niedrige Adressen; je
 # eine Struktur endet genau an 0xC0000000 (fds: HC, fdls: HB, raw: HA, P: HD, Puffer+Ebene: HF, Block: HE). HS/HX
 # legen Strukturen bzw. den Bildpuffer UEBER 0x80000000 (kommt am Body nicht vor: Region 1 endet 0x7FB00000) -
@@ -1844,7 +1844,7 @@ def selftest_alias(cave4d, blob, n=12, seed=61):
 # --diff: Image-Diff gegen Stufe 44
 # ---------------------------------------------------------------------------
 def selftest_hiram(res, quick=False):
-    """1.58 (notes/stage_fd3.md 16): EYE2C4 (DRAM_HI 0xC0000000) in allen Adress-Layouts (LAYOUTS) gegen die
+    """1.58 (private notes 16): EYE2C4 (DRAM_HI 0xC0000000) in allen Adress-Layouts (LAYOUTS) gegen die
     Referenz mit DRAM_HI = 0xC0000000: Fehlerinjektion (alle Faelle inkl. Spanne ueber 0xC0000000 -> 'Q'), Kette mit
     Stoerungen, zeitliche Logik und Worst Case. Zusaetzlich: EYE2C4 in LOW == Referenz (wie EYE2C3) und Aliasing-Test."""
     out = []

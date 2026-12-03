@@ -2,7 +2,7 @@
 
 Reverse engineering of the Pentax K-3 II firmware 1.12 and a set of patches that add new features
 to the camera. **This repository contains no Ricoh/Pentax firmware.** You bring your own copy of the
-official firmware and the tools build the patched image locally. Current version: **3.00**.
+official firmware and the tools build the patched image locally. Current version: **3.01**.
 
 > **Warning:** Flashing modified firmware can permanently brick your camera. There is no official
 > recovery. Everything here is experimental and comes without any warranty. Use at your own risk.
@@ -13,7 +13,12 @@ trademarks of their respective owners and are used here only to describe compati
 
 ## Features
 
-**New since the last release (2.76)**
+**New in 3.01** (bug fix)
+- The green face/eye frame and the mod's own eye detection now only run with the Live View AF area mode
+  **"Face Detection"**, like the camera's own face frame. In 3.00 they also appeared in the other AF area modes and in
+  manual focus with a different AF area.
+
+**New in 3.00 (since 2.76)**
 - **Redesigned menu pages C5 and C6**: grouped by topic (C5 lens, exposure, focus; C6 Live View displays, looks),
   numbered rows 27-39 like the camera's own menus, value column with On/Off, texts in German or English following the
   camera language, lens profile on top
@@ -71,7 +76,7 @@ OK = toggle**. Lens row: right or OK starts editing, then left/right or the rear
 
 Defaults, grey values and details of every row: [FEATURES.md](FEATURES.md#menus-c5-and-c6).
 
-Settings from 2.76 are kept (same setting bits). Note for 2.76 users: the old "EYE FRAME: OFF"
+Settings from 3.00 and 2.76 are kept (same setting bits). Note for 2.76 users: the old "EYE FRAME: OFF"
 now means "Eye Detection: Off"; the old ZOOM TO EYE / CAF TO EYE settings have no effect any more.
 
 **MENU position:** with C4 "Save Menu Location" on, MENU opens the last C5/C6 row again, like on the camera's own
@@ -115,7 +120,7 @@ HIGHLIGHT_RES = 3
 
 ## Quick start: installer
 
-The installer builds the current version (**3.00**) from your own firmware files. It needs only Python 3.8
+The installer builds the current version (**3.01**) from your own firmware files. It needs only Python 3.8
 or newer (on Windows from python.org, which includes tkinter), no other tools.
 
 1. Download this repository (Code -> Download ZIP) and unpack it.
@@ -124,7 +129,7 @@ or newer (on Windows from python.org, which includes tkinter), no other tools.
 3. Run `python tools/installer.py` (Windows: `py tools\installer.py`), select both files and a target folder,
    confirm the risk and click **Build**. Without a window:
    `python3 tools/installer.py --cli --k3 fwdc230b.bin --k1 fwdc228b.bin --out DIR`
-4. The image is written only if it is byte-identical to the pinned image (sha256). Output `K3II-Mod-3.00/`:
+4. The image is written only if it is byte-identical to the pinned image (sha256). Output `K3II-Mod-3.01/`:
    `fwdc230b.bin`, `original_1.12/fwdc230b.bin` (your official firmware, to flash back), `MODCFG.INI`,
    `README.txt`.
 
@@ -133,7 +138,7 @@ The built images contain Ricoh firmware. Do not share them.
 ## Flash and go back
 
 1. Copy `fwdc230b.bin` to the root of the card in slot 1; MENU -> Setup -> Firmware Update (battery full,
-   do not interrupt). Firmware Info then shows "Ver:3.00".
+   do not interrupt). Firmware Info then shows "Ver:3.01".
 2. Back to stock: flash the official firmware 1.12 the same way (the updater accepts a lower version).
    Settings are kept.
 
@@ -149,13 +154,15 @@ cp fwdc230b.bin firmware/                             # official K-3 II 1.12 (re
 mkdir -p build/k1
 python3 tools/pfw_decrypt.py fwdc230b.bin build/fwdc230b_dec.bin           # official K-3 II 1.12
 python3 tools/k1_decompress.py fwdc228b.bin build/k1/k1_dec.bin 6000       # official K-1 2.51
-PYTHONPATH=build/pytools:build/pylib python3 tools/build_all.py --only 300 --no-check
+PYTHONPATH=build/pytools:build/pylib python3 tools/build_all.py --only 301 --no-check
 ```
 
-The last line must report `300_release ... == erwartet` (image `build/fwdc230b_s300_enc.bin`). Builder self tests of
+The last line must report `301_release ... == erwartet` (image `build/fwdc230b_s301_enc.bin`). Builder self tests of
 the newest parts: `tools/cave/build_stage_c5ui.py`, `build_stage_c5ui2.py`, `build_stage_c5ui3.py` (menus C5/C6),
-`build_stage_gold3.py` (golden hour box), `build_stage_release300.py` (3.00 = previous stage with version 3.00); they
-compare against the images of the previous stages, so build those first (`build_all.py --only 292,292.1,292.2,292.3,292.4,300`).
+`build_stage_gold3.py` (golden hour box), `build_stage_release300.py` (3.00 = previous stage with version 3.00),
+`build_stage_afmode.py` (eye detection only in AF area mode Face Detection), `build_stage_release301.py` (3.01); they
+compare against the images of the previous stages, so build those first
+(`build_all.py --only 292,292.1,292.2,292.3,292.4,300,300.1,301`).
 
 ```
 tools/installer.py     one-step build of the current version (window or --cli)

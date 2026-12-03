@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_c5b.py — Stufe 1.90 (Rueckweg 1.91): 1.88 mit umgebauter Menueseite C5. Notiz: notes/stage_c5menu.md
+build_stage_c5b.py — Stufe 1.90 (Rueckweg 1.91): 1.88 mit umgebauter Menueseite C5. Notiz: private notes
 Abschnitt 8. Die Stufe 1.88 (build_stage_c5.py, tools/c5/c5_menu.c) bleibt unveraendert nachbaubar.
 
 Gegenueber 1.88:

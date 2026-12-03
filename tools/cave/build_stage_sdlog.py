@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_sdlog.py — Stufe 1.62 (Rueckweg 1.63): Diagnose der Stufe 1.60 zusaetzlich als Textdatei auf die Karte.
-Notiz: notes/stage_fd3.md Abschnitt 18.
+Notiz: private notes Abschnitt 18.
 
   FD3S   C-Blob 0x02AE0000 (tools/fd3/fd3_sdlog.c, bindet fd3_glue.c mit den FD3CF-Schaltern ein; behalten wird nur
          was von fd3s_entry erreichbar ist): Menuezeile wie 1.60 + SD-Ansicht, beim Oeffnen von [Firmware-Info]
@@ -220,7 +220,7 @@ def ref_sdviews(m, p):
 
 
 class FSModel:
-    """Testmodell Datei-API + Umgebung (Firmware-Semantik laut notes/stage_fd3.md 18.2)."""
+    """Testmodell Datei-API + Umgebung (Firmware-Semantik laut private notes 18.2)."""
     def __init__(self, rnd, files=None):
         r = rnd.random
         self.lv = r() < 0.1

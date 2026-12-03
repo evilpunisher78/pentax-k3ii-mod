@@ -1,5 +1,5 @@
 /*
- * eye2_glue.c — Stufe eye2 (notes/stage_eye2.md): Glue zwischen CAVE4D (Augen-Producer, FDS-Task, Hook
+ * eye2_glue.c — Stufe eye2 (private notes): Glue zwischen CAVE4D (Augen-Producer, FDS-Task, Hook
  * HEYEC 0x02663DF0) und eye_refine() (tools/eye2/eye_refine.c, unveraendert per #include eingebunden).
  *
  * Aufruf: genau einmal pro FD-Ergebnis an `use_sel` von CAVE4D (gewaehltes Auge sichtbar), AAPCS:
@@ -60,7 +60,7 @@
 #define OFF_EYE2D       0x83D8u     /* 12 B: chk, used|rej<<16, reason|tmax<<8|tlast<<16 */
 
 #ifndef EYE2_HIRAM
-#define EYE2_HIRAM      0           /* 1 = Blob EYE2C4 (1.58, notes/stage_fd3.md 16): Fenster bis 0xC0000000 */
+#define EYE2_HIRAM      0           /* 1 = Blob EYE2C4 (1.58, private notes 16): Fenster bis 0xC0000000 */
 #endif
 #define DRAM_LO         0x40000000u /* Plausibilitaet fuer Zeiger: DRAM-Fenster (ROM-MMU 0x40000000.., 1 GiB angenommen) */
 #if EYE2_HIRAM
@@ -332,7 +332,7 @@ void eye2_step(e2_ctx *c)
     int32_t dx = 0, dy = 0;
     int r = measure(c, sel, &dx, &dy);
 
-    /* ---- zeitliche Logik (notes/eye2_algorithm.md 5) ---- */
+    /* ---- zeitliche Logik (private notes 5) ---- */
     if (r == R_OK) {
         miss = 0;
         int near_p = have_p && iabs(dx - px) < EYE2_CONFIRM && iabs(dy - py) < EYE2_CONFIRM;

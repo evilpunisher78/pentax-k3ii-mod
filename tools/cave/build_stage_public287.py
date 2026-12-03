@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_public287.py — Stufe 2.87 "public" (oeffentliche Fassung, notes/stage_public287.md): 2.76 plus die am Body
+build_stage_public287.py — Stufe 2.87 "public" (oeffentliche Fassung, private notes): 2.76 plus die am Body
 bestaetigten Funktionen der Linie 2.80..2.86, ohne Mess-/Diagnoseteile. Kein Rollback-Image (Rueckweg 1.12).
 
 Basis 2.76 (alles bleibt). Dazu:

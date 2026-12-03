@@ -1,4 +1,4 @@
-/* c5_menu3.ld — Blob C5C3 (Stufe 1.92, notes/stage_focal.md) @0x02AF0800; Daten C5DAT3 @0x02AF0000, Gruppe C5GRP3 @0x02AF1C00. */
+/* c5_menu3.ld — Blob C5C3 (Stufe 1.92, private notes) @0x02AF0800; Daten C5DAT3 @0x02AF0000, Gruppe C5GRP3 @0x02AF1C00. */
 fw_page_begin    = 0x026D5FE4;
 fw_builder       = 0x02709124;
 fw_builder_group = 0x0270916C;

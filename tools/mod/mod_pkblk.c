@@ -1,5 +1,5 @@
 /*
- * mod_pkblk.c — Blob PKBLK (Stufe 2.36, notes/stage_pkblk.md, Machbarkeit notes/feas_peak_blink.md): blinkendes Fokus-Peaking.
+ * mod_pkblk.c — Blob PKBLK (Stufe 2.36, private notes, Machbarkeit private notes): blinkendes Fokus-Peaking.
  *
  * Patch HPKB @0x024E3184: Peaking-Getter FUN_024e3184 (`ldrb r0,[r0,#0xd4]; bx lr`) -> `b pkb_get`.
  * Aufrufer sind nur die Bildaufbereitung (FUN_024bb1f0 Zeilenwahl, FUN_024bb880 Aenderungserkennung, FUN_024d9d5c Kanten).

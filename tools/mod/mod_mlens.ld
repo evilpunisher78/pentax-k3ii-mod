@@ -1,4 +1,4 @@
-/* mod_mlens.ld — Blob MLAP (Stufe 2.56 "mlens", notes/stage_mlens.md) @0x02B4C000 (Slot 0x4000). */
+/* mod_mlens.ld — Blob MLAP (Stufe 2.56 "mlens", private notes) @0x02B4C000 (Slot 0x4000). */
 ENTRY(mlap_entry)
 fw_cam        = 0x026F1708;   /* Kamera-Singleton */
 fw_set_cur    = 0x026F1A50;   /* Setting(cam, id), aktuelle Bank; IDs >= 0x180 global */

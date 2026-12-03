@@ -1,4 +1,4 @@
-/* hp_file.ld — Blob FD3SN (Stufe 1.76, notes/stage_hpdiag.md): nummerierte Diagnose-Dateien + Menuezeile, Slot von
+/* hp_file.ld — Blob FD3SN (Stufe 1.76, private notes): nummerierte Diagnose-Dateien + Menuezeile, Slot von
  * FD3S/FD3SC (0x02AE0000, Hook HMENS unveraendert). tools/fd3/fd3_sdlog.c wird unveraendert eingebunden; behalten
  * wird nur, was von hpf_entry erreichbar ist. */
 ENTRY(hpf_entry)

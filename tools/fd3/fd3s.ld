@@ -1,4 +1,4 @@
-/* fd3s.ld — Blob FD3S (Stufe 1.62, notes/stage_fd3.md 18): Datei-Diagnose + Menuezeile, eigene Cave 0x02AE0000.
+/* fd3s.ld — Blob FD3S (Stufe 1.62, private notes 18): Datei-Diagnose + Menuezeile, eigene Cave 0x02AE0000.
  * fd3_glue.c wird mit den FD3CF-Schaltern eingebunden; behalten wird nur, was von fd3s_entry erreichbar ist. */
 ENTRY(fd3s_entry)
 fw_get_otm  = 0x024C4768;   /* tk_get_otm-Stub (svc #6) */

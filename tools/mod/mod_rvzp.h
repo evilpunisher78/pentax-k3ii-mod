@@ -1,6 +1,6 @@
 /*
- * mod_rvzp.h — Stufe 2.81 "rvzp" (mod_rvzp.c, notes/stage_rvz2.md): PLAY-Zoom auf Fokusstelle. Satz im RAM, Offsets.
- * Satz RVZP_REC 0x40408000..0x4040804F (NOINIT-Luecke, notes/feas_rvz1_infra.md 4.2). u32, LE.
+ * mod_rvzp.h — Stufe 2.81 "rvzp" (mod_rvzp.c, private notes): PLAY-Zoom auf Fokusstelle. Satz im RAM, Offsets.
+ * Satz RVZP_REC 0x40408000..0x4040804F (NOINIT-Luecke, private notes 4.2). u32, LE.
  */
 #ifndef MOD_RVZP_H
 #define MOD_RVZP_H

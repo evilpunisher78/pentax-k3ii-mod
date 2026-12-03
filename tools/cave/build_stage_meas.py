@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_meas.py — Stufe 1.74 (Rueckweg 1.75): 1.72 + Zeitmessung der FDS-Schleife (Gesichtserkennung).
-Notiz: notes/stage_fd3.md Abschnitt 24.
+Notiz: private notes Abschnitt 24.
 
   FD3CM  C-Blob 0x02AAD000 (Slot wie FD3CN; tools/fd3/fd3_glue.c -DFD3_MEAS=1 auf den FD3CN-Schaltern): Producer
          (fd3_pre ...) wie 1.72; zusaetzlich Sprungtabelle +0x10 -> fd3_gf = Huelle um FdGetFrame (mt_pre, Original

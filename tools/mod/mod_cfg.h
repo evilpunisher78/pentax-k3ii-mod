@@ -1,5 +1,5 @@
 /*
- * mod_cfg.h — gemeinsames Layout des Mod-Konfig-/Log-Blocks (Stufe 1.96, notes/stage_ini.md).
+ * mod_cfg.h — gemeinsames Layout des Mod-Konfig-/Log-Blocks (Stufe 1.96, private notes).
  *
  * Ein Block (MOD_BLK_SIZE ~10 KiB, Pool 4 wie fd3/hpdiag: klein halten) per Firmware-Malloc, einmal je Einschalten, angelegt NUR im GUI-Kontext (Hook HMENS2 beim
  * Oeffnen von [Firmware Info]). Gefunden ueber den Anker MOD_ANCHOR (28 B tote .data-Liste, frueher RAM-Tab-Listen;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-build_stage_c5ui.py - Stufe 2.92 "c5ui" (notes/stage_c5ui.md): 2.91 mit neu gestalteten Menueseiten C5/C6 nach dem
-UI-Review notes/ui_review_c5.md (Quelle tools/c5/c5_menu4.c, c5_menu3.c bleibt fuer 1.92..2.91 unveraendert).
+build_stage_c5ui.py - Stufe 2.92 "c5ui" (private notes): 2.91 mit neu gestalteten Menueseiten C5/C6 nach dem
+UI-Review private notes (Quelle tools/c5/c5_menu4.c, c5_menu3.c bleibt fuer 1.92..2.91 unveraendert).
 
   C5UI     0x02B5D000  C-Blob c5_menu4.c inkl. GUI-Gruppe 0x1410 und Texte (statt C5CE @0x02AF0800 + C5GRP3 @0x02AF1C00;
                        beide Slots bleiben 0xFF)
@@ -38,7 +38,7 @@ OBJ_SIZE = C5.TEST_OBJ_SIZE + EXT_SIZE
 VT_SLOT_INIT, VT_SLOT_FOCUS_IN = 0x98, 0xC0
 FLAGS = ["-Os", "-g", "-I", str(ROOT / "tools/mod")]
 NEW_VER = 292
-# Firmware-Kodierung der Latein-Spalten (notes/stage_c5ui.md 2): ASCII 0x20..0x7e -> c - 0x1e, Umlaute aus deutschen
+# Firmware-Kodierung der Latein-Spalten (private notes 2): ASCII 0x20..0x7e -> c - 0x1e, Umlaute aus deutschen
 # Firmware-Texten ("L{6d}schen", "w{6e}hlen", "pr{6f}fen", "Gro{70}", "{71}berbel.", "{72}ffnet", "{73}ndert")
 LATIN = {0xE4: 0x6E, 0xF6: 0x6D, 0xFC: 0x6F, 0xDF: 0x70, 0xDC: 0x71, 0xD6: 0x72, 0xC4: 0x73}
 

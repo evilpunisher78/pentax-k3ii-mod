@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-stab_ref.py — 1.68 (notes/stage_fd3.md 21.4): Python-Referenz der zeitlichen Stabilisierung (fd3_glue.c FD3_STAB),
+stab_ref.py — 1.68 (private notes 21.4): Python-Referenz der zeitlichen Stabilisierung (fd3_glue.c FD3_STAB),
 ganzzahlig und wortgenau wie der C-Code. Benutzt von build_stage_starts.py (Emulator-Referenz) und sim_stab.py.
 
 Zustand (Hauptblock +0x450..+0x47F, nur FDS-Task; Woerter):

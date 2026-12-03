@@ -1,4 +1,4 @@
-/* mod_lvinfo.ld — Blob MLVL (Stufe 2.26 lvinfo, notes/stage_lvinfo.md) @0x02B2A000, Hooks HLVF5/HPER4/HETA4/HETB4/HFWI2. */
+/* mod_lvinfo.ld — Blob MLVL (Stufe 2.26 lvinfo, private notes) @0x02B2A000, Hooks HLVF5/HPER4/HETA4/HETB4/HFWI2. */
 ENTRY(lvd_entry)
 mod_cfg_int  = 0x02AF2408;   /* MODC2-Sprungtabelle +8 */
 mod_cfg_str  = 0x02AF240C;   /* MODC2-Sprungtabelle +0xC */

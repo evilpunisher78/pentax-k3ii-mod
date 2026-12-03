@@ -1,4 +1,4 @@
-/* mod_lvdiag2.ld — Blob MLVK (Stufe 2.24 lvdiag2, notes/stage_lvdiag2.md) @0x02B26000, Hooks HPER3/HETA3/HETB3/HFWI. */
+/* mod_lvdiag2.ld — Blob MLVK (Stufe 2.24 lvdiag2, private notes) @0x02B26000, Hooks HPER3/HETA3/HETB3/HFWI. */
 ENTRY(lvd_entry)
 mod_cfg_int  = 0x02AF2408;   /* MODC2-Sprungtabelle +8 */
 fw_malloc    = 0x0270C56C;

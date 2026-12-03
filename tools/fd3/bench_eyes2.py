@@ -2,7 +2,7 @@
 """
 bench_eyes2.py — eye_locate (C, Host-Build) auf dem neuen Validierungs-/Testsplit (build/fd3/eyedata, prep_eyedata.py),
 mehrere Modelle nebeneinander, Aufschluesselung nach Brille / Yaw / Neigung / Quelle, Fehlalarme auf Boxen ohne
-Gesicht und Bestaetigungskurve ueber conf_thr (notes/fd3_model_training.md).
+Gesicht und Bestaetigungskurve ueber conf_thr (private notes).
 
   PYTHONPATH=build/pytools python3 -P tools/fd3/bench_eyes2.py --split test \
         --models A=build/fd3/eye_model_A.h,N=tools/fd3/eye_model_N.h [--conds 0,1,2] [--thr 64] [--curve]

@@ -1,5 +1,5 @@
 /*
- * c5_menu.c — Stufe 1.88 (notes/stage_c5menu.md): eigene Menueseite "C5" hinter C4.
+ * c5_menu.c — Stufe 1.88 (private notes): eigene Menueseite "C5" hinter C4.
  *
  * Eigener Screen (ID C5_SCREEN, in der Firmware unbenutzt): Die Screen-Factory (Hook HC5F -> Stub C5F) legt ein Objekt
  * der TEST-MODE-Seitenklasse an (Konstruktor FUN_024ac2fc) und setzt dessen vtable auf eine Kopie im Cave (C5DAT), in

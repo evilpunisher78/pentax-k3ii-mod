@@ -1,12 +1,12 @@
 /*
- * eye_locate2.c — Variante von eye_locate.c (notes/fd3_model_training.md): gleiche Schnittstelle eye_locate(),
+ * eye_locate2.c — Variante von eye_locate.c (private notes): gleiche Schnittstelle eye_locate(),
  * gleiches Modellformat, zusaetzlich eye_locate_seed(): Starts am Augenpaar einer anderen Quelle (z.B. Mitten der
  * AHFD-Augenboxen der Herstellerbibliothek) statt aus der Gesichtsbox; Neigung des Saatpaars wird uebernommen.
  * Unplausible Saat (Abstand ausserhalb dmin..dmax der Box, |dy| > tan*|dx|) -> Start aus der Box wie eye_locate.
  * eye_locate.c bleibt unveraendert; diese Datei ersetzt sie (nicht zusaetzlich einbinden: gleiche Symbole).
  *
  * --- urspruenglicher Kopf eye_locate.c ---
- * eye_locate.c — fd3 (1): beide Augen direkt aus der Gesichtsbox (notes/fd3_eye_locate_track.md).
+ * eye_locate.c — fd3 (1): beide Augen direkt aus der Gesichtsbox (private notes).
  *
  * Gelerntes Modell (tools/fd3/train_eyes.py, MUCT): Kaskade aus Regressionsbaeumen mit Pixelvergleichen,
  * Tests relativ zum aktuellen Augenpaar (u = halber Augenabstandsvektor -> Massstab und Neigung ohne

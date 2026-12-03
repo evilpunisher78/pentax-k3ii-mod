@@ -1,5 +1,5 @@
 /*
- * mod_lens.c — Blob MLENS (Stufe 2.04 Objektivprofile; notes/stage_lens.md) @0x02AF5800.
+ * mod_lens.c — Blob MLENS (Stufe 2.04 Objektivprofile; private notes) @0x02AF5800.
  *
  * Sprungtabelle:
  *   +0  u32 mlens_next(u32 k, u32 idx, u32 right)  C5-Zeile OBJEKTIV: naechste Position im Kreis
@@ -14,7 +14,7 @@
  *   +10 int mlens_mn(prov, tag)      statt `bl 0x025C6464` (MakerNote 0x1d FocalLength): danach mm*100 bei Profil, damit
  *                                    Neuspeichern in der Wiedergabe die Brennweite kennt.
  * "Aufnahme" = Container *(prov+4) ist der der StoreImage-Task (*(ctr-0x420) == vtable 0x02A6B89C) und Quelle nicht 2/3
- * (notes/feas_lensprofiles.md 7.1). Werte aus der Einstellungskopie des Shots (shot+0x1160, Ausloesezeitpunkt, 7.2).
+ * (private notes 7.1). Werte aus der Einstellungskopie des Shots (shot+0x1160, Ausloesezeitpunkt, 7.2).
  * k = Setting 0x2AC (0 = kein Profil), idx = Setting 0x94. Profil aktiv nur, wenn gueltig und seine Brennweite auf idx
  * faellt (mod_lens.h). Nur GUI/Task-Kontext (mod_cfg_str), kein Datei-IO, kein Malloc, kein .data/.bss.
  */

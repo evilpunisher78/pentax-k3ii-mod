@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_lvdiag.py — Stufe 2.20 "lvdiag" (Diagnose-Anzeige im LV, kein Datei-IO), Basis 2.10, Rueckweg 2.21.
-Notiz: notes/stage_lvdiag.md, Bauplan notes/feas_lv_meter_ettr.md A-D. Quelle tools/mod/mod_lvdiag.c + .ld.
+Notiz: private notes, Bauplan private notes A-D. Quelle tools/mod/mod_lvdiag.c + .ld.
 Image 2.20 = s210 mit HLVF3 statt HLVF2 + MLVI + HPER + HETA + HETB + Version 2.20; 13r221 = Stufe 13 mit Version 2.21.
 
   MLVI   C-Blob 0x02B20000 (Slot 0x2000): Sprungtabelle +0 lvi_stub, +4 hper_stub, +8 heta_stub, +0xC hetb_stub.
@@ -30,7 +30,7 @@ DEC = (ROOT / "build/fwdc230b_dec.bin").read_bytes()
 MOD_DIR = ROOT / "tools/mod"
 S210_PATH = ROOT / "build/fwdc230b_dec_s210.bin"
 LV_ADDR, LV_SLOT = 0x02B20000, 0x2000
-CAVE_FLASH = (0x02AA0000, 0x02BA0000)          # notes/code_cave.md: Sektoren 0x55..0x5C, vom Updater geschrieben
+CAVE_FLASH = (0x02AA0000, 0x02BA0000)          # private notes: Sektoren 0x55..0x5C, vom Updater geschrieben
 CAVE_MINE = (0x02B20000, 0x02B40000)           # Session-Vergabe 2.20..2.29
 
 HLVF_AT, HLVF_ORIG = 0x0230CDDC, bytes.fromhex("4400000a")          # beq 0x0230cef4

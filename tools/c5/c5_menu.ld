@@ -1,4 +1,4 @@
-/* c5_menu.ld — Blob C5C (Stufe 1.88, notes/stage_c5menu.md) @0x02AF0400; Daten C5DAT @0x02AF0000. */
+/* c5_menu.ld — Blob C5C (Stufe 1.88, private notes) @0x02AF0400; Daten C5DAT @0x02AF0000. */
 fw_page_begin    = 0x026D5FE4;
 fw_builder       = 0x02709124;
 fw_builder_group = 0x0270916C;

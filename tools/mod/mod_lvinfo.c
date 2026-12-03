@@ -1,5 +1,5 @@
 /*
- * mod_lvinfo.c — Blob MLVL (Stufe 2.26 "lvinfo", notes/stage_lvinfo.md). Nachfolger von MLVK (2.24): Diagnose (DIAG,
+ * mod_lvinfo.c — Blob MLVL (Stufe 2.26 "lvinfo", private notes). Nachfolger von MLVK (2.24): Diagnose (DIAG,
  * DIAGEV, Datei bei [Firmware Info]) unveraendert, dazu die LV-Infozeilen (Ideen 4 und 10):
  *     LVPROF  = 1   Zeile 1: Name des aktiven Objektivprofils (MLENS) statt "nnmm" (nur Objektive ohne Kontakte)
  *     LVWARN  = 1   Zeile 1: " 1/20<1/75" angehaengt, wenn die LV-Zeit (Item 4) laenger ist als die Auto-ISO-Mindestzeit

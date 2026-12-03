@@ -1,6 +1,6 @@
 /*
- * mod_rvz.h — Stufe 2.80 "rvz" (mod_rvz.c, notes/stage_rvz1.md): Satz im RAM und Shot-/Screen-Offsets.
- * Satz RVZ_REC (0x4C B) in der NOINIT-Luecke 0x40409400 (Reserve bis 0x4040946F, notes/feas_rvz1_infra.md 4).
+ * mod_rvz.h — Stufe 2.80 "rvz" (mod_rvz.c, private notes): Satz im RAM und Shot-/Screen-Offsets.
+ * Satz RVZ_REC (0x4C B) in der NOINIT-Luecke 0x40409400 (Reserve bis 0x4040946F, private notes 4).
  * Alle Felder u32, LE.
  */
 #ifndef MOD_RVZ_H
@@ -98,7 +98,7 @@
 #define SVC          0x40484708u   /* Service-Manager: +0x14 lvs */
 #define SVC_GUARD    0x4041D9E8u
 #define LVS_VT       0x02A5EAE4u
-#define LVS_EYE_A    0x835Au       /* gepackter Augenpunkt (Stufe 12/eye2/fd3), notes/stage12_face_eye_af.md */
+#define LVS_EYE_A    0x835Au       /* gepackter Augenpunkt (Stufe 12/eye2/fd3), private notes */
 #define LVS_EYE_B    0x835Cu
 #define LVS_FACE0    0x8350u       /* Gesichtseintrag 0 (Hauptgesicht): u8 valid (strb/ldrb), X, Y, W, H u16 @+2.. */
 

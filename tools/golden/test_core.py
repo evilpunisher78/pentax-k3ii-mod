@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""test_core.py - Host-Test fuer tools/mod/golden_core.c (Goldene/Blaue Stunde, notes/plan_golden.md).
+"""test_core.py - Host-Test fuer tools/mod/golden_core.c (Goldene/Blaue Stunde, private notes).
 
 1. Host-Bau (gcc) und Vergleich mit tools/golden/sun.py (double):
    Sonnenhoehe, Phase, naechster Wechsel, GPS-Umrechnung, Datum -> Sekunden.

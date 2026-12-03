@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-diag_dump.py — Leser fuer D:\\MODLOG\\DIAGnnnn.TXT der Stufe 2.32 "lvdiag3" (notes/stage_lvdiag3.md).
+diag_dump.py — Leser fuer D:\\MODLOG\\DIAGnnnn.TXT der Stufe 2.32 "lvdiag3" (private notes).
 
 Zeilen: "tttttttt <Text>" (ms seit Einschalten). Arten (erstes Wort):
   A I L F   Periodik wie 2.24/2.30          C   Gains g_R/g_B + hellster Block (R,Gr,Gb,B,Y), je ~1 s

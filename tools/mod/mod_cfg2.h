@@ -1,7 +1,7 @@
 /*
- * mod_cfg2.h — Layout 2 des Mod-Konfig-/Log-Blocks (Stufe 2.00 "A", notes/stage_cfg.md). Nachfolger von mod_cfg.h (1.96).
+ * mod_cfg2.h — Layout 2 des Mod-Konfig-/Log-Blocks (Stufe 2.00 "A", private notes). Nachfolger von mod_cfg.h (1.96).
  *
- * Geladen EINMAL je Einschalten aus der Boot-Task von MBOOT2 (Hook HBOOT, notes/stage_boot.md), nur von D: (SD2).
+ * Geladen EINMAL je Einschalten aus der Boot-Task von MBOOT2 (Hook HBOOT, private notes), nur von D: (SD2).
  * Kein Datei-IO aus [Firmware Info] mehr. Sprungtabelle des Blobs MODC2 @0x02AF2400 (Adressen wie 1.96):
  *     0x02AF2400  b mod_boot_load   char mod_boot_load(uint32 fs, const char *bootline) — NUR aus der MBOOT2-Task
  *     0x02AF2404  b mod_log         void mod_log(const char *s): Zeile in den Ring (jede Task; nicht aus IRQ/Handlern)

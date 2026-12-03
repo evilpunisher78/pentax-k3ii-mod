@@ -66,7 +66,7 @@ STAGES = {
     "13r45": ("13r_rollback_v1.45", "s13r45", f"{L13},CAVE8B,HS4C,{ver(45)}",
               "8bfadac2ebe0ca8a4ffb4bf185e8a2552d109285b1547d1009a179207f0b026f"),
 }
-# Stufe eye2 (angehaengt, tools/cave/build_stage_eye2.py, notes/stage_eye2.md): Basis 44, CAVE4C/HEYEB -> CAVE4D/HEYEC
+# Stufe eye2 (angehaengt, tools/cave/build_stage_eye2.py, private notes): Basis 44, CAVE4C/HEYEB -> CAVE4D/HEYEC
 # + C-Blob EYE2C (1.48, Hi-Res-Ring) bzw. EYE2CF (1.50, FD-Bild), CAVEV/HVER -> CAVEV2/HVER2; 1.49 = Rollback Stufe 13.
 L44_NOEYE = L13B_NOFX.replace("CAVE4C,HEYEB,", "")
 S14E_NOVER = S14E.replace("CAVEV,HVER,", "")
@@ -79,7 +79,7 @@ STAGES["50"] = ("50_eye2_fd", "s50", f"{L44_NOEYE},{S14E_NOVER},{SBWE42},{SEYE2}
     "e900a0aa0f8ce740f195ab2b900623c873df228de2e70e822f70b6202bf631bd")
 STAGES["13r51"] = ("13r_rollback_v1.51", "s13r51", f"{L13},CAVE8B,HS4C,{ver(51)}",
     "fb2929e00e89517a61cba60aafdde962e0e8c8f74e963fcf4d04cf369026cdc7")   # Rueckweg nach 1.50
-# Stufe fd3 (angehaengt, tools/cave/build_stage_fd3.py, notes/stage_fd3.md): Basis 48, CAVE4D/HEYEC -> CAVE4E/HEYED,
+# Stufe fd3 (angehaengt, tools/cave/build_stage_fd3.py, private notes): Basis 48, CAVE4D/HEYEC -> CAVE4E/HEYED,
 # CAVEV2/HVER2 -> CAVEV3/HVER3, EYE2C2 bleibt (von fd3_sel gerufen), + C-Blob FD3C (1.52) bzw. FD3CT + CAVEH/HFRM +
 # CAVEQ/HFREE (1.54), Modell FD3M; 1.53/1.55 = Rollback Stufe 13.
 SFD3 = "CAVE4E,HEYED,HMEN,EYE2C3,FD3M"   # fd3 Runde 4: Menuezeile ueber HMEN (Firmware-Info), HVER3 entfaellt (Update-Bildschirm Original)
@@ -95,7 +95,7 @@ STAGES["13r55"] = ("13r_rollback_v1.55", "s13r55", f"{L13},CAVE8B,HS4C,{ver(55)}
 STAGES["48"] = ("48_eye2_hires", "s48", f"{L44_NOEYE},{S14E_NOVER},{SBWE42},{SEYE2},EYE2C3,{ver(48)}",
     "4a25c82749fcec9b82c4e1d4d6e52fc06cd75560943c491dcca4d3ef5022d377")
 
-# Stufe fd3 Diagnose (angehaengt, notes/stage_fd3.md 15): 1.56 = exakt 1.52, aber FD3CD (-DFD3_DIAG=1) statt FD3C;
+# Stufe fd3 Diagnose (angehaengt, private notes 15): 1.56 = exakt 1.52, aber FD3CD (-DFD3_DIAG=1) statt FD3C;
 # 1.57 = Rollback Stufe 13 nach 1.56.
 STAGES["56"] = ("56_fd3_diag", "s56", f"{L44_NOEYE},{S14E_NOVER},{SBWE42},{SFD3},FD3CD,{ver(56)}",
     "e3f3bdec02f21c6c9cc7fca42893e0f6e41c7f08fd6b122a1ec23d16bd607dbb")
@@ -103,7 +103,7 @@ STAGES["13r57"] = ("13r_rollback_v1.57", "s13r57", f"{L13},CAVE8B,HS4C,{ver(57)}
     "af5298fa3150d87b090d330efea54b27ff0ab90ff205a669cb453cb03d9ca3c6")
 
 
-# Stufe fd3 Fix (angehaengt, notes/stage_fd3.md 16): 1.58 = exakt 1.56, aber FD3CH/EYE2C4 (Zeigerfenster bis
+# Stufe fd3 Fix (angehaengt, private notes 16): 1.58 = exakt 1.56, aber FD3CH/EYE2C4 (Zeigerfenster bis
 # 0xC0000000) statt FD3CD/EYE2C3; 1.59 = Rollback Stufe 13 nach 1.58.
 STAGES["58"] = ("58_fd3_fix", "s58", f"{L44_NOEYE},{S14E_NOVER},{SBWE42},{SFD3.replace('EYE2C3', 'EYE2C4')},FD3CH,{ver(58)}",
     "516ab475a557309c5d47f049881c2033d6316a41cc59e73e3e7483e23d772018")
@@ -111,14 +111,14 @@ STAGES["13r59"] = ("13r_rollback_v1.59", "s13r59", f"{L13},CAVE8B,HS4C,{ver(59)}
     "e33610881fa7ad8e005864f360e72f13abfde5dc8d7674d072a0f98a405490ff")
 
 
-# Stufe fd3 schnell (angehaengt, notes/stage_fd3.md 17): 1.60 = exakt 1.58, aber FD3CF (erst kopieren, dann rechnen;
+# Stufe fd3 schnell (angehaengt, private notes 17): 1.60 = exakt 1.58, aber FD3CF (erst kopieren, dann rechnen;
 # eye_fast.c; eye2 aus) statt FD3CH; 1.61 = Rollback Stufe 13 nach 1.60.
 STAGES["60"] = ("60_fd3_fast", "s60", f"{L44_NOEYE},{S14E_NOVER},{SBWE42},{SFD3.replace('EYE2C3', 'EYE2C4')},FD3CF,{ver(60)}",
     "bb653111d48a4a0539097d694750ed900d3e086d2d5e41b4614e77a5d3d39d19")
 STAGES["13r61"] = ("13r_rollback_v1.61", "s13r61", f"{L13},CAVE8B,HS4C,{ver(61)}",
     "7734be5a0f0f21e50efdd8a549f3933ac40d2d9ce129d2089ef8707aa9c04228")
 
-# Stufe fd3 Datei-Diagnose (angehaengt, notes/stage_fd3.md 18, tools/cave/build_stage_sdlog.py): 1.62 = exakt 1.60, aber
+# Stufe fd3 Datei-Diagnose (angehaengt, private notes 18, tools/cave/build_stage_sdlog.py): 1.62 = exakt 1.60, aber
 # HMENS (Ziel FD3S 0x02AE0000) statt HMEN + Blob FD3S; 1.63 = Rollback Stufe 13 nach 1.62.
 STAGES["62"] = ("62_fd3_sdlog", "s62", STAGES["60"][2].replace(",HMEN,", ",HMENS,").replace(ver(60), "FD3S," + ver(62)),
     "86392ca6df46fa039344d7d06be28723d504a977818192875b1ca1d3d705d171")
@@ -238,7 +238,7 @@ def main():
 
 
 
-# Stufe fd3 Ausschnitt-Dump (angehaengt, notes/stage_fd3.md 19, tools/cave/build_stage_crop.py): 1.64 = exakt 1.62, aber
+# Stufe fd3 Ausschnitt-Dump (angehaengt, private notes 19, tools/cave/build_stage_crop.py): 1.64 = exakt 1.62, aber
 # FD3CG statt FD3CF (Slot 0x02AAD000) und FD3SC statt FD3S (Slot 0x02AE0000), Hooks unveraendert; 1.65 = Rollback Stufe 13.
 STAGES["64"] = ("64_fd3_crop", "s64", STAGES["62"][2].replace(",FD3CF,", ",FD3CG,").replace(",FD3S,", ",FD3SC,")
                 .replace(ver(62), ver(64)),
@@ -280,7 +280,7 @@ def main():
 
 
 
-# Stufe fd3 anamorphe Abtastung (angehaengt, notes/stage_fd3.md 20, tools/cave/build_stage_aniso.py): 1.66 = exakt 1.64,
+# Stufe fd3 anamorphe Abtastung (angehaengt, private notes 20, tools/cave/build_stage_aniso.py): 1.66 = exakt 1.64,
 # aber FD3CA statt FD3CG (Slot 0x02AAD000), FD3SC/Hooks unveraendert; 1.67 = Rollback Stufe 13.
 STAGES["66"] = ("66_fd3_aniso", "s66", STAGES["64"][2].replace(",FD3CG,", ",FD3CA,").replace(ver(64), ver(66)),
     "18e2a06f6ee8e018f158ada386caedd1f4d7f35aed3d28c4b19fa86071d5fd10")
@@ -321,7 +321,7 @@ def main():
 
 
 
-# Stufe fd3 Startgruppen + Stabilisierung (angehaengt, notes/stage_fd3.md 21, tools/cave/build_stage_starts.py): 1.68 = exakt
+# Stufe fd3 Startgruppen + Stabilisierung (angehaengt, private notes 21, tools/cave/build_stage_starts.py): 1.68 = exakt
 # 1.66, aber FD3CS statt FD3CA (Slot 0x02AAD000); 1.69 = Rollback Stufe 13.
 STAGES["68"] = ("68_fd3_starts", "s68", STAGES["66"][2].replace(",FD3CA,", ",FD3CS,").replace(ver(66), ver(68)),
     "ca6e15abe4595af83f826fb0598d161c2dbdf7bcdbc08ba466392beae28980ec")
@@ -362,7 +362,7 @@ def main():
 
 
 
-# Stufe fd3 Modellkopie im RAM (angehaengt, notes/stage_fd3.md 22, tools/cave/build_stage_ram.py): 1.70 = exakt 1.68, aber
+# Stufe fd3 Modellkopie im RAM (angehaengt, private notes 22, tools/cave/build_stage_ram.py): 1.70 = exakt 1.68, aber
 # FD3CR statt FD3CS (Slot 0x02AAD000); 1.71 = Rollback Stufe 13.
 STAGES["70"] = ("70_fd3_ram", "s70", STAGES["68"][2].replace(",FD3CS,", ",FD3CR,").replace(ver(68), ver(70)),
     "954afd9b4c1c9de263a1c6fd995ec867f3896f4a3165a8a1aed587b80d8fdca7")
@@ -403,7 +403,7 @@ def main():
 
 
 
-# Stufe fd3 nahes Auge (angehaengt, notes/stage_fd3.md 23, tools/cave/build_stage_near.py): 1.72 = exakt 1.68, aber FD3CN
+# Stufe fd3 nahes Auge (angehaengt, private notes 23, tools/cave/build_stage_near.py): 1.72 = exakt 1.68, aber FD3CN
 # statt FD3CS (Slot 0x02AAD000); 1.73 = Rollback Stufe 13. (1.70/1.71 bleiben gebaut, nicht geflasht.)
 STAGES["72"] = ("72_fd3_near", "s72", STAGES["68"][2].replace(",FD3CS,", ",FD3CN,").replace(ver(68), ver(72)),
     "0864d8eb05ec3fc7aea2d2f8394ae2a7ef7420cbed732c3b372ab51ea46c8fc6")
@@ -444,7 +444,7 @@ def main():
 
 
 
-# Stufe fd3 Zeitmessung (angehaengt, notes/stage_fd3.md 24, tools/cave/build_stage_meas.py): 1.74 = exakt 1.72, aber FD3CM
+# Stufe fd3 Zeitmessung (angehaengt, private notes 24, tools/cave/build_stage_meas.py): 1.74 = exakt 1.72, aber FD3CM
 # statt FD3CN (Slot 0x02AAD000) + Hook HGF (FdGetFrame in DetectOnce); 1.75 = Rollback Stufe 13.
 STAGES["74"] = ("74_fd3_meas", "s74", STAGES["72"][2].replace(",FD3CN,", ",FD3CM,").replace(ver(72), "HGF," + ver(74)),
     "ca581adc20d645293228c2f4d82d9fe6c5d0d0cf57886ef829be269a4e5cef37")
@@ -485,7 +485,7 @@ def main():
 
 
 
-# Stufe Halbdruck-Diagnose (angehaengt, notes/stage_hpdiag.md, tools/cave/build_stage_hpdiag.py): 1.76 = exakt 1.74, aber HDG2 statt HDG
+# Stufe Halbdruck-Diagnose (angehaengt, private notes, tools/cave/build_stage_hpdiag.py): 1.76 = exakt 1.74, aber HDG2 statt HDG
 # (Down-Hook ueber HPDC nach CAVED), FD3SN statt FD3SC (nummerierte Dateien HPDGnnnn/FD3Dnnnn/FD3Cnnnn, Slot 0x02AE0000) und
 # zusaetzlich HPDC (0x02AA2000) + Hooks HUP/HTK/HOP im LV-Screen; 1.77 = Rollback Stufe 13.
 STAGES["76"] = ("76_hp_diag", "s76", STAGES["74"][2].replace(",HDG,", ",HDG2,").replace(",FD3SC,", ",FD3SN,")
@@ -528,7 +528,7 @@ def main():
     return 1
 
 
-# Stufe 1.80 (angehaengt, notes/stage_hppoll.md, tools/cave/build_stage_hppoll.py): 1.80 = exakt 1.76, aber HPDC2 statt HPDC
+# Stufe 1.80 (angehaengt, private notes, tools/cave/build_stage_hppoll.py): 1.80 = exakt 1.76, aber HPDC2 statt HPDC
 # (pegelgesteuertes Oeffnen/Schliessen der MF-Lupe im Periodik-Hook, Slot 0x02AA2000, Hook-Worte HDG2/HUP/HTK/HOP bytegleich) und
 # FD3SN2 statt FD3SN (Diagnoseblock-Layout 2, Zeilen PA1..PA3); 1.81 = Rollback Stufe 13.
 STAGES["80"] = ("80_hp_poll", "s80", STAGES["76"][2].replace(",HPDC,", ",HPDC2,").replace(",FD3SN,", ",FD3SN2,")
@@ -571,7 +571,7 @@ def main():
     return 1
 
 
-# Stufe 1.82 (angehaengt, notes/stage_fd3.md Abschnitt 25): 1.82 = exakt 1.80 + AFL1 (AHFD-Flags 9 -> 1, ein Byte);
+# Stufe 1.82 (angehaengt, private notes Abschnitt 25): 1.82 = exakt 1.80 + AFL1 (AHFD-Flags 9 -> 1, ein Byte);
 # 1.83 = Rollback Stufe 13. Pruefung der Wirkung: tools/fd3/ahfd_flags_cmp.py (Emulator, kein Blob -> kein Builder-Abgleich).
 STAGES["82"] = ("82_fd_noeyes", "s82", STAGES["80"][2].replace(ver(80), "AFL1," + ver(82)),
     "3730f5312e172076cd83892d737b3cd12c3585c0f97bc6bc24ad4bb38b4ee2e1")
@@ -579,7 +579,7 @@ STAGES["13r83"] = ("13r_rollback_v1.83", "s13r83", f"{L13},CAVE8B,HS4C,{ver(83)}
     "0e6379f6e1a8f520537f0f6bd0a0afdd798d07251021e1d0afa02b3716d1fce2")
 
 
-# Stufe 1.84 "looks" (angehaengt, notes/stage_looks.md, tools/cave/build_stage_looks.py): 1.84 = 1.82 ohne Film-Looks
+# Stufe 1.84 "looks" (angehaengt, private notes, tools/cave/build_stage_looks.py): 1.84 = 1.82 ohne Film-Looks
 # (CCMX/CNMX/CAVEFXB) + Satobi (SATMX, Radiant-Slot) + Gold (GLDMX, Landscape-Slot, GLDCV/CAVEGLA/HGLA/CAVEGLB/HGLB)
 # + Fx-Zyklus CAVEFXL + RADOF (Radiant-Zusatzstufe wie K-1 Satobi); 1.85 = Rollback Stufe 13.
 _L82 = [k for k in STAGES["82"][2].split(",") if k not in ("CCMX", "CNMX")]
@@ -623,7 +623,7 @@ def main():
     return 1
 
 
-# Stufe 1.86 "Ausloesezaehler" (angehaengt, notes/stage_shotcnt.md, tools/cave/build_stage_shot.py): 1.86 = 1.84 mit FD3SN3 statt
+# Stufe 1.86 "Ausloesezaehler" (angehaengt, private notes, tools/cave/build_stage_shot.py): 1.86 = 1.84 mit FD3SN3 statt
 # FD3SN2 (Menuezeile "Ver:1.86 <Ausloesezaehler>"); 1.87 = Rollback Stufe 13.
 STAGES["86"] = ("86_shot_count", "s86", STAGES["84"][2].replace("FD3SN2", "FD3SN3").replace(ver(84), ver(86)),
     "98853091db383f404b3cf3a712db0a56d4b2b34db774398c2e3334ccb5e0aab8")
@@ -663,7 +663,7 @@ def main():
     return 1
 
 
-# Stufe 1.88 "Menueseite C5" (angehaengt, notes/stage_c5menu.md, tools/cave/build_stage_c5.py): 1.88 = 1.86 mit CAVEBWA3 statt
+# Stufe 1.88 "Menueseite C5" (angehaengt, private notes, tools/cave/build_stage_c5.py): 1.88 = 1.86 mit CAVEBWA3 statt
 # CAVEBWA (Hebel per Menue abschaltbar) + eigener Screen 0x68 hinter C4 (C5DAT/C5F/C5C/HC5F, Tab-Listen TABP/TABK/TABPD/TABKD)
 # + Zeile 2 Debug-Seite an/aus (C5T/HC5T, RAM-Byte, nicht gespeichert);
 # 1.89 = Rollback Stufe 13.
@@ -674,7 +674,7 @@ STAGES["88"] = ("88_c5_menu", "s88", ",".join(_L88).replace(ver(86), "C5DAT,C5F,
 STAGES["13r89"] = ("13r_rollback_v1.89", "s13r89", f"{L13},CAVE8B,HS4C,{ver(89)}",
     "702ad9ae4030994cb82bf45933a2e6c58dd86c3ffb8f73550faba78c30d5379b")
 
-# Stufe 1.90 "Menueseite C5 v2" (notes/stage_c5menu.md Abschnitt 8, tools/cave/build_stage_c5b.py): 1.88 ohne Debug-Zeile
+# Stufe 1.90 "Menueseite C5 v2" (private notes Abschnitt 8, tools/cave/build_stage_c5b.py): 1.88 ohne Debug-Zeile
 # (C5T/HC5T), neue Daten/Gruppe/Blob (C5DAT2, C5GRP, C5C2), CAVEBWA4, "5" in der Reiterleiste von C1..C4 (HC5N1..4) und
 # Schalter-Stubs C5G vor den Hooks FXBW, HS2C, HS1M, HS3C, HRDY, HRDB, HTK, HLUP, HCAF, HEOS, AFL1 (-> G*). 1.91 = Rollback.
 _R90 = {"CAVEBWA3": "CAVEBWA4", "C5DAT": "C5DAT2,C5GRP,C5G", "C5C": "C5C2,HC5N1,HC5N2,HC5N3,HC5N4", "C5T": None, "HC5T": None,
@@ -687,7 +687,7 @@ STAGES["90"] = ("90_c5_menu2", "s90", ",".join(_R90.get(k, k) for k in _L88b if 
 STAGES["13r91"] = ("13r_rollback_v1.91", "s13r91", f"{L13},CAVE8B,HS4C,{ver(91)}",
     "b4c09ef58ebee8bde871a91519abd2688952c5061723e67cfcb6287e55541b6c")
 
-# Stufe 1.92 "Brennweite manueller Objektive" (notes/stage_focal.md, tools/cave/build_stage_c5c.py): 1.90 mit C5DAT3/C5GRP3/
+# Stufe 1.92 "Brennweite manueller Objektive" (private notes, tools/cave/build_stage_c5c.py): 1.90 mit C5DAT3/C5GRP3/
 # C5C3 (Zeile 8 "SR BRENNW", 43er-Raster), HC5M1..4 statt HC5N1..4 und HLVF (Brennweite im Live View). 1.93 = Rollback.
 _R92 = {"C5DAT2": "C5DAT3", "C5GRP": "C5GRP3", "C5C2": "C5C3,HLVF", "HC5N1": "HC5M1", "HC5N2": "HC5M2", "HC5N3": "HC5M3",
         "HC5N4": "HC5M4"}
@@ -698,14 +698,14 @@ STAGES["92"] = ("92_focal_ui", "s92", ",".join(_R92.get(k, k) for k in _L90),
 STAGES["13r93"] = ("13r_rollback_v1.93", "s13r93", f"{L13},CAVE8B,HS4C,{ver(93)}",
     "3b24f9e55226fb28bedc4235c304bf9fab64e9f3451a92a82bb558a1e3427749")
 
-# Stufe 1.94 "LV-Fokusrahmen im Sechstel-Raster" (notes/stage_grid.md, tools/cave/build_stage_grid.py): 1.92 + GRIDC/HGRID.
+# Stufe 1.94 "LV-Fokusrahmen im Sechstel-Raster" (private notes, tools/cave/build_stage_grid.py): 1.92 + GRIDC/HGRID.
 # 1.95 = Rollback.
 STAGES["94"] = ("94_af_grid", "s94", STAGES["92"][2].replace(ver(92), ver(94)) + ",GRIDC,HGRID",
     "706c5386ea286425c0dfc60123cb675526e78953769dacbc8a7d4eab94b1b37e")
 STAGES["13r95"] = ("13r_rollback_v1.95", "s13r95", f"{L13},CAVE8B,HS4C,{ver(95)}",
     "1423508d72b0fe8f9a1fd5304c0ab358794e29db4a949d0d8a7aed0b52f30aa0")
 
-# Stufe 1.96 "Konfig-Datei MODCFG.INI + Log" (notes/stage_ini.md, tools/cave/build_stage_ini.py): 1.94 mit HMENS2+MODC statt
+# Stufe 1.96 "Konfig-Datei MODCFG.INI + Log" (private notes, tools/cave/build_stage_ini.py): 1.94 mit HMENS2+MODC statt
 # HMENS (MODC springt danach nach FD3SN3). 1.97 = Rollback.
 _L94 = STAGES["94"][2].replace(ver(94), ver(96)).split(",")
 assert _L94.count("HMENS") == 1
@@ -714,7 +714,7 @@ STAGES["96"] = ("96_ini_log", "s96", ",".join("HMENS2,MODC" if k == "HMENS" else
 STAGES["13r97"] = ("13r_rollback_v1.97", "s13r97", f"{L13},CAVE8B,HS4C,{ver(97)}",
     "effdc11af14259fdb8f2b607e86354ffa90671fa49356e3dddf3a6580b8293b1")
 
-# Stufe 1.98 "Boot-Probe" (notes/stage_boot.md, tools/cave/build_stage_boot.py): 1.94 mit FD3SN4 statt FD3SN3 (Firmware Info
+# Stufe 1.98 "Boot-Probe" (private notes, tools/cave/build_stage_boot.py): 1.94 mit FD3SN4 statt FD3SN3 (Firmware Info
 # nur Version + Ausloesezaehler, keine Diagnosedateien) + MBOOT/HBOOT (Task nach dem Boot, Logzeile D:\MODLOG). 1.99 = Rollback.
 _L94b = STAGES["94"][2].replace(ver(94), ver(98)).split(",")
 assert _L94b.count("FD3SN3") == 1
@@ -724,20 +724,20 @@ STAGES["13r99"] = ("13r_rollback_v1.99", "s13r99", f"{L13},CAVE8B,HS4C,{ver(99)}
     "d46bb0019e4789174de1cf1d8b60581df1d6e16a30456de3196024e7fe16f0c1")
 
 # Builder-Abgleich build_stage_c5.py --check vor dem Lauf; Fehler unterdrueckt "ALLES GRUEN".
-# Stufe 2.00 "A" (notes/stage_cfg.md, tools/cave/build_stage_cfg.py): 1.98 mit MBOOT2 statt MBOOT + MODC2 (MODCFG.INI
+# Stufe 2.00 "A" (private notes, tools/cave/build_stage_cfg.py): 1.98 mit MBOOT2 statt MBOOT + MODC2 (MODCFG.INI
 # automatisch nach dem Boot von D:, Log D:\MODLOG nur bei LOG=1). 2.01 = Rollback.
 STAGES["200"] = ("200_ini_boot", "s200", STAGES["98"][2].replace("MBOOT,", "MODC2,MBOOT2,").replace(ver(98), ver(200)),
                   "cb335d797e83f18bcb690e5cc14aca3497a07f65aba8b7d6cb9fad6d9a53c5ad")
 STAGES["13r201"] = ("13r_rollback_v2.01", "s13r201", f"{L13},CAVE8B,HS4C,{ver(201)}",
                      "33ee51cb328a784c567c503ac15d6b68b4bf5d4f6a0f87023ab6534878678cf4")
 
-# Stufe 2.02 Auto-ISO-Mindestzeit (notes/stage_aiso.md, tools/cave/build_stage_aiso.py): 2.00 + MAISO/HAISO. 2.03 = Rollback.
+# Stufe 2.02 Auto-ISO-Mindestzeit (private notes, tools/cave/build_stage_aiso.py): 2.00 + MAISO/HAISO. 2.03 = Rollback.
 STAGES["202"] = ("202_auto_iso", "s202", STAGES["200"][2].replace(ver(200), "MAISO,HAISO," + ver(202)),
                   "ada5aee5f0ffb1c6d9e55110f0c4ef6bb6c624ee6a2d9e079c4e2cd6093a1ae0")
 STAGES["13r203"] = ("13r_rollback_v2.03", "s13r203", f"{L13},CAVE8B,HS4C,{ver(203)}",
                      "97b66aa57c1b647af92a02e8d517772cd7b4696ed835766a0d4801ebd4644fda")
 
-# Stufe 2.04 Objektivprofile (notes/stage_lens.md, tools/cave/build_stage_lens.py): 2.02 mit C5C4/C5DAT4/HLVF2/HC5L1..4
+# Stufe 2.04 Objektivprofile (private notes, tools/cave/build_stage_lens.py): 2.02 mit C5C4/C5DAT4/HLVF2/HC5L1..4
 # statt C5C3/C5DAT3/HLVF/HC5M1..4 + MLENS + EXIF-Hooks HLX*. 2.05 = Rollback.
 _L204 = [{"C5DAT3": "C5DAT4", "C5C3": "C5C4", "HLVF": "HLVF2", "HC5M1": "HC5L1", "HC5M2": "HC5L2", "HC5M3": "HC5L3",
           "HC5M4": "HC5L4"}.get(k, k) for k in STAGES["202"][2].split(",")]
@@ -747,21 +747,21 @@ STAGES["204"] = ("204_lens_profiles", "s204", ",".join(_L204).replace(ver(202), 
 STAGES["13r205"] = ("13r_rollback_v2.05", "s13r205", f"{L13},CAVE8B,HS4C,{ver(205)}",
                      "18b3dc7cce7dca7a884397e13d1fac36cf57f830cd99f6b8f74040008689bf45")
 
-# Stufe 2.06 AUTO-ISO-Dialog zeigt die wirksame Zeit (notes/stage_aisolbl.md, tools/cave/build_stage_aisolbl.py): 2.04 +
+# Stufe 2.06 AUTO-ISO-Dialog zeigt die wirksame Zeit (private notes, tools/cave/build_stage_aisolbl.py): 2.04 +
 # MALBL + HALBL. 2.07 = Rollback.
 STAGES["206"] = ("206_aiso_label", "s206", STAGES["204"][2].replace(ver(204), "MALBL,HALBL," + ver(206)),
                   "081b2fc991faa589ec58cc470027c922dda253a8a8acbb921e643a6a70623b12")
 STAGES["13r207"] = ("13r_rollback_v2.07", "s13r207", f"{L13},CAVE8B,HS4C,{ver(207)}",
                      "4aac3b35fbe3b5edac3e80d24f182e00850d2bb851d1a8c9c9fafc3b9c954b07")
 
-# Stufe 2.08 "ISO 50" (notes/stage_isolow.md, notes/feas_low_iso_nd.md Variante B): 2.06 + ISOLOW (FUN_026f3128 5 -> 1).
+# Stufe 2.08 "ISO 50" (private notes, private notes Variante B): 2.06 + ISOLOW (FUN_026f3128 5 -> 1).
 # 2.09 = Rollback.
 STAGES["208"] = ("208_iso_low", "s208", STAGES["206"][2].replace(ver(206), "ISOLOW," + ver(208)),
                   "897525b9277da266a0b7210f6410a0818314a2ed37b11132b73b87caaef5cc3d")
 STAGES["13r209"] = ("13r_rollback_v2.09", "s13r209", f"{L13},CAVE8B,HS4C,{ver(209)}",
                      "cf06885e54bbe0cd4be02d55b1391bf18243a15c85af5c9698c6a76c5439f624")
 
-# Stufe 2.10 fd3-Lastsenkung (notes/stage_fd3.md 27, tools/cave/build_stage_ll.py): 2.08 mit FD3CL statt FD3CM, ohne HGF.
+# Stufe 2.10 fd3-Lastsenkung (private notes 27, tools/cave/build_stage_ll.py): 2.08 mit FD3CL statt FD3CM, ohne HGF.
 # 2.11 = Rollback.
 _L208 = STAGES["208"][2].replace(ver(208), ver(210)).split(",")
 assert _L208.count("FD3CM") == 1 and _L208.count("HGF") == 1
@@ -770,7 +770,7 @@ STAGES["210"] = ("210_fd3_lowload", "s210", ",".join("FD3CL" if k == "FD3CM" els
 STAGES["13r211"] = ("13r_rollback_v2.11", "s13r211", f"{L13},CAVE8B,HS4C,{ver(211)}",
                      "e3fbc3c02992013331bd0292191cece9ed378888273d946bda4b167cd69ce04e")
 
-# Stufe 2.20 "lvdiag" (notes/stage_lvdiag.md, tools/cave/build_stage_lvdiag.py): 2.10 mit HLVF3 statt HLVF2 + MLVI + HPER +
+# Stufe 2.20 "lvdiag" (private notes, tools/cave/build_stage_lvdiag.py): 2.10 mit HLVF3 statt HLVF2 + MLVI + HPER +
 # HETA + HETB (LV-Diagnose nur Anzeige, DIAG/DIAGEV aus MODCFG.INI). 2.21 = Rollback.
 _L220 = STAGES["210"][2].replace(ver(210), "MLVI,HPER,HETA,HETB," + ver(220)).split(",")
 assert _L220.count("HLVF2") == 1
@@ -779,7 +779,7 @@ STAGES["220"] = ("220_lvdiag", "s220", ",".join("HLVF3" if k == "HLVF2" else k f
 STAGES["13r221"] = ("13r_rollback_v2.21", "s13r221", f"{L13},CAVE8B,HS4C,{ver(221)}",
                      "28ec362ef6a7d9ddfab2035d3f505dfce072479eb09ed074d4aa875724f4101e")
 
-# Stufe 2.22 "lvlog" (notes/stage_lvlog.md, tools/cave/build_stage_lvlog.py): 2.20 mit MLVJ/HLVF4/HPER2/HETA2/HETB2 statt
+# Stufe 2.22 "lvlog" (private notes, tools/cave/build_stage_lvlog.py): 2.20 mit MLVJ/HLVF4/HPER2/HETA2/HETB2 statt
 # MLVI/HLVF3/HPER/HETA/HETB (Log + Flush-Task, kurze Displayzeilen). 2.23 = Rollback.
 _R222 = {"MLVI": "MLVJ", "HLVF3": "HLVF4", "HPER": "HPER2", "HETA": "HETA2", "HETB": "HETB2"}
 _L222 = [_R222.get(k, k) for k in STAGES["220"][2].replace(ver(220), ver(222)).split(",")]
@@ -789,14 +789,14 @@ STAGES["222"] = ("222_lvlog", "s222", ",".join(_L222),
 STAGES["13r223"] = ("13r_rollback_v2.23", "s13r223", f"{L13},CAVE8B,HS4C,{ver(223)}",
                      "70ef099571b032286edc4fdfca9181bb35b55eeb9238445efc82a4c623d509f0")
 
-# Stufe 2.24 "lvdiag2" (notes/stage_lvdiag2.md, tools/cave/build_stage_lvdiag2.py): 2.10 + MLVK + HPER3/HETA3/HETB3 + HFWI
+# Stufe 2.24 "lvdiag2" (private notes, tools/cave/build_stage_lvdiag2.py): 2.10 + MLVK + HPER3/HETA3/HETB3 + HFWI
 # (Diagnose in RAM, Datei beim Oeffnen von [Firmware Info]; LV-Anzeige wie 2.10). 2.25 = Rollback. (2.22 verworfen.)
 STAGES["224"] = ("224_lvdiag2", "s224", STAGES["210"][2].replace(ver(210), "MLVK,HPER3,HETA3,HETB3,HFWI," + ver(224)),
                   "583c6a6ce9d44a72b33a872764a1aafe078380e2fc40664bbb4a9b4f28d615eb")
 STAGES["13r225"] = ("13r_rollback_v2.25", "s13r225", f"{L13},CAVE8B,HS4C,{ver(225)}",
                      "0fbc71b3bb3c0888ea4cdca602acdd684d0e77adac6f14633a834075aceafd20")
 
-# Stufe 2.26 "lvinfo" (notes/stage_lvinfo.md, tools/cave/build_stage_lvinfo.py): 2.10 mit HLVF5 statt HLVF2 + MLVL +
+# Stufe 2.26 "lvinfo" (private notes, tools/cave/build_stage_lvinfo.py): 2.10 mit HLVF5 statt HLVF2 + MLVL +
 # HPER4/HETA4/HETB4/HFWI2 (LV-Infozeilen LVPROF/LVWARN/LVFOCUS + Diagnose wie 2.24). 2.27 = Rollback.
 _L226 = STAGES["210"][2].replace(ver(210), "MLVL,HPER4,HETA4,HETB4,HFWI2," + ver(226)).split(",")
 assert _L226.count("HLVF2") == 1
@@ -805,7 +805,7 @@ STAGES["226"] = ("226_lvinfo", "s226", ",".join("HLVF5" if k == "HLVF2" else k f
 STAGES["13r227"] = ("13r_rollback_v2.27", "s13r227", f"{L13},CAVE8B,HS4C,{ver(227)}",
                      "1a81ddb84957df81acc1e798e994c582efe520097ff7c7613aa89a66a928c00b")
 
-# Stufe 2.28 "lvmeter" (notes/stage_lvmeter.md, tools/cave/build_stage_lvmeter.py): 2.10 mit HLVF6 statt HLVF2 + MLVM +
+# Stufe 2.28 "lvmeter" (private notes, tools/cave/build_stage_lvmeter.py): 2.10 mit HLVF6 statt HLVF2 + MLVM +
 # HPER5/HETA5/HETB5/HFWI3 (= 2.26 + Lichtermessung LICHTER). 2.29 = Rollback.
 _L228 = STAGES["210"][2].replace(ver(210), "MLVM,HPER5,HETA5,HETB5,HFWI3," + ver(228)).split(",")
 assert _L228.count("HLVF2") == 1
@@ -814,7 +814,7 @@ STAGES["228"] = ("228_lvmeter", "s228", ",".join("HLVF6" if k == "HLVF2" else k 
 STAGES["13r229"] = ("13r_rollback_v2.29", "s13r229", f"{L13},CAVE8B,HS4C,{ver(229)}",
                      "4886493886561094388fe00cb07e5c830b0974c393cc4860f31df092902b2b3b")
 
-# Stufe 2.30 "c5p2" (notes/stage_c5p2.md, build_stage_c5p2.py + build_stage_lvsw.py): 2.28 mit C5C5/C5DAT5/HC5K1..4,
+# Stufe 2.30 "c5p2" (private notes, build_stage_c5p2.py + build_stage_lvsw.py): 2.28 mit C5C5/C5DAT5/HC5K1..4,
 # MAISO2/MALBL2 und MLVN/HLVF7/HPER6/HETA6/HETB6/HFWI4 (Schalter auf C5 Seite 2, Setting 0x2AD). 2.31 = Rollback.
 _R230 = {"C5C4": "C5C5", "C5DAT4": "C5DAT5", **{f"HC5L{_n}": f"HC5K{_n}" for _n in "1234"}, "MAISO": "MAISO2",
          "MALBL": "MALBL2", "MLVM": "MLVN", "HLVF6": "HLVF7", "HPER5": "HPER6", "HETA5": "HETA6", "HETB5": "HETB6",
@@ -1110,7 +1110,7 @@ def main():
     return 1
 
 
-# Stufe 2.32 "lvdiag3" (notes/stage_lvdiag3.md, tools/cave/build_stage_lvdiag3.py): 2.30 mit MLVO/HLVF8/HPER7/HETA7/HETB7/
+# Stufe 2.32 "lvdiag3" (private notes, tools/cave/build_stage_lvdiag3.py): 2.30 mit MLVO/HLVF8/HPER7/HETA7/HETB7/
 # HFWI5 statt MLVN/HLVF7/HPER6/HETA6/HETB6/HFWI4 + HSTI (StoreImage-Hook): Diagnose der Lichtermessung (DIAG=1: Rasterdump je
 # Aufnahme, Standbild-Statistik, Flush-Task nach jeder Aufnahme). 2.33 = Rollback.
 _R232 = {"MLVN": "MLVO", "HLVF7": "HLVF8", "HPER6": "HPER7", "HETA6": "HETA7", "HETB6": "HETB7", "HFWI4": "HFWI5"}
@@ -1154,7 +1154,7 @@ def main():
     return 1
 
 
-# Stufe 2.34 "pkdim" (notes/stage_pkdim.md, tools/cave/build_stage_pkdim.py): 2.30 mit C5C6 statt C5C5 + PKDIM/HPKD
+# Stufe 2.34 "pkdim" (private notes, tools/cave/build_stage_pkdim.py): 2.30 mit C5C6 statt C5C5 + PKDIM/HPKD
 # (Peaking mit dunklem/grauem Grundbild, Schalter C5 Seite 2 Zeile 6). 2.35 = Rollback.
 _L234 = ["C5C6" if k == "C5C5" else k for k in STAGES["230"][2].replace(ver(230), "PKDIM,HPKD," + ver(234)).split(",")]
 assert _L234.count("C5C6") == 1 and "C5C5" not in _L234
@@ -1196,7 +1196,7 @@ def main():
     return 1
 
 
-# Stufe 2.36 "pkblk" (notes/stage_pkblk.md, tools/cave/build_stage_pkblk.py): 2.30 mit C5C7 statt C5C5 + PKBLK/HPKB
+# Stufe 2.36 "pkblk" (private notes, tools/cave/build_stage_pkblk.py): 2.30 mit C5C7 statt C5C5 + PKBLK/HPKB
 # (blinkendes Fokus-Peaking, Schalter C5 Seite 2 Zeile 6). 2.34 verworfen. 2.37 = Rollback.
 _L236 = ["C5C7" if k == "C5C5" else k for k in STAGES["230"][2].replace(ver(230), "PKBLK,HPKB," + ver(236)).split(",")]
 assert _L236.count("C5C7") == 1 and "C5C5" not in _L236
@@ -1281,7 +1281,7 @@ def main():
     return 1
 
 
-# Stufe 2.50 "hpfix" (tools/cave/build_stage_hpfix.py, notes/stage_hpfix.md): 2.46 mit HPDC3 statt HPDC2 (Merker "S1-Lupe" im
+# Stufe 2.50 "hpfix" (tools/cave/build_stage_hpfix.py, private notes): 2.46 mit HPDC3 statt HPDC2 (Merker "S1-Lupe" im
 # op-Hook, op-Zaehlung vor dem Senden). Kein Rollback-Image (Rueckweg = Original 1.12).
 _L250 = ["HPDC3" if k == "HPDC2" else k for k in STAGES["246"][2].replace(ver(246), ver(250)).split(",")]
 assert _L250.count("HPDC3") == 1 and "HPDC2" not in _L250
@@ -1334,7 +1334,7 @@ def main():
 
 
 
-# Stufe 2.76 "public" (tools/cave/build_stage_public276.py, notes/stage_public276.md, OEFFENTLICH): 2.50 (2.46 "en" +
+# Stufe 2.76 "public" (tools/cave/build_stage_public276.py, private notes, OEFFENTLICH): 2.50 (2.46 "en" +
 # Halbdruck-Fix) + Present-Optimierung FDSO (ohne Messblock) + M-Objektiv (2.56) + Av mit M-Objektiv auch im LV (MLAVP, ohne
 # Diagnose/Lab) + langsame Blende je Objektivprofil (SLAPP, MLENS3/MLAP2 wie 2.75 Teil B). Kein Rollback-Image.
 _R276 = {"C5C8": "C5C9", "C5DAT5": "C5DAT6", **{f"HC5K{_n}": f"HC5J{_n}" for _n in "1234"}, "MLVP": "MLVQ",
@@ -1398,7 +1398,7 @@ def main():
 
 
 
-# Stufe 2.87 "public" (tools/cave/build_stage_public287.py, notes/stage_public287.md, OEFFENTLICH): 2.76 + Rueckschau-/
+# Stufe 2.87 "public" (tools/cave/build_stage_public287.py, private notes, OEFFENTLICH): 2.76 + Rueckschau-/
 # PLAY-Zoom auf die Fokusstelle (RVZ3/HSNAP/HRVZ, RVZP4/HPZE/HPZN/HMNB/HMNT) + Augenerkennung mit Rahmen auf OSD-Ebene 1
 # hinter einem Schalter C5 "EYE DETECTION" (LYESP/LYVB8/LYVB0/HLYFD/HEOSL/HEYEG/GAFL1/GLUP5/GCAF5), C5 Seite 1 mit 4
 # Schaltern (C5CC/C5DAT9/HC5G1..4/MLVT statt C5C9/C5DAT6/HC5J1..4/MLVQ). Kein Rollback-Image.
@@ -1443,7 +1443,7 @@ def main():
 # --- Ende Stufe 2.87 "public" ---
 
 
-# Stufe 2.88 "monoicon" (tools/cave/build_stage_mono.py, notes/stage_monoicon.md): 2.87 + HMONO/CAVEMI (Monochrome-Icon
+# Stufe 2.88 "monoicon" (tools/cave/build_stage_mono.py, private notes): 2.87 + HMONO/CAVEMI (Monochrome-Icon
 # fuer Deep Tone / B&W-Hebel, nur Anzeige). Kein Rollback-Image.
 STAGES["288"] = ("288_monoicon", "s288", STAGES["287"][2].replace(ver(287), "HMONO,CAVEMI," + ver(288)),
                  "f1494359affab9695ee3bd23515c12adb7c2878dd16ce3c677df112cbc0aaeb9")
@@ -1451,7 +1451,7 @@ assert STAGES["288"][2].split(",").count("HMONO") == 1
 # --- Ende Stufe 2.88 "monoicon" ---
 
 
-# Stufe 2.89 "golden" (tools/cave/build_stage_golden.py, notes/stage_golden.md): 2.88 + Goldene/Blaue Stunde (GOLD,
+# Stufe 2.89 "golden" (tools/cave/build_stage_golden.py, private notes): 2.88 + Goldene/Blaue Stunde (GOLD,
 # LYESG statt LYESP, C5CD/C5DATA/HC5E1..4/MLVU statt C5CC/C5DAT9/HC5G1..4/MLVT). Kein Rollback-Image.
 _R289 = {"LYESP": "LYESG", "C5CC": "C5CD", "C5DAT9": "C5DATA", **{f"HC5G{_n}": f"HC5E{_n}" for _n in "1234"}, "MLVT": "MLVU"}
 STAGES["289"] = ("289_golden", "s289", ",".join([_R289.get(_x, _x) for _x in
@@ -1478,8 +1478,8 @@ assert all(STAGES["291"][2].split(",").count(_n) == 1 and _o not in STAGES["291"
 # --- Ende Stufe 2.91 "c5order" ---
 
 
-# Stufe 2.92 "c5ui" (tools/cave/build_stage_c5ui.py, notes/stage_c5ui.md): 2.91 mit neu gestalteten Menueseiten C5/C6
-# (C5UI/C5DATC/C5F2/HC5U1..4/MLVW statt C5CE/C5DATB/C5F/HC5D1..4/MLVV, C5GRP3 entfaellt). Review notes/review_c5ui.md GO.
+# Stufe 2.92 "c5ui" (tools/cave/build_stage_c5ui.py, private notes): 2.91 mit neu gestalteten Menueseiten C5/C6
+# (C5UI/C5DATC/C5F2/HC5U1..4/MLVW statt C5CE/C5DATB/C5F/HC5D1..4/MLVV, C5GRP3 entfaellt). Review private notes GO.
 _R292 = {"C5CE": "C5UI", "C5DATB": "C5DATC", "C5F": "C5F2", "MLVV": "MLVW", **{f"HC5D{_n}": f"HC5U{_n}" for _n in "1234"}}
 STAGES["292"] = ("292_c5ui", "s292", ",".join([_R292.get(_x, _x) for _x in
                                               STAGES["291"][2].replace(ver(291), ver(292)).split(",") if _x != "C5GRP3"]),
@@ -1502,19 +1502,19 @@ def dev(base, n, folder, sha=None):
 # 2.92 (faf4bcd5.., Commit a173592) war ein Testbild (Seitenwechsel beim Eintritt sichtbar); die Stufe 292
 # oben ist der korrigierte Stand (9388a96) und nur noch Basis, ohne Ordner in flash/. 2.92.1 = 292 mit Nummer.
 STAGES["292.1"] = dev("292", 1, "292_1_c5ui", "2851de33bb74b55a48939f6c7667efb222a5671d2ff57691c167b314b5bb2d20")
-# 2.92.2 (tools/cave/build_stage_c5ui2.py, notes/stage_c5ui.md 11): 2.92.1 mit c5_menu4.c -DC5UI_V2 (MENU zur letzten
+# 2.92.2 (tools/cave/build_stage_c5ui2.py, private notes 11): 2.92.1 mit c5_menu4.c -DC5UI_V2 (MENU zur letzten
 # Stelle in C5/C6, Reiterziffern fett, Menuehintergrund wie C4); neue Namen, 292/292.1 bleiben bytegleich.
 _R2922 = {"C5UI": "C5UJ", "C5DATC": "C5DATD", "MLVW": "MLVX", "VD1A": "VD2A", "VD1B": "VD2B",
           **{f"HC5U{_n}": f"HC5V{_n}" for _n in "1234"}}
 STAGES["292.2"] = ("292_2_c5ui", "s292.2", ",".join(_R2922.get(_x, _x) for _x in STAGES["292.1"][2].split(",")), "f06c618c49a0805686bab11f274b63d5ee1b613e5e684b7be6e635530252ece8")
 assert all(STAGES["292.2"][2].split(",").count(_n) == 1 and _o not in STAGES["292.2"][2].split(",") for _o, _n in _R2922.items())
-# 2.92.3 (tools/cave/build_stage_c5ui3.py, notes/stage_c5ui.md 12): 2.92.2 mit -DC5UI_V3 (C5/C6-Zeile in 0xde mit
+# 2.92.3 (tools/cave/build_stage_c5ui3.py, private notes 12): 2.92.2 mit -DC5UI_V3 (C5/C6-Zeile in 0xde mit
 # Kennbit 0x80 -> nach Aus/Ein oeffnet MENU Aufnahme 1 ohne geerbte C5-Zeile); neue Namen, 292..292.2 bleiben bytegleich.
 _R2923 = {"C5UJ": "C5UK", "C5DATD": "C5DATE", "MLVX": "MLVY", "VD2A": "VD3A", "VD2B": "VD3B",
           **{f"HC5V{_n}": f"HC5W{_n}" for _n in "1234"}}
 STAGES["292.3"] = ("292_3_c5ui", "s292.3", ",".join(_R2923.get(_x, _x) for _x in STAGES["292.2"][2].split(",")), "38ecf7403b460b6657cfd4cba200cdd2c1dbcc64ddba30ec18ae2736304df0d9")
 assert all(STAGES["292.3"][2].split(",").count(_n) == 1 and _o not in STAGES["292.3"][2].split(",") for _o, _n in _R2923.items())
-# 2.92.4 (tools/cave/build_stage_gold3.py, notes/stage_golden.md 10): 2.92.3 mit GOLD3 (Golden-Kasten deckend mit Alpha
+# 2.92.4 (tools/cave/build_stage_gold3.py, private notes 10): 2.92.3 mit GOLD3 (Golden-Kasten deckend mit Alpha
 # 0xFE statt 0xFF: blinkte am Body im 0,5-s-Takt); 292..292.3 bleiben bytegleich.
 _R2924 = {"GOLD2": "GOLD3", "VD3A": "VD4A", "VD3B": "VD4B"}
 STAGES["292.4"] = ("292_4_gold", "s292.4", ",".join(_R2924.get(_x, _x) for _x in STAGES["292.3"][2].split(",")), "5f24463c5ef395d788f8988ab46d8daf9cd0601d71eb2ea35dc5856d404dd99d")
@@ -1524,6 +1524,17 @@ assert all(STAGES["292.4"][2].split(",").count(_n) == 1 and _o not in STAGES["29
 _R300 = {"FD3SN5": "FD3SN4", "V292A": "V300A", "V292B": "V300B", "VN292A": "VN300A", "VN292B": "VN300B"}
 STAGES["300"] = ("300_release", "s300", ",".join(_R300.get(_x, _x) for _x in STAGES["292.4"][2].split(",")
                                                  if _x not in ("VD4A", "VD4B")), "03574522fc742b3dcdc2a5f068f02025b25ad2e2922e12fad3047f1aa312c0ed")
+# 3.00.1 (tools/cave/build_stage_afmode.py, private notes): 3.00 mit LYESH statt LYESG (eigene Augenerkennung +
+# gruener Rahmen nur im LV-AF-Feldmodus Gesicht), Entwicklungsnummer .1 (FD3SN5 + VD1A/VD1B, Versionsfelder 3.00).
+_R3001 = {"LYESG": "LYESH", "FD3SN4": "FD3SN5"}
+STAGES["300.1"] = ("300_1_afmode", "s300.1", ",".join([_R3001.get(_x, _x) for _x in STAGES["300"][2].split(",")]
+                                                       + ["VD1A", "VD1B"]), "2cd39a0d1f98afcc7ea3017ac20b72b9202d701d8bf5ebf2b2638267034941e9")
+assert all(STAGES["300.1"][2].split(",").count(_n) == 1 and _o not in STAGES["300.1"][2].split(",") for _o, _n in _R3001.items())
+# 3.01 (tools/cave/build_stage_release301.py): oeffentliche Fassung = 3.00.1 mit Version 3.01, Firmware-Info mit FD3SN4
+# (ohne Entwicklungsnummer).
+_R301 = {"FD3SN5": "FD3SN4", "V300A": "V301A", "V300B": "V301B", "VN300A": "VN301A", "VN300B": "VN301B"}
+STAGES["301"] = ("301_release", "s301", ",".join(_R301.get(_x, _x) for _x in STAGES["300.1"][2].split(",")
+                                                 if _x not in ("VD1A", "VD1B")), "305c3db03c29fe9f608e4a03959460b4b3fdb744f3f30ce128cd58bf12f0051f")
 # --- Ende Entwicklungsnummern ---
 
 

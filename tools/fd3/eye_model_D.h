@@ -1,4 +1,4 @@
-/* eye_model_D.h — Modell D (notes/fd3_model_training.md), generiert von tools/fd3/train_eyes2.py (MUCT+WFLW+COFW+CelebA, nicht von Hand aendern): --n 80000 --sub 40000 --k 96 --depth 6 --sp 6 --tp 30 --se 5 --te 30 --nu 0.5 --clip 1.5 --seed 1 --roll 50 --proll 0.7 --rs 0.08 --rss 0.08 --ws 0.5 --wss 0.22 --pw 0.4 --yshift 0.3 --wglass 1.5 --wyaw 1 (kein blur/noise). Austausch: -DEM_MODEL=\"eye_model_D.h\" */
+/* eye_model_D.h — Modell D (private notes), generiert von tools/fd3/train_eyes2.py (MUCT+WFLW+COFW+CelebA, nicht von Hand aendern): --n 80000 --sub 40000 --k 96 --depth 6 --sp 6 --tp 30 --se 5 --te 30 --nu 0.5 --clip 1.5 --seed 1 --roll 50 --proll 0.7 --rs 0.08 --rss 0.08 --ws 0.5 --wss 0.22 --pw 0.4 --yshift 0.3 --wglass 1.5 --wyaw 1 (kein blur/noise). Austausch: -DEM_MODEL=\"eye_model_D.h\" */
 #define EM_DEPTH 6
 #define EM_NSTAGE 11
 #define EM_NPSTAGE 6

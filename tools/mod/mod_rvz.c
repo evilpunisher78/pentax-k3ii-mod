@@ -1,6 +1,6 @@
 /*
- * mod_rvz.c — Blob RVZ (Stufe 2.80 "rvz", notes/stage_rvz1.md; Plan notes/plan_rvz1.md, Grundlagen
- * notes/feas_rvz1_hook.md, notes/feas_rvz1_snap.md, Body-Messung notes/stage_rvz0.md) @0x02B58000.
+ * mod_rvz.c — Blob RVZ (Stufe 2.80 "rvz", private notes; Plan private notes, Grundlagen
+ * private notes, private notes, Body-Messung private notes) @0x02B58000.
  * Sofortrueckschau: der erste Zoom (hinteres Rad / Quick Zoom) startet an der Fokusstelle der LV-Aufnahme statt in der
  * Bildmitte. Schalter 0x2AD Bit 5 (C5 Seite 2 Zeile 6). Danach Wippe/Rad/GREEN/OK wie Original.
  *
@@ -91,7 +91,7 @@ static int main_face(uint32_t shot, uint32_t *cx, uint32_t *cy, uint32_t *fw, ui
     return *cx < FW_W && *cy < FW_H && *fw && *fh && *fw <= FW_W && *fh <= FW_H;
 }
 
-/* gepackter Augenpunkt (notes/stage12_face_eye_af.md "Packschema"): 1 = gueltig */
+/* gepackter Augenpunkt (private notes "Packschema"): 1 = gueltig */
 static int eye_unpack(uint32_t A, uint32_t B, uint32_t *ex, uint32_t *ey)
 {
     uint32_t x = A & 0x3FFu, y = B & 0x1FFu, c = (A >> 10 & 0x3Fu) | (B >> 9 & 0x7Fu) << 6;
@@ -163,7 +163,7 @@ void rvz_snap(uint32_t cap, uint32_t job)
                 eye = ex | ey << 16;
         }
 #ifdef RVZ_WRITE
-        /* 2.81 (notes/feas_rvz2_write.md): MF-Gesichtsmodus - die Firmware kennt kein Gesicht und schreibt nur die
+        /* 2.81 (private notes): MF-Gesichtsmodus - die Firmware kennt kein Gesicht und schreibt nur die
          * Suchflaeche nach Shot+0x176C (-> MakerNote 0x0231/0x0224). Dann dort Auge bzw. Gesicht als AF-Rahmen eintragen,
          * BEVOR die Rahmenkopie (Schluessel) unten entsteht. Gate: Gesicht aus lvs, Modus beim Ausloesen 2 (Settings-Kopie
          * Shot+0x12DB), keine Shot-Gesichter, keine AF-Treffer, Rahmen exakt Suchflaeche. */

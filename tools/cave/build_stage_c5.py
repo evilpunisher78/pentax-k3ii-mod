@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_c5.py — Stufe 1.88 (Rueckweg 1.89): 1.86 + eigene Menueseite "C5" hinter C4 mit dem Schalter
-"B&W-Hebel an/aus". Notiz: notes/stage_c5menu.md.
+"B&W-Hebel an/aus". Notiz: private notes.
 
   C5DAT     0x02AF0000  Daten: Zeilentexte, Kopftext, Tab-Listen, Stringzeile, vtable-Kopie, GUI-Gruppe 0x1410
   C5F       0x02AF0380  Factory-Stub: Screen 0x68 = Objekt der TEST-MODE-Klasse mit eigener vtable

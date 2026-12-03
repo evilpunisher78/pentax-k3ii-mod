@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_ini.py — Stufe 1.96 (Rueckweg 1.97): 1.94 + Konfig-Datei MODCFG.INI + Log-Ring/Logdateien.
-Notiz: notes/stage_ini.md. Quelle tools/mod/mod_ini.c, mod_cfg.h, mod_ini.ld.
+Notiz: private notes. Quelle tools/mod/mod_ini.c, mod_cfg.h, mod_ini.ld.
 
   MODC    C-Blob 0x02AF2400 (Slot 0x1C00): Sprungtabelle +0 Huelle mod_v_mline (Hook), +4 mod_log, +8 mod_cfg_int,
           +0xC mod_cfg_str. Block ~10 KiB per Firmware-Malloc (Anker 0x40409518), nur im GUI-Kontext angelegt.

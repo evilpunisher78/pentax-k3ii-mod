@@ -1,4 +1,4 @@
-/* mod_lvmeter.ld — Blob MLVM (Stufe 2.28 lvmeter, notes/stage_lvmeter.md) @0x02B2E000, Hooks HLVF6/HPER5/HETA5/HETB5/HFWI3. */
+/* mod_lvmeter.ld — Blob MLVM (Stufe 2.28 lvmeter, private notes) @0x02B2E000, Hooks HLVF6/HPER5/HETA5/HETB5/HFWI3. */
 ENTRY(lvd_entry)
 mod_cfg_int  = 0x02AF2408;   /* MODC2-Sprungtabelle +8 */
 mod_cfg_str  = 0x02AF240C;   /* MODC2-Sprungtabelle +0xC */

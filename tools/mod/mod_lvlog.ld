@@ -1,4 +1,4 @@
-/* mod_lvlog.ld — Blob MLVJ (Stufe 2.22 lvlog, notes/stage_lvlog.md) @0x02B22000, Hooks HLVF4/HPER2/HETA2/HETB2. */
+/* mod_lvlog.ld — Blob MLVJ (Stufe 2.22 lvlog, private notes) @0x02B22000, Hooks HLVF4/HPER2/HETA2/HETB2. */
 ENTRY(lvd_entry)
 mod_log      = 0x02AF2404;   /* MODC2-Sprungtabelle +4 */
 mod_cfg_int  = 0x02AF2408;   /* MODC2-Sprungtabelle +8 */

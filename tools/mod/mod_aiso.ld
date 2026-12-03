@@ -1,4 +1,4 @@
-/* mod_aiso.ld — Blob MAISO (Entwurf Auto-ISO, notes/stage_aiso.md), Hook HAISO 0x0250494C. Nur Emulator bis zur Freigabe. */
+/* mod_aiso.ld — Blob MAISO (Entwurf Auto-ISO, private notes), Hook HAISO 0x0250494C. Nur Emulator bis zur Freigabe. */
 ENTRY(ma_entry)
 fw_aiso_orig = 0x025047F0;   /* Original-Schwelle (Ziel des Tail-Calls) */
 fw_cam       = 0x026F1708;   /* Kamera-Singleton */

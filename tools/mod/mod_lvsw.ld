@@ -1,4 +1,4 @@
-/* mod_lvsw.ld — Blob MLVN (Stufe 2.30, notes/stage_c5p2.md; mod_lvmeter.c -DMOD_SW) @0x02B32000, Hooks HLVF7/HPER6/HETA6/HETB6/HFWI4. */
+/* mod_lvsw.ld — Blob MLVN (Stufe 2.30, private notes; mod_lvmeter.c -DMOD_SW) @0x02B32000, Hooks HLVF7/HPER6/HETA6/HETB6/HFWI4. */
 ENTRY(lvd_entry)
 mod_cfg_int  = 0x02AF2408;   /* MODC2-Sprungtabelle +8 */
 mod_cfg_str  = 0x02AF240C;   /* MODC2-Sprungtabelle +0xC */

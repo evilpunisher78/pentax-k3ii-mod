@@ -1,5 +1,5 @@
 /*
- * mod_lvdiag.c — Blob MLVI (Stufe 2.20 "lvdiag", notes/stage_lvdiag.md, Bauplan notes/feas_lv_meter_ettr.md A-D):
+ * mod_lvdiag.c — Blob MLVI (Stufe 2.20 "lvdiag", private notes, Bauplan private notes A-D):
  * Diagnose-Anzeige im Live View, KEIN Datei-IO, kein mod_log, kein Setting. Schalter nur per MODCFG.INI:
  *     DIAG   = 0 | 1..4   (0, fehlend, ohne INI oder ausserhalb 1..4: alles wie 2.10)
  *     DIAGEV = n          (1/256 EV, auf +-768 geklemmt, positiv = heller; wirkt nur bei DIAG != 0)

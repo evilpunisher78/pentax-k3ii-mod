@@ -1,4 +1,4 @@
-/* mod_lens.ld — Blob MLENS (Entwurf Objektivprofile, notes/stage_lens.md) @0x02AF5800. Nur Emulator bis zur Freigabe. */
+/* mod_lens.ld — Blob MLENS (Entwurf Objektivprofile, private notes) @0x02AF5800. Nur Emulator bis zur Freigabe. */
 ENTRY(mlens_entry)
 fw_focal_mm  = 0x02A56196;   /* u16[38] SR-Brennweiten in mm */
 mod_cfg_str  = 0x02AF240C;   /* MODC-Sprungtabelle +0xC (Stufe 1.96 / A) */

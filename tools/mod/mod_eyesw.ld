@@ -42,3 +42,5 @@ ASSERT(lyf_entry == 0x02B56000, "lyf: Sprungtabelle nicht am Blob-Anfang")
 /* Stufe 2.89 (-DEYS_GOLDEN, LYESG): Blob GOLD (mod_golden.c); ohne -DEYS_GOLDEN unbenutzt */
 fw_gold_key    = 0x02B5A000;
 fw_gold_render = 0x02B5A004;
+/* Stufe 3.00.1 (-DEYS_AFMODE, LYESH): LV-AF-Feldmodus wie die GUI; ohne -DEYS_AFMODE unbenutzt */
+fw_afmode      = 0x026F6DA4;

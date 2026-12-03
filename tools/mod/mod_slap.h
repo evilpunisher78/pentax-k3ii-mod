@@ -1,5 +1,5 @@
 /*
- * mod_slap.h — Stufe 2.71 "slow_aperture" (mod_slap.c, notes/stage_slow_aperture.md): Konstanten und Diagnosesatz.
+ * mod_slap.h — Stufe 2.71 "slow_aperture" (mod_slap.c, private notes): Konstanten und Diagnosesatz.
  * Adresse des Satzes (SLAP_REC, 0x40 B bzw. mit SLAP_MIN 0x10 B, 4-ausgerichtet) setzt der Builder per -DSLAP_REC=...;
  * die oeffentliche Stufe 2.76 legt ihn mit SLAP_MIN nach 0x40409470 (Ende der NOINIT-Luecke, build_stage_public276.py).
  * Alle Felder u32, LE.

@@ -1,5 +1,5 @@
 /*
- * golden_core.h - Goldene/Blaue Stunde: Sonnenrechnung + Zeichnen der LV-Leiste 2c-schmal (notes/plan_golden.md).
+ * golden_core.h - Goldene/Blaue Stunde: Sonnenrechnung + Zeichnen der LV-Leiste 2c-schmal (private notes).
  * Reiner Kern ohne Firmware-Aufrufe, nur Ganzzahl (kein VFP, keine Division per Bibliothek), host-testbar
  * (tools/golden/test_core.py). Einbau: mod_golden.c (Stufen 2.89/2.90).
  */

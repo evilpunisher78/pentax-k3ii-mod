@@ -3,7 +3,7 @@
 eye_ref.py — Integer-Referenzmodell "Stufe eye2": Iris-/Pupillenmitte um die grobe AHFD-Augenbox.
 Unabhaengige Gegenprobe zu tools/eye2/eye_refine.c (bitgleich, test_eye_ref.py --c, arm_check.py).
 
-Algorithmus (notes/eye2_algorithm.md):
+Algorithmus (private notes):
   A) Raster: ROI GW x GH Zellen (Zellkante c = E*CELL_Q8/256, E = Augenbox-Kante) um die Boxmitte,
      Zellmittelwert aus n x n Stichproben (Schritt s = c >> SUB_SHIFT). -> grid[GH][GW] u8 (Stack).
   B) Flanken-Kontrast: fuer jede Kandidatenzelle

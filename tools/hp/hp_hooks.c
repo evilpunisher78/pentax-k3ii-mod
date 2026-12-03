@@ -1,5 +1,5 @@
 /*
- * hp_hooks.c — Stufe 1.76 (notes/stage_hpdiag.md): Halbdruck-Diagnose, Blob HPDC @0x02AA2000.
+ * hp_hooks.c — Stufe 1.76 (private notes): Halbdruck-Diagnose, Blob HPDC @0x02AA2000.
  *
  * Vier Hooks im LV-Screen-Code (keiner im Schalter-Handler FUN_02309258), jeder verlagert genau einen Befehl:
  *   +0x0  HDG2 0x02323480  (Down-Handler FUN_02323450, bisher `bl CAVED`): hp_down_c, dann weiter nach CAVED
@@ -12,12 +12,12 @@
  * Keine Schleife ausser dem einmaligen Nullen des Blocks, kein Blockieren, kein Dateizugriff.
  * Freistehend: keine libc, .data/.bss leer, keine Floats, keine Division.
  *
- * Stufe 1.80 (notes/stage_hppoll.md, -DHP_POLL, Blob HPDC2 im selben Slot, Linkerskript hp_poll.ld): der Periodik-Hook
+ * Stufe 1.80 (private notes, -DHP_POLL, Blob HPDC2 im selben Slot, Linkerskript hp_poll.ld): der Periodik-Hook
  * oeffnet/schliesst zusaetzlich pegelgesteuert. hp_tick_c entscheidet nur und liefert (op, Stufe) zurueck; den Aufruf
  * FUN_02316a4c(this, op, Stufe) macht die Huelle NACH der Rueckkehr von hp_tick_c (Stack am Aufruf = Hook-sp - 32, wie
  * beim Firmware-eigenen Aufruf FUN_0231857c -> FUN_02316eac -> FUN_02316a4c). Ohne -DHP_POLL entsteht bytegleich HPDC (1.76).
  *
- * Stufe 2.50 "hpfix" (notes/stage_hpfix.md, -DHP_FIX schliesst -DHP_POLL ein, Blob HPDC3 im selben Slot, Layout 3): die
+ * Stufe 2.50 "hpfix" (private notes, -DHP_FIX schliesst -DHP_POLL ein, Blob HPDC3 im selben Slot, Layout 3): die
  * op-Huelle ruft VOR dem Senden hp_op_pre. Fuehrt FUN_02316a4c gerade op4 aus (0x10f == 4, f0 == 4), in MF und mit S1
  * gehalten bzw. vor < 300 ms gehalten gesehen, setzt sie den Merker HP_PA_FLAG. Damit schliesst der Poll eine Halbdruck-Lupe
  * auch dann, wenn kein Poll sie bei gehaltenem S1 gesehen hat (kurzer Tipp; CAVE10 oeffnet in der Steuer-Task) und das Up

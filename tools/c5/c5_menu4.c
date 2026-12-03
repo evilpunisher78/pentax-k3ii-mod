@@ -1,6 +1,6 @@
 /*
- * c5_menu4.c — Stufe 2.92 "c5ui" (notes/stage_c5ui.md): Neubau der eigenen Menueseiten C5/C6 nach dem UI-Review
- * notes/ui_review_c5.md. Nachfolger von c5_menu3.c (2.91, bleibt fuer die Vorgaenger bytegleich nachbaubar).
+ * c5_menu4.c — Stufe 2.92 "c5ui" (private notes): Neubau der eigenen Menueseiten C5/C6 nach dem UI-Review
+ * private notes. Nachfolger von c5_menu3.c (2.91, bleibt fuer die Vorgaenger bytegleich nachbaubar).
  *
  * Gegenueber 2.91:
  *   - Eine Zeilentabelle {Setting, Bit, Flags, Text} fuer beide Seiten (Review C1), ein Handler. Belegung Review 6b mit
@@ -508,7 +508,7 @@ static void c5_label(void *page, int i)
  * 14..19), sonst Modus 1 (sicher Latein-Kodierung). Farben aus der Palette der Reiter-Icons: inaktiv 0x27 (Fuellung von
  * 0x2e7..0x2ea), aktiv 0x3d (0x2e2..0x2e5); kein Grau-Flag (0x2b ist dunkler als die echten Reiter). Ein Icon "5"/"6" im
  * Reiterstil gibt es nicht (Ziffern 1..4 je Kategorie, Icon-Tabelle voll); die Wertspalten-Ziffern 0x352/0x353 sind
- * 38 px hoch und weiss - geprueft, verworfen (notes/stage_c5ui.md 11). */
+ * 38 px hoch und weiss - geprueft, verworfen (private notes 11). */
 #define TABTXT_V2_DX 12
 #define TABTXT_V2_Y  1
 #define TABCOL_ON    0x3d
@@ -676,7 +676,7 @@ void c5_build(void *page)
 }
 
 #ifdef C5UI_V2
-/* 2.92.2 Menueposition (MENU fuehrt wie bei den Firmware-Reitern zur letzten Stelle zurueck, notes/stage_c5ui.md 11).
+/* 2.92.2 Menueposition (MENU fuehrt wie bei den Firmware-Reitern zur letzten Stelle zurueck, private notes 11).
  * Die Firmware merkt sich den letzten Menuereiter in Setting 0xdd (FUN_022f9828 bei jedem Screenwechsel, aber nur fuer
  * Screens mit Satzart 0 = Menuereiter) und die Zeile in 0xde (C1..C4 je Fokuswechsel, 0xff vor einem Reiterwechsel).
  * MENU vom Statusbild: FUN_0230c948 -> bei 0x158 != 0 ("Menueposition speichern" = 2) Screen 0xdd, falls dessen Satzart 0
@@ -732,7 +732,7 @@ static void c5_init_tm(void *page, void *param)
 /* vt+0x98 (statt FUN_024ac32c): je Eintritt. Seite nach Herkunft waehlen (B3), Texte frisch - und zwar VOR dem
  * TEST-MODE-Init: FUN_024ac32c zeichnet am Ende den Baum (vt+0x78(page, 1)); liefe c5_relabel erst danach, stuende fuer
  * zwei Bildwechsel die beim letzten Besuch gezeigte Seite auf dem Schirm (Body 2.92: "erst 6, dann 5", Zwilling
- * c5ui_check Fall "flackern", notes/stage_c5ui.md 9). Der Vorgaenger-Screen ist der Eintrittsparameter +8 (dasselbe Byte,
+ * c5ui_check Fall "flackern", private notes 9). Der Vorgaenger-Screen ist der Eintrittsparameter +8 (dasselbe Byte,
  * das FUN_024ac32c nach page+0xe6 kopiert, FUN_024b15a0). */
 void c5_init(void *page, void *param)
 {

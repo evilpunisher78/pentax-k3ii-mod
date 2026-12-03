@@ -1,4 +1,4 @@
-/* mod_mlav.ld — Blob MLAV (Stufe 2.58 "mlens_av", notes/stage_mlens_av.md) @0x02B4D000 (im MLAP-Slot, hinter MLAP). */
+/* mod_mlav.ld — Blob MLAV (Stufe 2.58 "mlens_av", private notes) @0x02B4D000 (im MLAP-Slot, hinter MLAP). */
 ENTRY(mlav_entry)
 fw_cam        = 0x026F1708;   /* Kamera-Singleton */
 fw_set_cur    = 0x026F1A50;   /* Setting(cam, id), aktuelle Bank; IDs >= 0x180 global */

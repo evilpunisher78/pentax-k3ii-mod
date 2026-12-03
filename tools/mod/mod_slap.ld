@@ -1,4 +1,4 @@
-/* mod_slap.ld — Blob SLAP (Stufe 2.71 "slow_aperture", notes/stage_slow_aperture.md) @0x02B52000, Patch HSLAP 0x02638598. */
+/* mod_slap.ld — Blob SLAP (Stufe 2.71 "slow_aperture", private notes) @0x02B52000, Patch HSLAP 0x02638598. */
 ENTRY(slap_entry)
 fw_cam       = 0x026F1708;   /* Kamera-Singleton */
 fw_set_cur   = 0x026F1A50;   /* Setting(cam, id); 0x2AD global */

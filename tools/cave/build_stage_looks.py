@@ -2,7 +2,7 @@
 """
 build_stage_looks.py — Stufe "looks" (Ver:1.84): Pentax-Looks Satobi + Gold (aus K-1-FW 2.51) statt Film-Looks.
 Basis 1.82 (STAGES["82"] in build_all.py); Deep-Tone-Hebel (CAVEBWA/HSWB, CAVEBWB2/HTON, DTMX, DTCV2) unveraendert.
-Belege: notes/k1_looks_satobi_gold.md, notes/stage_looks.md.
+Belege: private notes, private notes.
 
   SATMX   Radiant-Ton-Matrix 0x02A2C3C8 (nur obj5) -> Satobi-Matrix (K-1 0x40ACB974). Ersetzt CNMX.
   GLDMX   Landscape-Ton-Matrix 0x02A2C34A (nur obj3) -> Gold-Matrix (K-1 0x40ACB9CE).

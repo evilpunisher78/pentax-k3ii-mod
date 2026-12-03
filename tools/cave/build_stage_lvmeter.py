@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_lvmeter.py — Stufe 2.28 "lvmeter" = 2.26 (LV-Infozeilen, Diagnose) + Lichtermessung (LICHTER: mittenbetont
-wird im LV zur Messung auf die hellsten 2 %), Basis 2.10, Rueckweg 2.29. Notiz: notes/stage_lvmeter.md.
+wird im LV zur Messung auf die hellsten 2 %), Basis 2.10, Rueckweg 2.29. Notiz: private notes.
 Quelle tools/mod/mod_lvmeter.c (+ .ld). Abgeleitet aus build_stage_lvinfo.py (2.26 bleibt unveraendert nachbaubar).
 Image 2.28 = s210 mit HLVF6 statt HLVF2 + MLVM + HPER5/HETA5/HETB5/HFWI3 (Stellen wie HPER3/HETA3/HETB3/HFWI) + Version.
 

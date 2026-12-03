@@ -1,4 +1,4 @@
-/* hp_hooks.ld — Blob HPDC (Stufe 1.76, notes/stage_hpdiag.md): Halbdruck-Diagnose-Hooks im LV-Screen, Cave 0x02AA2000. */
+/* hp_hooks.ld — Blob HPDC (Stufe 1.76, private notes): Halbdruck-Diagnose-Hooks im LV-Screen, Cave 0x02AA2000. */
 ENTRY(hpd_entry)
 fw_get_otm  = 0x024C4768;   /* tk_get_otm-Stub (svc #6) */
 fw_malloc   = 0x0270C56C;   /* Firmware-Malloc (tk_get_mpl, TMO_POL), 0 = Fehler */

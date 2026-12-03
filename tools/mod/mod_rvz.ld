@@ -1,4 +1,4 @@
-/* mod_rvz.ld — Blob RVZ (Stufe 2.80 "rvz", notes/stage_rvz1.md) @0x02B58000, Patches HSNAP 0x026396A4, HRVZ 0x023338A0. */
+/* mod_rvz.ld — Blob RVZ (Stufe 2.80 "rvz", private notes) @0x02B58000, Patches HSNAP 0x026396A4, HRVZ 0x023338A0. */
 ENTRY(rvz_entry)
 fw_cam       = 0x026F1708;   /* Kamera-Singleton */
 fw_set_cur   = 0x026F1A50;   /* Setting(cam, id); 0x2AD global */

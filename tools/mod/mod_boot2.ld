@@ -1,4 +1,4 @@
-/* mod_boot2.ld — Blob MBOOT2 (Stufe 2.00, notes/stage_cfg.md) @0x02AF4000, Hook HBOOT 0x0230A480, ruft MODC2 +0. */
+/* mod_boot2.ld — Blob MBOOT2 (Stufe 2.00, private notes) @0x02AF4000, Hook HBOOT 0x0230A480, ruft MODC2 +0. */
 ENTRY(mb_entry)
 fw_get_otm    = 0x024C4768;   /* tk_get_otm-Stub: 0 = ok, ms in t[1] */
 fw_dly        = 0x0270BF34;   /* tk_dly_tsk(ms) */

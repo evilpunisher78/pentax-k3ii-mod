@@ -1,5 +1,5 @@
 /*
- * c5_menu3.c — Stufe 1.92 (notes/stage_focal.md): c5_menu2.c (1.90) plus
+ * c5_menu3.c — Stufe 1.92 (private notes): c5_menu2.c (1.90) plus
  *   - Zeile 8 "SR BRENNW: nnMM": Wippe links/rechts waehlt die Brennweite fuer manuelle Objektive (Setting 0x94 = Index
  *     in die Firmware-Tabelle 0x02A56196, dazu die Verlaufsliste des Original-Dialogs). Acht Zeilen im 43er-Raster
  *     statt sieben im 48er (Platz zwischen y = 80 und der Fusslinie bei 428).
@@ -7,7 +7,7 @@
  *     benutzten Textfeld 0x011020cb (Hook HLVF @0x0230CDDC, nur der Nicht-Debug-Zweig).
  * Der Rest ist unveraendert aus 1.90:
  *
- * Menueseite "C5" hinter C4 mit Schaltern (notes/stage_c5menu.md Abschnitt 8).
+ * Menueseite "C5" hinter C4 mit Schaltern (private notes Abschnitt 8).
  *
  * Aufbau wie c5_menu.c (1.88): eigener Screen C5_SCREEN als Objekt der TEST-MODE-Seitenklasse mit vtable-Kopie
  * (c5_build statt FUN_024ac3bc, c5_focus statt 0x024acc20, c5_event statt FUN_024acc9c), eigene GUI-Gruppe 0x1410.
@@ -174,7 +174,7 @@ static u32 c5_bits(void *st)
 }
 
 #ifdef C5_PAGE2
-/* Seite 2 ("6", Stufe 2.30, notes/stage_c5p2.md): fuenf Schalter der eigenen Stufen in Setting 0x2AD (global, Slot 0),
+/* Seite 2 ("6", Stufe 2.30, private notes): fuenf Schalter der eigenen Stufen in Setting 0x2AD (global, Slot 0),
  * Bit gesetzt = AN, ausser P2_INV (Auto-ISO-Zeit: gesetzt = AUS; ROM-Default 0 = Auto-ISO an wie 2.28, Rest aus).
  * Bit 7 = C5 zeigt Seite 2 (bleibt beim Verlassen stehen: vorwaerts
  * verlaesst man C5 nur von Seite 2, rueckwaerts nur von Seite 1 -> Wiedereintritt landet auf der passenden Seite). */
@@ -269,7 +269,7 @@ static void c5_foc_set(void *st, u32 idx)
 }
 
 #ifdef C5_LENS
-/* Objektivprofile (notes/stage_lens.md): Logik im Blob MLENS (tools/mod/mod_lens.c), hier nur Setting-Zugriffe.
+/* Objektivprofile (private notes): Logik im Blob MLENS (tools/mod/mod_lens.c), hier nur Setting-Zugriffe.
  * Zeile ROW_FOC blaettert durch [Profil 1..9 aus MODCFG.INI, Brennweite 0..37]; Profil = Setting 0x2AC (global). */
 #define ML_ID       0x2AC
 extern u32 mlens_next(u32 k, u32 idx, u32 right);              /* MLENS +0: (neues k << 8) | neuer Index */
@@ -610,7 +610,7 @@ MINSZ void c5_event(void *page, u32 ev, u32 p3, u32 p4)
 #define LV_F1       0xf1
 #define LV_LOW      0x137
 /* Objektivtyp 0..2: FUN_026ec798 liefert Brennweite 0, die Kamera rechnet dann mit der eingegebenen (FUN_02516330).
- * (FUN_026f1ac0 ist NICHT "manuelles Objektiv", sondern die Movie-Stellung des Schalters: notes/movie_switch_bw.md.) */
+ * (FUN_026f1ac0 ist NICHT "manuelles Objektiv", sondern die Movie-Stellung des Schalters: private notes.) */
 #define LENS_NOFOCAL 2
 
 /* Steht s schon im Widget? Glyph-Vektor [w+0x24, w+0x28), Element = font_tab[c - 0x20] wie in FUN_0270b4bc

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_boot.py — Stufe 1.98 (Rueckweg 1.99): Probe "Boot fertig" + Firmware Info ohne Diagnosedateien.
-Notiz: notes/stage_boot.md. Quellen tools/mod/mod_boot.c + mod_boot.ld, tools/hp/hp_file.c (-DHP_NOFILES).
+Notiz: private notes. Quellen tools/mod/mod_boot.c + mod_boot.ld, tools/hp/hp_file.c (-DHP_NOFILES).
 
   FD3SN4  C-Blob 0x02AE0000 (hp_file.c -DHP_POLL -DHP_SHOTCNT -DHP_NOFILES): Zeile [Firmware Info] = Version +
           Ausloesezaehler wie 1.86, KEINE Dateien mehr (HPDG/FD3D/FD3C entfallen). Hook HMENS unveraendert.
@@ -116,14 +116,14 @@ def dis(d, a, n):
 def selftest_fw(e):
     d94 = INI.s94()
     r = lambda a, n, d=DEC: d[a - ROM:a - ROM + n]
-    # Hookstelle: Original und s94 gleich; Kontext wie notes/feas_boot_ready.md K2
+    # Hookstelle: Original und s94 gleich; Kontext wie private notes K2
     assert r(HOOK, 4) == HOOK_ORIG and r(HOOK, 4, d94) == HOOK_ORIG, "HBOOT: Originalbytes"
     ctx = dis(DEC, HOOK - 8, 16)
     assert ctx == ["mov r1, #0x108", "mov r0, r5", "bl #0x270c3cc", "bl #0x270de4c"], ctx
     assert dis(DEC, 0x0270DE4C, 4) == ["ldr r0, [pc, #0xd2c]"], "Nachfolger ueberschreibt r0 sofort"
     # set_flg-Wrapper (Ziel der Huelle)
     assert dis(DEC, SET_FLG, 8) == ["push {r4, lr}", "ldr r0, [r0, #4]"], "0x0270c3cc"
-    # Task-Wrapper (Muster fd3 1.54, notes/stage_fd3.md 5)
+    # Task-Wrapper (Muster fd3 1.54, private notes 5)
     assert dis(DEC, FW["cre"], 16) == ["mov r3, r2", "mov r2, r1", "mov r1, #0", "b #0x270bf7c"], "cre_tsk-Wrapper"
     c = dis(DEC, 0x0270BF7C, 0x68)
     assert "add r3, r4, #4" in c and "stm r3, {r5, r6, r7}" in c and "str r5, [r4, #4]" in c and "str r4, [sp]" in c, c
@@ -137,7 +137,7 @@ def selftest_fw(e):
     assert r(0x024B1528, 12) == bytes.fromhex("10402de9090000ef1080bde8"), "svc #9"
     assert r(0x0270C184, 0x14) == bytes.fromhex("0d10a0e10400a0e17f83f6eb000050e30b00001a"), "Taskliste: ref_tsk, rc==0"
     assert r(0x0270C270, 10) == b"TMaxTskId\0" and r(0x02A57190, 4) == struct.pack("<I", MAXTSK), "TMaxTskId"
-    # Laufwerks-Index / Treibertabelle / mkdir (notes/feas_boot_ready.md 2 + 5)
+    # Laufwerks-Index / Treibertabelle / mkdir (private notes 2 + 5)
     assert dis(DEC, FW["drvidx"], 8) == ["ldr r0, [r0, #8]", "b #0x2736b14"], "drv_idx"
     assert dis(DEC, 0x026EFF30, 24) == ["mov r2, r0", "cmp r1, #0", "mov r0, #0", "ldrge r0, [r2, #0x14]",
                                          "ldrge r0, [r0, r1, lsl #2]", "bx lr"], "Treibertabelle fs+0x14[idx]"

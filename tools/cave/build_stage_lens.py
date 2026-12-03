@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_lens.py — Stufe 2.04 Objektivprofile (Basis 2.02, Rueckweg 2.05). Notiz: notes/stage_lens.md.
+build_stage_lens.py — Stufe 2.04 Objektivprofile (Basis 2.02, Rueckweg 2.05). Notiz: private notes.
 
 Image 2.04 = s202 mit C5C4/C5DAT4/HLVF2/HC5L1..4 statt C5C3/C5DAT3/HLVF/HC5M1..4 (C5-Blob mit -DC5_LENS ueber den
 1.92-Builder build_stage_c5c, dessen Selbsttests mit MLENS und "keine INI" als Regression laufen) + MLENS + EXIF-Hooks
@@ -11,7 +11,7 @@ Teil 1 (dieser Stand): C5-Zeile "OBJEKTIV" = tools/c5/c5_menu3.c mit -DC5_LENS (
   Profil waehlen: Setting 0x2AC = k, Setting 0x94 = naechster Tabellenwert (mit Verlauf wie bisher).
   Brennweite waehlen: 0x2AC = 0. Anzeige "OBJ: <NAME>" bzw. "SR BRENNW: nnMM".
   Ohne -DC5_LENS bleibt C5C3 bytegleich (build_stage_c5c.py --check).
-Teil 2 (EXIF: LensModel 0xa434, FocalLength, MaxAperture) folgt nach notes/feas_lensprofiles.md Abschnitt 7.
+Teil 2 (EXIF: LensModel 0xa434, FocalLength, MaxAperture) folgt nach private notes Abschnitt 7.
 
   PYTHONPATH=build/pytools:build/pylib python3 tools/cave/build_stage_lens.py [--quick|--entries|--check]
 """

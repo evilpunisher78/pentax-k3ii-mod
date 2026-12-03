@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_grid.py — Stufe 1.94 (Rueckweg 1.95): 1.92 + LV-Fokusrahmen im Sechstel-Raster.
-Notiz: notes/stage_grid.md.
+Notiz: private notes.
 
   GRIDC  0x02AF2200  Cave (ARM, keystone): ersetzt die Schrittlogik (+-8 px) von FUN_02317990 (Editor des
                      LV-Kontrast-AF-Rahmens, Zustand 2) durch "naechster Rasterwert in Tastenrichtung".

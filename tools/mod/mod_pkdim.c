@@ -1,6 +1,6 @@
 /*
- * mod_pkdim.c — Blob PKDIM (Stufe 2.34, notes/stage_pkdim.md): Fokus-Peaking mit dunklem/grauem Grundbild
- * (Naeherung an "Extract Edge" der KP, notes/kp_peaking_magnification.md; Mechanismus notes/agent_PC2_dimmed_base.md).
+ * mod_pkdim.c — Blob PKDIM (Stufe 2.34, private notes): Fokus-Peaking mit dunklem/grauem Grundbild
+ * (Naeherung an "Extract Edge" der KP, private notes; Mechanismus private notes).
  *
  * Hook HPKD @0x024BAECC in FUN_024bac88 (Image-Tuning, LV und Aufnahme): `bl 0x024c2774` (Farbe/YC berechnen) -> `bl pkd_entry`.
  * pkd_entry ruft das Original mit unveraenderten r0..r2 und danach pkd_after(Farbeinheit, LV-Parameter):

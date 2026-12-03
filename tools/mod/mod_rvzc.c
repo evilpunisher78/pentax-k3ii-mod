@@ -391,7 +391,7 @@ void rvzp_apply(uint32_t view, uint32_t kind)
 /* ---------------------------------------------------------------------------------------------------------------------
  * Einspruenge (ARM):
  *   +0x00 HPZE 0x0288EDEC `bl RVZP+0` (statt `bl FUN_0288c784`): r0 = r4 = Ansicht; nach dem Original nur r4/r6/sl/fp
- *         lebendig (notes/feas_rvz2_hook.md).
+ *         lebendig (private notes).
  *   +0x04 HPZN 0x0288BEE4 `bl RVZP+4` (statt `bl FUN_026cd484`): r0 = Zoomobjekt, r1 = &Punkt, r4 = Ansicht; Rueckgabe
  *         unbenutzt.
  *   +0x08 HMNB vtable-Wort 0x02A76F18 -> RVZP+8 (b rvzp_begin), +0x0C HMNT 0x02A76F1C -> RVZP+0xC (b rvzp_tag):

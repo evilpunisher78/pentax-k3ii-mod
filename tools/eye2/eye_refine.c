@@ -1,5 +1,5 @@
 /*
- * eye_refine.c — Stufe eye2: Iris-/Pupillenmitte um die grobe AHFD-Augenbox (notes/eye2_algorithm.md).
+ * eye_refine.c — Stufe eye2: Iris-/Pupillenmitte um die grobe AHFD-Augenbox (private notes).
  *
  * Freistehendes C99: keine libc, keine Globals (.data/.bss leer), keine Floats, kein '/' oder '%'
  * (Cortex-A9 hat kein Hardware-Divide; eigene udiv32-Schleife, <= ~12 Aufrufe je Aufruf).

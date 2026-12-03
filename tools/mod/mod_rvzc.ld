@@ -1,4 +1,4 @@
-/* mod_rvzc.ld — Blob RVZP4 (Stufe 2.86, mod_rvzc.c, notes/stage_rvz2.md "2.86 Cache"; Einspruenge wie RVZP 2.81) @0x02B59000: HPZE 0x0288EDEC, HPZN 0x0288BEE4,
+/* mod_rvzc.ld — Blob RVZP4 (Stufe 2.86, mod_rvzc.c, private notes "2.86 Cache"; Einspruenge wie RVZP 2.81) @0x02B59000: HPZE 0x0288EDEC, HPZN 0x0288BEE4,
    HMNB 0x02A76F18 / HMNT 0x02A76F1C (vtable-Datenworte des MakerNote-Visitors). */
 ENTRY(rvzp_entry)
 fw_cam       = 0x026F1708;   /* Kamera-Singleton */

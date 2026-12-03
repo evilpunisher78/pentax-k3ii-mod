@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_bw.py — Quelle + Assembler + Datengeneratoren + Selbsttests fuer Stufe "bw" (Ver:1.40,
-flash/40_bw_lever_looks). Belege/Vertraege: notes/stage_bw_lever_looks.md.
+flash/40_bw_lever_looks). Belege/Vertraege: private notes.
 
 Basis = Stufe 13b (L13 OHNE CAVE8B/HS4C, Halbdruck-Fix hat am Body nicht gewirkt) OHNE FXCI/CAVE3B, plus:
   CAVEBWA/HSWB  Still/Movie-Hebel (Schalter-Item 8 "SMD"): Sub-CPU-Statusnachricht Typ 2 wird in eine
@@ -37,7 +37,7 @@ M32 = 0xFFFFFFFF
 SP0 = 0x40F00000
 
 # ---------------------------------------------------------------------------
-# Adressen (belegt, notes/stage_bw_lever_looks.md)
+# Adressen (belegt, private notes)
 # ---------------------------------------------------------------------------
 CAVE_FX, CAVE_BWA, CAVE_BWB = 0x02AA4000, 0x02AA4080, 0x02AA4100
 SLOTS = {CAVE_FX: 0x80, CAVE_BWA: 0x80, CAVE_BWB: 0x100}

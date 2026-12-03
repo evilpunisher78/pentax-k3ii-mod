@@ -1,5 +1,5 @@
 /*
- * mod_lvmeter.c — Blob MLVM (Stufe 2.28 "lvmeter", notes/stage_lvmeter.md) = MLVL (2.26) + Lichtermessung:
+ * mod_lvmeter.c — Blob MLVM (Stufe 2.28 "lvmeter", private notes) = MLVL (2.26) + Lichtermessung:
  *     LICHTER = 1   Im LV wird aus "mittenbetont" (Messmodus [[AE+0xC]+4] == 1) die Lichtermessung: die hellsten 2 % des
  *                   32x32-Messrasters (P98) landen knapp unter der Saettigung (3249, 2.24-Log); abdunkeln bis
  *                   -4 EV, aufhellen bis LICHTER_MAX Drittel-EV (Standard 3 = +1 EV, 0 = nur abdunkeln); Abstand zur

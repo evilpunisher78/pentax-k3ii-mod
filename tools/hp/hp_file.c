@@ -1,5 +1,5 @@
 /*
- * hp_file.c — Stufe 1.76 (notes/stage_hpdiag.md): Blob FD3SN @0x02AE0000 (ersetzt FD3SC im selben Slot, Hook HMENS).
+ * hp_file.c — Stufe 1.76 (private notes): Blob FD3SN @0x02AE0000 (ersetzt FD3SC im selben Slot, Hook HMENS).
  *
  * Beim Oeffnen von [Firmware Info] entstehen NEUE, nummerierte Dateien statt FD3DIAG.TXT / FD3CROP.BIN:
  *     HPDGnnnn.TXT   Halbdruck-Diagnose (immer, auch ohne fd3-Block und ohne Diagnoseblock)
@@ -14,7 +14,7 @@
  * get_blk, k_get, dg_views, sd_line, sd_views, cr_views sind dieselben wie in 1.74. Der alte Einsprung fd3s_mline
  * wird vom Linker verworfen.
  *
- * Stufe 1.80 (notes/stage_hppoll.md, -DHP_POLL, Blob FD3SN2 im selben Slot): einzige Unterschiede sind die Layoutnummer 2
+ * Stufe 1.80 (private notes, -DHP_POLL, Blob FD3SN2 im selben Slot): einzige Unterschiede sind die Layoutnummer 2
  * (Kopf "L:2", Blockpruefung) und drei zusaetzliche Wortzeilen PA1..PA3 (Zaehler/Zustand der Poll-Aktion) nach OPN3.
  * Nummernlogik, FD3Dnnnn.TXT und FD3Cnnnn.BIN sind unveraendert. Ohne -DHP_POLL entsteht bytegleich FD3SN (1.76).
  */
@@ -474,7 +474,7 @@ static void hpf_menu(uint32_t lvs, char *dst, uint64_t res)
 }
 
 #ifdef HP_SHOTCNT
-/* Stufe 1.86 (notes/stage_shotcnt.md): Menuezeile "Ver:1.86 123456" = Firmware-Text + Ausloesezaehler statt Diagnose.
+/* Stufe 1.86 (private notes): Menuezeile "Ver:1.86 123456" = Firmware-Text + Ausloesezaehler statt Diagnose.
  * Zaehler wie FUN_026fd234 (ohne Aufrufer im Original): mgr = FUN_024fbfe0(), Wert = **(mgr+0x40). Gleicher Wert wie
  * Service-Screen "TOTAL COUNT" und EXIF-ShutterCount (FUN_025c5204). Zeiger werden geprueft statt blind gelesen.
  * Die Diagnosedateien (hpf_step) bleiben unveraendert. */
@@ -542,7 +542,7 @@ __attribute__((section(".text.hpf_mline")))
 void hpf_mline(uint32_t widget, const char *txt)
 {
 #if defined(HP_SHOTCNT) && defined(HP_NOFILES)
-    /* Stufe 1.98 (notes/stage_boot.md): Zeile nur Version + Ausloesezaehler, keine Diagnosedateien (hpf_step entfaellt,
+    /* Stufe 1.98 (private notes): Zeile nur Version + Ausloesezaehler, keine Diagnosedateien (hpf_step entfaellt,
      * der Linker verwirft den Dateiteil). */
     hpf_shot_text(widget, txt);
     return;

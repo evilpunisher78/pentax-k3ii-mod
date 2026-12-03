@@ -1,4 +1,4 @@
-/* mod_pkdim.ld — Blob PKDIM (Stufe 2.34, notes/stage_pkdim.md) @0x02B3C000, Hook HPKD 0x024BAECC. */
+/* mod_pkdim.ld — Blob PKDIM (Stufe 2.34, private notes) @0x02B3C000, Hook HPKD 0x024BAECC. */
 ENTRY(pkd_entry)
 fw_color     = 0x024C2774;   /* Farbe/YC berechnen (Original an der Hook-Stelle) */
 fw_cam       = 0x026F1708;   /* Kamera-Singleton */

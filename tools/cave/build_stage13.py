@@ -5,14 +5,14 @@ build_stage13.py — Quelle + Assembler + Selbsttests fuer Stufe 13 "eye_v1_ci" 
 Stufe 13 = Stufe 12 (unveraendert aus build_stage12.py: CAVE5/HEYZ, CAVE6/HCAF, CAVE7/HLUP) plus
   CAVE4B/HEYEB  Augen-Producer V1: kameranahes Auge (Geometrie), Hysterese, EMA-Glaettung relativ
                 zur Gesichtsbox, Halten bei Augenverlust. Zustand 24 B in lvs+0x83f8 (Eintrag 0 der
-                Gesichtsliste, Sub-Feld-Array +0xa8..+0xbf, Beleg notes/stage13_eye_v1_ci.md).
+                Gesichtsliste, Sub-Feld-Array +0xa8..+0xbf, Beleg private notes).
                 Ersetzt CAVE4/HEYE (Stufe 12). Packformat lvs+0x835a/0x835c und Leser bleiben gleich.
   CAVE3B        Custom-Image-Zyklus Natural(0)->Monochrome(10)->Landscape(3)->Portrait(2)->Natural
                 (ersetzt CAVE3, gleiche Adresse, gleicher Hook FXCI).
-  CAVE9/HEOS    Augenrahmen im LV-OSD (notes/eye_frame_osd.md): Standard-Rahmen-Widget zeigt bei gezeichnetem
+  CAVE9/HEOS    Augenrahmen im LV-OSD (private notes): Standard-Rahmen-Widget zeigt bei gezeichnetem
                 Hauptgesicht ein Quadrat um den Augenpunkt (Groesse = CAF-Augenfenster B2), + HEQ (GUI-Kopie
                 der Gesichtsliste immer erneuern, damit der Augenpunkt aktuell ist). In s13 und s13nofix.
-  CAVE8/HS4C    Halbdruck-Fix (notes/halfpress_flaky.md): S1 im Fenster f0==0 nach dem Schliessen der
+  CAVE8/HS4C    Halbdruck-Fix (private notes): S1 im Fenster f0==0 nach dem Schliessen der
                 Lupe oeffnet in MF die Lupe neu statt verworfen zu werden. Optional (Variante s13nofix).
 
   PYTHONPATH=build/pylib python3 tools/cave/build_stage13.py            # Listing + Selbsttests
@@ -47,7 +47,7 @@ EMA_SHIFT    = 1      # EMA alpha = 1/2^EMA_SHIFT
 JUMP_SHIFT   = 1      # Box-Sprung: |d Mitte| > alte Kante >> JUMP_SHIFT (bzw. Breite *2 / /2) -> Reset
 NEAR_FARTHER = True   # True: kameranah = Auge mit GROESSEREM |Augenmitte_x - Boxmitte_x| (Auftrag, Variante b).
                       # Geometrisch nicht belegt (haengt davon ab, worauf AHFD die Box zentriert) ->
-                      # am Body pruefen, ggf. False (siehe notes/stage13_eye_v1_ci.md).
+                      # am Body pruefen, ggf. False (siehe private notes).
 EYE_FIRST    = s12.EYE_FIRST   # Startauge nach Boot / ungueltigem Zustand (1 = Auge1, Record +0x1c)
 MAGIC        = (0xA5000000, 0x005A0000)   # Pruefwort-Konstante (zwei ARM-Immediates, XOR = 0xA55A0000)
 assert 1 <= N_SWITCH < 256 and 1 <= HOLD_FRAMES < 256 and 0 < DEADBAND_256 < 256

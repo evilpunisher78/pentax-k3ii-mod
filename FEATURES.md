@@ -1,4 +1,4 @@
-# K-3 II Mod 3.00 — feature guide
+# K-3 II Mod 3.01 — feature guide
 
 This guide explains what each function of the K-3 II Mod does, how to switch it on, how to use it and where its
 limits are. The mod is a set of patches for the official Pentax K-3 II firmware 1.12. You build the image yourself
@@ -147,7 +147,9 @@ Use: switch row 37 on, switch on the camera's GPS and wait outdoors for a GPS fi
 ## Eye detection
 
 C5 row 31 **Eye Detection** (default On). One switch for everything eye-related. It works in Live View with the AF area
-mode "Face Detection".
+mode "Face Detection" only (also in manual focus, if "Face Detection" was chosen before). In the other AF area modes
+the mod's eye detection and the green frame stay off, like the camera's own face frame (3.00 showed the green frame in
+every AF area mode; fixed in 3.01).
 
 **On:**
 - The mod's own eye detection runs on top of the camera's face detection.
@@ -388,7 +390,7 @@ Custom Image **Natural -> Satobi -> Gold -> Natural**; from any other look the f
 
 ### Shutter count
 
-Always on. MENU -> Setup -> Firmware Info shows the shutter count after the version, e.g. `Ver:3.00 14006`.
+Always on. MENU -> Setup -> Firmware Info shows the shutter count after the version, e.g. `Ver:3.01 14006`.
 
 ## MODCFG.INI reference
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_cfg.py — Stufe 2.00 "A" (Rueckweg 2.01): MODCFG.INI automatisch nach dem Boot, Log nach D:\\MODLOG.
-Notiz: notes/stage_cfg.md. Quellen tools/mod/mod_boot2.c + mod_boot2.ld, mod_cfgd.c + mod_cfgd.ld, mod_cfg2.h.
+Notiz: private notes. Quellen tools/mod/mod_boot2.c + mod_boot2.ld, mod_cfgd.c + mod_cfgd.ld, mod_cfg2.h.
 
   MBOOT2  C-Blob 0x02AF4000 (ersetzt MBOOT 1.98): Huelle Hook HBOOT + Boot-Task (wartet <= 20 s auf D:, ruft MODC2 +0).
   MODC2   C-Blob 0x02AF2400 (Nachfolger MODC 1.96): +0 mod_boot_load (INI von D: lesen, bei LOG=1 Log nach
@@ -183,7 +183,7 @@ def selftest_fw(e):
             continue
         for lo, sz in ((MC_ADDR, MC_SLOT), (MB_ADDR, MB_SLOT)):
             assert a + len(n) <= lo or lo + sz <= a, k
-    # Version: Binaerfeld minor/major, ASCII 4 Byte (notes/doc_interfaces.md: nur Anzeige, nicht gegatet)
+    # Version: Binaerfeld minor/major, ASCII 4 Byte (private notes: nur Anzeige, nicht gegatet)
     assert r(0x0200011C, 2) == b"\x0c\x01" and r(0x02000164, 4) == b"1.12" and r(0x02020064, 4) == b"1.12"
     return ("Firmware: 1.98-Fakten, read-Huelle, Linker-Symbole == FW == Body-Blobs (1.98) / 1.96, Caves frei, "
             "Versionsfelder 0x11C/0x164")

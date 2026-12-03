@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 build_stage_shot.py — Stufe 1.86 (Rueckweg 1.87): 1.84 + Ausloesezaehler in der Menuezeile [Firmware Info].
-Notiz: notes/stage_shotcnt.md.
+Notiz: private notes.
 
   FD3SN3  C-Blob 0x02AE0000 (tools/hp/hp_file.c mit -DHP_POLL -DHP_SHOTCNT), ersetzt FD3SN2 im selben Slot, Hook HMENS
           unveraendert. Zeile "Ver:1.86 123456" (Firmware-Text + ' ' + Zaehler dezimal ohne fuehrende Nullen, '?' wenn
           ein Zeiger nicht plausibel ist). Diagnosedateien (hpf_step) wie 1.80.
-          Zaehler = **(FUN_024fbfe0() + 0x40) wie FUN_026fd234 (notes/stage_shotcnt.md).
+          Zaehler = **(FUN_024fbfe0() + 0x40) wie FUN_026fd234 (private notes).
 
   PYTHONPATH=build/pytools:build/pylib python3 tools/cave/build_stage_shot.py [--entries|--check]
 Image 86 = Stufe 84 mit FD3SN3 statt FD3SN2, Version 1.86; 13r87 = Stufe 13 mit 1.87.

@@ -1,9 +1,9 @@
 /*
- * mod_aiso.c — Auto-ISO mit eigener Mindest-Verschlusszeit (Entwurf, nur Emulator; notes/stage_aiso.md).
+ * mod_aiso.c — Auto-ISO mit eigener Mindest-Verschlusszeit (Entwurf, nur Emulator; private notes).
  *
  * Hook HAISO 0x0250494C (Tail-Call `b 0x025047f0` am Ende von FUN_02504904) -> `b MAISO`. FUN_025047f0 liefert die
  * Schwelle "langsamste Zeit, bevor Auto-ISO die Empfindlichkeit anhebt" als Tv-Code (1/8 EV, Tv8 = 8*log2(1/t) + 68,
- * notes/feas_autoiso.md). Registervertrag: r0 = this (this+0xc = AE-Kontext ctx), lr = Ruecksprung in FUN_02504970 bzw.
+ * private notes). Registervertrag: r0 = this (this+0xc = AE-Kontext ctx), lr = Ruecksprung in FUN_02504970 bzw.
  * FUN_02504cac, Rueckgabe r0 (sxth). Laeuft im AE-Task (Sucher und LV) bei jedem Belichtungszyklus.
  *
  * Die vorhandene Einstellung AUTO-ISO-Parameter (Setting 0x74: Slow 0xFF / Standard 0 / Fast 1, je Modus gebankt)

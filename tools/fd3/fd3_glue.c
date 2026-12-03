@@ -1,5 +1,5 @@
 /*
- * fd3_glue.c — Stufe fd3 (notes/stage_fd3.md): eigene Augensuche (eye_locate) im Augen-Producer CAVE4E
+ * fd3_glue.c — Stufe fd3 (private notes): eigene Augensuche (eye_locate) im Augen-Producer CAVE4E
  * (FDS-Task) und, mit -DFD3_TRACK=1, eigene Augenverfolgung (eye_track) in einem eigenen Task pro LV-Frame.
  *
  * eye_locate.c / eye_track.c / eye_model.h / fd3_common.h werden UNVERAENDERT per #include eingebunden.
@@ -24,7 +24,7 @@
 #include <stdint.h>
 #include "fd3_common.h"
 #ifndef FD3_LL
-#define FD3_LL 0              /* 1 = 2.10 Lastsenkung (notes/stage_fd3.md 27): RAM-Modell + NEAR, frueher Gruppenabbruch, ohne Eichung */
+#define FD3_LL 0              /* 1 = 2.10 Lastsenkung (private notes 27): RAM-Modell + NEAR, frueher Gruppenabbruch, ohne Eichung */
 #endif
 #if FD3_LL
 #ifndef FD3_LL_THR
@@ -33,13 +33,13 @@
 #define EG_EARLY 1           /* eye_grp.c: eg_search_e (erste Gruppe = letzter Gewinner, Abbruch bei Bestaetigung) */
 #endif
 #if FD3_RAM
-#include "eye_ram.c"         /* 1.70 (notes/stage_fd3.md 22): wie eye_grp, Modell ueber Zeiger (Flash oder RAM-Kopie) */
+#include "eye_ram.c"         /* 1.70 (private notes 22): wie eye_grp, Modell ueber Zeiger (Flash oder RAM-Kopie) */
 #elif FD3_GRP
-#include "eye_grp.c"         /* 1.68 (notes/stage_fd3.md 21): wie eye_aniso, Suche mit Startgruppen */
+#include "eye_grp.c"         /* 1.68 (private notes 21): wie eye_aniso, Suche mit Startgruppen */
 #elif FD3_ANISO
-#include "eye_aniso.c"       /* 1.66 (notes/stage_fd3.md 20): wie eye_fast, getrennte Schrittweiten sx/sy (+ Mittelung) */
+#include "eye_aniso.c"       /* 1.66 (private notes 20): wie eye_fast, getrennte Schrittweiten sx/sy (+ Mittelung) */
 #elif FD3_FAST
-#include "eye_fast.c"        /* 1.60 (notes/stage_fd3.md 17): Kopie + billige Suche statt eye_locate */
+#include "eye_fast.c"        /* 1.60 (private notes 17): Kopie + billige Suche statt eye_locate */
 #else
 #include "eye_locate.c"
 #endif
@@ -51,7 +51,7 @@
 #define FD3_TRACK 0
 #endif
 #ifndef FD3_DIAG
-#define FD3_DIAG 0            /* 1 = Diagnose-Build 1.56 (Histogramm, Stellen, Zeiger; notes/stage_fd3.md 15) */
+#define FD3_DIAG 0            /* 1 = Diagnose-Build 1.56 (Histogramm, Stellen, Zeiger; private notes 15) */
 #endif
 #if FD3_DIAG && FD3_TRACK
 #error "FD3_DIAG nur ohne FD3_TRACK (Basis 1.52)"
@@ -63,25 +63,25 @@
 #error "FD3_FAST setzt FD3_DIAG und FD3_HIRAM voraus (Basis 1.58)"
 #endif
 #ifndef FD3_CROP
-#define FD3_CROP 0            /* 1 = 1.64 (notes/stage_fd3.md 19): Ausschnitt-Dump (zweiter Block, Schnappschuesse) */
+#define FD3_CROP 0            /* 1 = 1.64 (private notes 19): Ausschnitt-Dump (zweiter Block, Schnappschuesse) */
 #endif
 #if FD3_CROP && !FD3_FAST
 #error "FD3_CROP setzt FD3_FAST voraus (Basis 1.60/1.62)"
 #endif
 #ifndef FD3_ANISO
-#define FD3_ANISO 0           /* 1 = 1.66 (notes/stage_fd3.md 20): anamorphe Abtastung sx/sy, Q-Augenboxen je Achse */
+#define FD3_ANISO 0           /* 1 = 1.66 (private notes 20): anamorphe Abtastung sx/sy, Q-Augenboxen je Achse */
 #endif
 #if FD3_ANISO && !FD3_CROP
 #error "FD3_ANISO setzt FD3_CROP voraus (Basis 1.64)"
 #endif
 #ifndef FD3_GRP
-#define FD3_GRP 0             /* 1 = 1.68 (notes/stage_fd3.md 21): Startgruppen (eye_grp.c) */
+#define FD3_GRP 0             /* 1 = 1.68 (private notes 21): Startgruppen (eye_grp.c) */
 #endif
 #ifndef FD3_STAB
 #define FD3_STAB 0            /* 1 = 1.68: zeitliche Stabilisierung (Halten, Ausreisserschutz), Zustand Block +0x450 */
 #endif
 #ifndef FD3_NEAR
-#define FD3_NEAR 0            /* 1 = 1.72 (notes/stage_fd3.md 23): bei Yaw +-45 das kameranahe Auge vorgeben */
+#define FD3_NEAR 0            /* 1 = 1.72 (private notes 23): bei Yaw +-45 das kameranahe Auge vorgeben */
 #endif
 #if FD3_NEAR && ((FD3_RAM && !FD3_LL) || !(FD3_GRP && FD3_STAB))
 #error "FD3_NEAR setzt FD3_GRP und FD3_STAB voraus (Basis 1.68, ohne FD3_RAM)"
@@ -96,7 +96,7 @@
 #error "FD3_GRP/FD3_STAB setzen FD3_ANISO voraus (Basis 1.66)"
 #endif
 #ifndef FD3_MEAS
-#define FD3_MEAS 0            /* 1 = 1.74 (notes/stage_fd3.md 24): Zeitmessung der FDS-Schleife um FdGetFrame (Hook HGF) */
+#define FD3_MEAS 0            /* 1 = 1.74 (private notes 24): Zeitmessung der FDS-Schleife um FdGetFrame (Hook HGF) */
 #endif
 #if FD3_MEAS && !(FD3_NEAR && FD3_CROP)
 #error "FD3_MEAS setzt FD3_NEAR/FD3_CROP voraus (Basis 1.72, Messfeld im Dump-Block)"
@@ -186,7 +186,7 @@
 #define LVCNT     (0x4041DB28u + 0x44u)   /* LV-Schleifenzaehler (++ @0x026739c8) */
 
 #ifndef FD3_HIRAM
-#define FD3_HIRAM 0           /* 1 = 1.58 (notes/stage_fd3.md 16): Zeigerfenster bis 0xC0000000 (Body 1.56: Rohliste @0x84E8..) */
+#define FD3_HIRAM 0           /* 1 = 1.58 (private notes 16): Zeigerfenster bis 0xC0000000 (Body 1.56: Rohliste @0x84E8..) */
 #endif
 #define DRAM_LO   0x40000000u
 #if FD3_HIRAM
@@ -660,7 +660,7 @@ static const et_params ETP = ET_DEFAULTS;
 #endif
 
 #if FD3_RAM
-/* ==== 1.70 (notes/stage_fd3.md 22.3): kompakte Modellkopie im RAM =============================================
+/* ==== 1.70 (private notes 22.3): kompakte Modellkopie im RAM =============================================
  * Eigener malloc-Block (Pool 4, kind 0), einmal je Boot, hoechstens R_TRIES Versuche; Zeiger/Pruefwort/Status im
  * Hauptblock +0x398/+0x39C/+0x3A0 (ohne Tracker unbenutzt; nur FDS-Task). Inhalt = die ER_NT ersten Baeume jeder
  * Stufe (Tests aller Stufen, dann Blaetter aller Stufen; Layout eye_ram.c er_setup), 22 Segmente. Kopie stueckweise
@@ -774,7 +774,7 @@ static void r_step(fd3_blk *b)
 #endif
 
 #if FD3_NEAR
-/* ==== 1.72 (notes/stage_fd3.md 23): kameranahes Auge bei gedrehtem Kopf, Referenz tools/fd3/near_ref.py ==========
+/* ==== 1.72 (private notes 23): kameranahes Auge bei gedrehtem Kopf, Referenz tools/fd3/near_ref.py ==========
  * Zustand Hauptblock (nur FDS-Task; Tracker-/LV-Felder, ohne Tracker unbenutzt): +0x390 P | C<<8 | n<<16 (P = Vorgabe:
  * 0 keine, 1 bildlinkes, 2 bildrechtes Auge; C = Kandidat; n = aufeinanderfolgende Befunde C), +0x394 Track-ID,
  * +0x398 Pruefwort = +0x390 ^ +0x394 ^ NR_MAGIC. Zaehler +0x39C/+0x3A0/+0x3A4/+0x3A8: Wechsel von P / Ausgaben mit
@@ -1293,7 +1293,7 @@ static void cal_run(fd3_blk *b)
 
 
 #if FD3_CROP
-/* ==== 1.64 (notes/stage_fd3.md 19): Ausschnitt-Dump fuer die PC-Auswertung =================================
+/* ==== 1.64 (private notes 19): Ausschnitt-Dump fuer die PC-Auswertung =================================
  * Zweiter Block (K_SIZE, eigener malloc, einmal je Boot; Zeiger im Hauptblock +0x430). Nur der FDS-Task schreibt
  * ausser dem GUI-Kopf [0x40, 0x80). Schnappschuss = Metadaten + Kopie der 64x64-Ausschnittskopie (Block +0x480), die
  * die Suche in DIESEM Lauf benutzt hat; Schreiben erst nach der Suche (reine Speicherkopie, kein Bildzugriff).
@@ -1520,7 +1520,7 @@ static void crop_ov(fd3_blk *b, const fd3_ctx *c, const fd3_frm *f0)
 #endif
 
 #if FD3_STAB
-/* ==== 1.68 (notes/stage_fd3.md 21.4): zeitliche Stabilisierung, Referenz tools/fd3/stab_ref.py =====================
+/* ==== 1.68 (private notes 21.4): zeitliche Stabilisierung, Referenz tools/fd3/stab_ref.py =====================
  * Zustand Block +0x450..+0x47F (b->stab[12], nur FDS-Task), Zaehler +0x380..+0x38F (tfree..mtid, ohne Tracker frei):
  * [0] gehalten, [1] Ausreisser -> gehalten, [2] Kandidat bestaetigt (Wechsel), [3] Zustand verworfen.
  * Paar relativ zur Q-Gesichtsbox (Q12), folgt damit der Box. */
@@ -2350,7 +2350,7 @@ void fd3_mline(uint32_t widget, const char *txt)
 }
 
 #if FD3_MEAS
-/* ==== 1.74 (notes/stage_fd3.md 24): Zeitmessung der FDS-Schleife ===========================================
+/* ==== 1.74 (private notes 24): Zeitmessung der FDS-Schleife ===========================================
  * Hook HGF 0x02752FB4 (`bl 0x0279581c` FdGetFrame in DetectOnce FUN_02752fa4) -> Sprungtabelle +0x10 -> fd3_gf:
  * mt_pre, Original, mt_post. Laeuft nur im FDS-Task. Je Schleifendurchlauf (Eintritt n -> Eintritt n+1):
  *   Periode = E(n+1) - E(n); Warten = X(n) - E(n) (FdGetFrame inkl. Cache-Flush und Warten auf die HW-Kaskade);

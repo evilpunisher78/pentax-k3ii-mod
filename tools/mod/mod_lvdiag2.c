@@ -1,5 +1,5 @@
 /*
- * mod_lvdiag2.c — Blob MLVK (Stufe 2.24 "lvdiag2", notes/stage_lvdiag2.md). Nachfolger von MLVJ (2.22, verworfen).
+ * mod_lvdiag2.c — Blob MLVK (Stufe 2.24 "lvdiag2", private notes). Nachfolger von MLVJ (2.22, verworfen).
  * EIN Schalter DIAG (1..4 = an) sammelt ALLE Diagnosewerte in einen eigenen RAM-Puffer; kein Display-
  * Overlay (LV-Zeile wie 2.10, HLVF2 bleibt), keine Task, kein Schreiben waehrend LV. Geschrieben wird nur beim Oeffnen
  * von [Firmware Info] (Hook HFWI 0x0245F694, `bl 0x025d671c` = FWLS-Suche der Firmware mit Datei-API im selben Kontext):

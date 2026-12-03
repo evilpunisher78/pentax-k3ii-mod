@@ -1,5 +1,5 @@
 /*
- * mod_golden.c - Stufen 2.89 "golden" / 2.90 "golden2" (notes/plan_golden.md, stage_golden.md): Goldene/Blaue Stunde als Kasten
+ * mod_golden.c - Stufen 2.89 "golden" / 2.90 "golden2" (private notes, stage_golden.md): Goldene/Blaue Stunde als Kasten
  * 2c-schmal in der LV-Symbolzeile (x 338..459, y 3..46) auf OSD-Ebene 1. Blob @0x02B5A000 (Slot 0x3000).
  *
  * Dieser Blob zeichnet nur in Puffer, die ihm mod_eyesw.c (-DEYS_GOLDEN, LYESG) unter dem Ebenen-Mutex uebergibt; die

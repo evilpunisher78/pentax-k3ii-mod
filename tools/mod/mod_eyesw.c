@@ -29,11 +29,18 @@
  *
  * Kein .data/.bss, keine Division, kein Malloc, kein svc/CP15 (Cache-Pflege ueber FUN_0272c734).
  *
- * -DEYS_GOLDEN (Stufe 2.89, LYESG, notes/stage_golden.md): Kasten "Goldene/Blaue Stunde" (Blob GOLD 0x02B5A000,
+ * -DEYS_GOLDEN (Stufe 2.89, LYESG, private notes): Kasten "Goldene/Blaue Stunde" (Blob GOLD 0x02B5A000,
  * mod_golden.c) auf derselben Ebene. Ebene an, wenn Augenerkennung AN oder gold_key() != 0; der Tick zeichnet den
  * Kasten (x GB_X..+GB_W, y GB_Y..+GB_H) bei neuem Schluessel unter dem Mutex in BEIDE Puffer bzw. loescht ihn und zieht
  * die gespeicherten Rahmen nach; draw_swap kopiert den Kasten nach dem Zeichnen der Rahmen aus dem vorderen in den
  * hinteren Puffer (Rahmen-Loeschen/-Zeichnen trifft den Kasten nie sichtbar). Gezeichneter Schluessel in F_GKEY.
+ *
+ * -DEYS_AFMODE (Stufe 3.00.1, LYESH, private notes): eigene Augenerkennung + Ebene-1-Rahmen nur im LV-AF-Feldmodus
+ * "Gesicht". Die Pentax-Erkennung laeuft im LV in jedem Feldmodus (auch MF, face_detection_mf.md); bis 2.83 blendete
+ * erst die GUI (Feldmodus 2) aus, ab 2.84 zeichnete lyf_fd jedes Ergebnis. Der Tick liest den wirksamen Feldmodus wie
+ * die GUI (FUN_026f6da4(cam, 0), cam = this+0xB4) und legt ihn in F_AFM ab; Feldmodus != 2 wirkt wie Schalter AUS
+ * (lyf_eye: Original-Sprung, Augenpunkt 0/0; Tick: eigene Ebene aus, ausser fuer den Golden-Kasten). Unbekannt
+ * (F_AFM = 0: kein Tick in dieser Sitzung, cam ungueltig) = bisheriges Verhalten.
  */
 #include <stdint.h>
 #include "mod_cfg2.h"
@@ -62,6 +69,12 @@ extern uint32_t fw_m_b64(uint32_t z, uint32_t a, uint32_t b);
 extern uint32_t fw_m_c8c(uint32_t z, uint32_t a, uint32_t b);
 extern uint32_t fw_m_cdc(uint32_t z, uint32_t a, uint32_t b);
 extern uint32_t ly_cpsr(void);
+#ifdef EYS_AFMODE
+extern uint32_t fw_afmode(uint32_t cam, uint32_t raw);                  /* FUN_026f6da4: LV-AF-Feldmodus (Setting 0x8F, wirksam) */
+#define F_AFM      0x84u            /* Feldmodus beim letzten Tick + 1 (0 = unbekannt), Steuer-Task schreibt, FDS liest */
+#define F_AFMT     0x88u            /* Ticks mit Feldmodus != Gesicht (Augenerkennung deshalb aus) */
+#define AFM_FACE   2u
+#endif
 #ifdef EYS_GOLDEN
 extern uint32_t fw_gold_key(uint32_t thiz, uint32_t now);              /* GOLD+0x00 */
 extern void     fw_gold_render(uint32_t buf);                           /* GOLD+0x04 */
@@ -596,6 +609,27 @@ static void gold_update(uint32_t dm, uint32_t lcd, uint32_t g)
 }
 #endif
 
+#ifdef EYS_AFMODE
+/* Feldmodus bekannt und nicht "Gesicht" (Zustand muss gueltig sein) */
+static int afm_off(void)
+{
+    uint32_t v = RD32(F(F_AFM));
+    return v != 0u && v != AFM_FACE + 1u;
+}
+
+/* Steuer-Task (Tick): wirksamen Feldmodus wie die GUI lesen (0x02323D48: FUN_026f6da4(FUN_026da5e4(screen), 0)) */
+static void afm_update(uint32_t thiz)
+{
+    uint32_t cam = RD32(thiz + 0xB4u), v = 0u;
+    if (ptr_ok(cam, 0x40u))
+        v = (fw_afmode(cam, 0u) & 0xFFu) + 1u;
+    WR32(F(F_AFM), v);
+}
+#define EYES_OFF() (sw_off() || afm_off())
+#else
+#define EYES_OFF() sw_off()
+#endif
+
 __attribute__((used, noinline))
 void lyf_tick(uint32_t thiz)
 {
@@ -612,11 +646,16 @@ void lyf_tick(uint32_t thiz)
         WR32(ST(S_MS), RD32(ST(S_MS)) + dt);
     WR32(F(F_TICKT), now);
     WR32(F(F_FLAGS), RD32(F(F_FLAGS)) | FF_TICKT);
+#ifdef EYS_AFMODE
+    afm_update(thiz);
+    if (afm_off())
+        INC(F(F_AFMT));
+#endif
 #ifdef EYS_GOLDEN
     g = fw_gold_key(thiz, now);
-    if (sw_off() && !g) {                                /* Augen AUS und kein Kasten: nur eigene Ebene abschalten */
+    if (EYES_OFF() && !g) {                                /* Augen AUS und kein Kasten: nur eigene Ebene abschalten */
 #else
-    if (sw_off()) {                                      /* Schalter AUS: nur eigene Ebene wieder abschalten */
+    if (EYES_OFF()) {                                    /* Schalter AUS: nur eigene Ebene wieder abschalten */
 #endif
         WR32(F(F_SW), 1u);
         INC(F(F_OFFT));
@@ -625,7 +664,7 @@ void lyf_tick(uint32_t thiz)
         return;
     }
 #ifdef EYS_GOLDEN
-    WR32(F(F_SW), sw_off() ? 1u : 0u);                   /* Augen AUS, Ebene nur fuer den Kasten */
+    WR32(F(F_SW), EYES_OFF() ? 1u : 0u);                 /* Augen AUS, Ebene nur fuer den Kasten */
 #else
     WR32(F(F_SW), 0u);
 #endif
@@ -802,8 +841,13 @@ uint32_t lyf_heos(uint32_t sp)
 __attribute__((used, noinline))
 uint32_t lyf_eye(uint32_t lvs)
 {
+#ifdef EYS_AFMODE
+    if (!sw_off() && !(st_ok(RD32(K_OTM)) && afm_off()))
+        return 1;
+#else
     if (!sw_off())
         return 1;
+#endif
     if (ptr_ok(lvs, 0xD388u)) {
         WR16(lvs + LVS_EYE_B, 0u);                       /* 0/0 = ungueltig (Stufe 12), wie CAVE5 bei Number == 0 */
         WR16(lvs + LVS_EYE_A, 0u);

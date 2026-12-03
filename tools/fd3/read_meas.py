@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-read_meas.py — Auswertung der Zeitmessung 1.74 (notes/stage_fd3.md 24) aus C:\\FD3CROP.BIN.
+read_meas.py — Auswertung der Zeitmessung 1.74 (private notes 24) aus C:\\FD3CROP.BIN.
 
   python3 tools/fd3/read_meas.py build/body/run174/FD3CROP.BIN
 

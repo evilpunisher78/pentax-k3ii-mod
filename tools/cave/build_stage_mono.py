@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_mono.py — Stufe 2.88 "monoicon" (notes/feas_mono_icon.md, notes/stage_monoicon.md).
+build_stage_mono.py — Stufe 2.88 "monoicon" (private notes, private notes).
 Basis 2.87 (oeffentlich). Kein Rollback-Image (Rueckweg = Original 1.12).
 
   HMONO   0x026F5214 Tail-Call in FUN_026f51f8 (Icon-Ton fuer LV-Overlay + Statusbild): b 0x026f5188 -> b CAVEMI
@@ -63,7 +63,7 @@ def entries():
     blob = cave_blob()
     e = {"HMONO": (SITE, b_word(SITE, TARGET), b_word(SITE, CAVE),
                    "FUN_026f51f8 (Icon-Ton, Aufrufer nur LV-Overlay FUN_023147d8 + Statusbild FUN_0236a24c): Tail-Call "
-                   "b FUN_026f5188 -> b CAVEMI (notes/feas_mono_icon.md)"),
+                   "b FUN_026f5188 -> b CAVEMI (private notes)"),
          "CAVEMI": (CAVE, b"\xff" * len(blob), blob,
                     "Cave Monochrome-Icon: FUN_026f5188 rufen, Ton 6 (Reversal-Slot = Deep Tone) -> 10 (Monochrome)")}
     e.update(versions())

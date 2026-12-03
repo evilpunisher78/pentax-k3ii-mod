@@ -1,6 +1,6 @@
 /*
- * mod_mlav.c — Blob MLAV (Stufe 2.58 "mlens_av", notes/stage_mlens_av.md) @0x02B4D000, im MLAP-Slot 0x02B4C000..0x02B4FFFF
- * hinter MLAP (2.56, unveraendert). Machbarkeit: notes/feas_mlens_av.md, Review: notes/review_mlens_av.md.
+ * mod_mlav.c — Blob MLAV (Stufe 2.58 "mlens_av", private notes) @0x02B4D000, im MLAP-Slot 0x02B4C000..0x02B4FFFF
+ * hinter MLAP (2.56, unveraendert). Machbarkeit: private notes, Review: private notes.
  *
  * Av mit Objektiven ohne A-Kontakte (Arbeitsblenden-Kontakt ae+0xC3 == 1): die Firmware misst im Sucher offen, rechnet
  * Tv = Ev - Av_ref und gibt dem Blendenhebel 0 Schritte (Aufnahme offen). Mit Schalter 0x2AD Bit 6 und eingestellter
@@ -34,12 +34,12 @@
  *   Setting 0x2AD Bit 6, Profil-Offenblende bekannt (LENSn passend zur SR-Brennweite, >= F1.0), 0x2AF gueltig > Offenblende
  * Kein .data/.bss, kein Datei-IO, kein Malloc, keine Division.
  *
- * MLAV_CAMITEM (Stufe 2.61 "mlav_fix", notes/stage_mlav_fix.md, Body 2.59: ctx+0x40 = 0 in Av mit M 50/1.4):
+ * MLAV_CAMITEM (Stufe 2.61 "mlav_fix", private notes, Body 2.59: ctx+0x40 = 0 in Av mit M 50/1.4):
  * ctx+0x40 ist NICHT der Modus, sondern Item 0 des AE-Einstellblocks (FUN_02533b90 0x02533DF0 -> 0x02533E64). Der Modus
  * (Item 0 des Kamerazustands, 0xA = Av ohne A) kommt aus FUN_026ec280(0x4047B284, 0) (0x02533EE0, Switch 0x02533F44).
  * Mit MLAV_CAMITEM pruefen Gate und HAVL diesen Wert; die Diagnose zeichnet Code/Modus bei JEDEM Aufruf auf.
  *
- * MLAV_SHOT (Stufe 2.63 "mlav_fix2", notes/stage_mlav_fix2.md, Body 2.61: Av f/8 -> Zeit 1/8 s (HAVT wirkt), Bild
+ * MLAV_SHOT (Stufe 2.63 "mlav_fix2", private notes, Body 2.61: Av f/8 -> Zeit 1/8 s (HAVT wirkt), Bild
  * aber offen = ueberbelichtet): zusaetzlicher Hook HSHOT 0x02638594 in FUN_02637d80 ('bl FUN_0258fee8', einziger Weg zu
  * Kmd 1 FUN_0251a9e8 -> FUN_0263fd84 +0xE6) -> bl MLAV+0x10. Dort steht der Hebelwert, mit dem die Aufnahme WIRKLICH
  * faehrt (r3 = [sp+0x58], nach allen Firmware-Ueberschreibungen inkl. LV -> 0). mlav_shot gibt ihn frei (FUN_024e9200,
@@ -50,7 +50,7 @@
  * Satz, HAVL-Ring) im stg-Bereich des MODC2-Blocks (+0x800, nur nach t_load != 0 = Parser fertig; nur Boot-Task nutzt
  * stg, und die parkt danach).
  *
- * MLAV_LV (Stufe 2.73 "mlav_lv", notes/stage_mlav_lv.md): Gate G (Schritt 16) und HSHOT (Grund 13) schliessen eine
+ * MLAV_LV (Stufe 2.73 "mlav_lv", private notes): Gate G (Schritt 16) und HSHOT (Grund 13) schliessen eine
  * LV-Sitzung (Capture+0x340) nicht mehr aus. Im LV bleibt das Objektiv offen (LV-Start Kmd 7 mit 0, LV-Blende
  * 0x02636FD0 gibt bei c3 nur fuer Av 0xFF frei), der LV-Bv ist also wie im Sucher die Offenblenden-Messung -> gleiche
  * Verschiebung; die LV-Aufnahme laeuft ueber FUN_02637d80 mit Kmd 1 (Hebel aus Item 0x1f) wie im Sucher.

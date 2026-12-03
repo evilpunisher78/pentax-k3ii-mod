@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_aiso.py — Stufe 2.02 Auto-ISO-Mindestzeit (Basis 2.00, Rueckweg 2.03). Notiz: notes/stage_aiso.md.
+build_stage_aiso.py — Stufe 2.02 Auto-ISO-Mindestzeit (Basis 2.00, Rueckweg 2.03). Notiz: private notes.
 Quelle tools/mod/mod_aiso.c + mod_aiso.ld. Image 2.02 = s200 + MAISO + HAISO + Version.
 
   MAISO  C-Blob 0x02AF5000 (Slot 0x800): Schwelle "langsamste Zeit vor ISO-Anhebung" je Stellung Slow/Standard/Fast

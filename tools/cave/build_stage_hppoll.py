@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_hppoll.py — Stufe 1.80 (Rueckweg 1.81): 1.76 + pegelgesteuertes Oeffnen/Schliessen der MF-Lupe im Periodik-Hook.
-Notiz: notes/stage_hppoll.md. Die Diagnose der Stufe 1.76 bleibt (tools/cave/build_stage_hpdiag.py wird importiert, nicht geaendert).
+Notiz: private notes. Die Diagnose der Stufe 1.76 bleibt (tools/cave/build_stage_hpdiag.py wird importiert, nicht geaendert).
 
   HPDC2  C-Blob 0x02AA2000 (tools/hp/hp_hooks.c mit -DHP_POLL, Linkerskript hp_poll.ld), ersetzt HPDC im selben Slot. Die vier
          Hook-Worte HDG2/HUP/HTK/HOP bleiben bytegleich. Neu nur im Periodik-Hook: hp_tick_c liefert (op, Stufe), die Huelle

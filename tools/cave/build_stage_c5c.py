@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_c5c.py — Stufe 1.92 (Rueckweg 1.93): 1.90 + Brennweite fuer manuelle Objektive in der UI.
-Notiz: notes/stage_focal.md. Die Stufe 1.90 (build_stage_c5b.py, tools/c5/c5_menu2.c) bleibt unveraendert nachbaubar.
+Notiz: private notes. Die Stufe 1.90 (build_stage_c5b.py, tools/c5/c5_menu2.c) bleibt unveraendert nachbaubar.
 
 Gegenueber 1.90:
   - C5 bekommt eine achte Zeile "SR BRENNW: nnMM" (Wippe links/rechts = Setting 0x94 -/+, Verlauf des Original-Dialogs

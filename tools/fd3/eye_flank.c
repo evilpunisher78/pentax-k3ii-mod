@@ -1,5 +1,5 @@
 /*
- * eye_flank.c — fd3-Variante F (Vergleich, nicht empfohlen): Augenpaar per Flanken-Kontrast-Suche (notes/fd3_eye_locate_track.md).
+ * eye_flank.c — fd3-Variante F (Vergleich, nicht empfohlen): Augenpaar per Flanken-Kontrast-Suche (private notes).
  *
  * Verfahren (kein Modell, keine Tabellen):
  *  A  Zellraster ueber die obere Gesichtshaelfte (Zelle ~ halber Irisdurchmesser, <= EF_GMAX Zellen).

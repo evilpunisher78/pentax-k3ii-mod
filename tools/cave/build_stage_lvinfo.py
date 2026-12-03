@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_lvinfo.py — Stufe 2.26 "lvinfo" (LV-Infozeilen: Profilname, Zeitwarnung, Fokus-Messwert; Diagnose wie 2.24),
-Basis 2.10, Rueckweg 2.27. Notiz: notes/stage_lvinfo.md. Quelle tools/mod/mod_lvinfo.c (+ .ld).
+Basis 2.10, Rueckweg 2.27. Notiz: private notes. Quelle tools/mod/mod_lvinfo.c (+ .ld).
 Image 2.26 = s210 mit HLVF5 statt HLVF2 + MLVL + HPER4/HETA4/HETB4/HFWI2 (Stellen wie HPER3/HETA3/HETB3/HFWI) + Version.
 
   MLVL   C-Blob 0x02B2A000 (Slot 0x4000): +0 lvi_stub, +4 hper_stub, +8 heta_stub, +0xC hetb_stub, +0x10 hfwi_stub.

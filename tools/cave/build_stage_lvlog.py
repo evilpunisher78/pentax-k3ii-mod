@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_lvlog.py — Stufe 2.22 "lvlog" (LV-Diagnose ins SD2-Log, kurze Displayzeilen), Basis 2.20, Rueckweg 2.23.
-Notiz: notes/stage_lvlog.md. Quelle tools/mod/mod_lvlog.c + .ld. Vorgaenger build_stage_lvdiag.py (2.20): dessen
+Notiz: private notes. Quelle tools/mod/mod_lvlog.c + .ld. Vorgaenger build_stage_lvdiag.py (2.20): dessen
 Emulator, Referenzen und die weiter gueltigen Selbsttests werden hier mit dem neuen Blob wiederverwendet.
 Image 2.22 = s220 ohne MLVI, mit MLVJ und HLVF4/HPER2/HETA2/HETB2 (gleiche Stellen wie HLVF3/HPER/HETA/HETB, Ziel MLVJ).
 
@@ -182,7 +182,7 @@ def selftest_fw(e, img):
     assert "#define MB_PRIO      0x18" in mb and "#define MB_STACK     0x1000" in mb and "#define MB_RESERVE   16u" in mb
     c = (MOD_DIR / "mod_lvlog.c").read_text()
     assert "#define TK_PRIO      0x14" in c and "#define TK_STACK     0x1000" in c and "#define TK_RESERVE   16u" in c
-    # Prio 0x14 = Kartenschacht-Tasks (notes/feas_sdconfig_log.md 1: zwei Schacht-Tasks Prio 0x14 mit eigenem fs-IO);
+    # Prio 0x14 = Kartenschacht-Tasks (private notes 1: zwei Schacht-Tasks Prio 0x14 mit eigenem fs-IO);
     # MBOOT2 (0x18) parkt nach dem Boot dauerhaft in tk_dly_tsk(60000) -> keine Wechselwirkung
     assert "for (;;)\n        fw_dly(MB_PARK_MS);" in mb
     # Cave

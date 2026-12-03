@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_aniso.py — Stufe 1.66 (Rueckweg 1.67): 1.64 + anamorphe Abtastung der Gesichtskopie.
-Notiz: notes/stage_fd3.md Abschnitt 20.
+Notiz: private notes Abschnitt 20.
 
   FD3CA  C-Blob 0x02AAD000 (Slot wie FD3CG; tools/fd3/fd3_glue.c -DFD3_ANISO=1 auf den FD3CG-Schaltern, eye_aniso.c):
          Kopie mit getrennten Schrittweiten sx (Spalten, aus der Boxbreite wie 1.60) und sy = sx*rq10/1024 (rq10 =
@@ -26,7 +26,7 @@ import build_stage13 as s13                     # noqa: E402
 
 ROM_BASE, M32 = 0x02000000, 0xFFFFFFFF
 FD3C_ADDR, FD3S_ADDR = F.FD3C_ADDR, S.FD3S_ADDR
-EA_AVGX, EA_AVGY = 4, 2                         # Mittelung (notes/stage_fd3.md 20.4, tools/fd3/bench_aniso.py)
+EA_AVGX, EA_AVGY = 4, 2                         # Mittelung (private notes 20.4, tools/fd3/bench_aniso.py)
 EA_RQ_MIN, EA_RQ_MAX = 64, 4096
 K_LAYOUT_A = 2
 LIM_INS_A = 400_000                             # Deckel Producer je FD-Ergebnis ohne Eichlauf (1.64: 300 000)
@@ -390,7 +390,7 @@ AB_TABLE = {1332: (1, 1), 1124: (1, 1), 800: (5, 3), 676: (5, 3), 570: (7, 3), 4
 
 
 def fds_geom_ab(W, H, a, b, aH=800, aV=666):
-    """FUN_02752074 mit Pixel-Seitenkorrektur a/b (notes/face_image_feed.md 2b), Ganzzahl wie e2.fds_geom."""
+    """FUN_02752074 mit Pixel-Seitenkorrektur a/b (private notes 2b), Ganzzahl wie e2.fds_geom."""
     if b < a:
         Wc, Hc = W, H * a // b
     else:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-bench_aniso.py — 1.66 (notes/stage_fd3.md 20): Augensuche mit SIMULIERTER Kamera-Abtastung.
+bench_aniso.py — 1.66 (private notes 20): Augensuche mit SIMULIERTER Kamera-Abtastung.
 
   PYTHONPATH=build/pytools:build/pylib python3 -P tools/fd3/bench_aniso.py [--sets bioid,new0,neg] [--max 2000]
         [--asp 2.3333] [--sp 0,0.025] [--arm 100]

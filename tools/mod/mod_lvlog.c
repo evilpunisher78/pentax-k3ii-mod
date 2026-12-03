@@ -1,5 +1,5 @@
 /*
- * mod_lvlog.c — Blob MLVJ (Stufe 2.22 "lvlog", notes/stage_lvlog.md): Nachfolger von MLVI (2.20, mod_lvdiag.c).
+ * mod_lvlog.c — Blob MLVJ (Stufe 2.22 "lvlog", private notes): Nachfolger von MLVI (2.20, mod_lvdiag.c).
  * Gleiche Hookstellen (HLVF4/HPER2/HETA2/HETB2 = HLVF3/HPER/HETA/HETB mit Ziel MLVJ), gleiches DIAG-0-Verhalten
  * (bitgleich 2.10), dazu:
  *   - Laufzeit-Log: bei LOG=1 und DIAG 1..4 schreibt der GUI-Teil (HPER) je Neuaufbau (~1 s) vier Zeilen mit ALLEN

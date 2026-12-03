@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage14.py — Quelle + Assembler + Selbsttests fuer Stufe 14 "halfpress_diag_focus" (Ver:1.27).
-Stand: Fixrunde nach Review (notes/review_s14_*.md), siehe notes/stage14.md.
+Stand: Fixrunde nach Review (private notes), siehe private notes.
 
 Stufe 14 = Stufe 13 (L13, unveraendert aus build_stage12/13.py) OHNE HS4C/CAVE8B, plus
   CAVE10/HRDY   H-READY in FUN_02317b40 (Hook 0x02317EC8 = 0x113-Pruefung, NACH f3=1, VOR der 0x113-Nachholung):
@@ -43,7 +43,7 @@ SET_WINDOW = True          # CAVEF: CAF-Feld (a660) nach caf+0x24a8.. schreiben 
 VERSION_TXT = b"1.27"      # nur fuer Selbsttests (die Anzeige liest weiterhin 0x02000164, Patch V27A)
 
 # ---------------------------------------------------------------------------
-# Adressen (Capstone-gelesen, Belege notes/stage14.md)
+# Adressen (Capstone-gelesen, Belege private notes)
 # ---------------------------------------------------------------------------
 CAVE_RDY  = 0x02AA1400     # CAVE10  H-READY (FUN_02317b40)
 CAVE_S1M  = 0x02AA1600     # CAVE11  HS1-MF

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-bench_fast.py — 1.60 (notes/stage_fd3.md 17): eye_fast.c (Kopie + billige Suche) gegen eye_locate (1.58: np 9,
+bench_fast.py — 1.60 (private notes 17): eye_fast.c (Kopie + billige Suche) gegen eye_locate (1.58: np 9,
 conf_thr 96) — Genauigkeit UND ARM-Instruktionen je Variante.
 
   PYTHONPATH=build/pytools:build/pylib python3 -P tools/fd3/bench_fast.py --variants 'V1:np=3,iodn=20' ... \

@@ -1,4 +1,4 @@
-/* mod_lvdiag3.ld — Blob MLVO (Stufe 2.32 lvdiag3, notes/stage_lvdiag3.md; mod_lvdiag3.c -DMOD_SW) @0x02B36000, Hooks HLVF8/HPER7/HETA7/HETB7/HFWI5/HSTI. */
+/* mod_lvdiag3.ld — Blob MLVO (Stufe 2.32 lvdiag3, private notes; mod_lvdiag3.c -DMOD_SW) @0x02B36000, Hooks HLVF8/HPER7/HETA7/HETB7/HFWI5/HSTI. */
 ENTRY(lvd_entry)
 mod_cfg_int  = 0x02AF2408;   /* MODC2-Sprungtabelle +8 */
 mod_cfg_str  = 0x02AF240C;   /* MODC2-Sprungtabelle +0xC */

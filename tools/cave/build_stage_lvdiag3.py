@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_stage_lvdiag3.py — Stufe 2.32 "lvdiag3" (notes/stage_lvdiag3.md): Diagnose-Stufe fuer die Lichtermessung, Basis 2.30,
+build_stage_lvdiag3.py — Stufe 2.32 "lvdiag3" (private notes): Diagnose-Stufe fuer die Lichtermessung, Basis 2.30,
 Rueckweg 2.33. Blob MLVO = tools/mod/mod_lvdiag3.c (-DMOD_SW) @0x02B36000 statt MLVN, Hooks HLVF8/HPER7/HETA7/HETB7/HFWI5 an
 den 2.30-Stellen + HSTI 0x025A8C7C (StoreImage, RAW-Schleife, bl FUN_02784e38). Image 2.32 = s230 mit MLVO statt MLVN.
 

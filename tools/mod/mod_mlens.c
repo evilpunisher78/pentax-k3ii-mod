@@ -1,7 +1,7 @@
 /*
- * mod_mlens.c — Blob MLAP (Stufe 2.56 "mlens", notes/stage_mlens.md) @0x02B4C000.
+ * mod_mlens.c — Blob MLAP (Stufe 2.56 "mlens", private notes) @0x02B4C000.
  * Manuelle Objektive ohne A-Kontakte (Arbeitsblende): Mehrfeldmessung waehlbar + Blende per hinterem Einstellrad fuer
- * Statusbild/Live View/EXIF. Machbarkeit: notes/feas_mlens_metering.md, notes/feas_mlens_aperture_ui.md.
+ * Statusbild/Live View/EXIF. Machbarkeit: private notes, private notes.
  *
  * Schalter: Setting 0x2AD Bit 6 (MSW_MAPV, C5 Seite 2 Zeile 7 "M LENS APERTURE"). Aus -> jeder Hook fuehrt exakt den
  * Originalbefehl/-weg aus. "Aktiv" = Schalter an && Objektivtyp (Item 1, FUN_026f5038) <= 2 && Belichtungsmodus

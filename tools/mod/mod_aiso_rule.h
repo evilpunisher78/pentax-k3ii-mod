@@ -3,7 +3,7 @@
  *   MAISO (tools/mod/mod_aiso.c, Stufe 2.02: Wirkung im AE-Task) und
  *   MALBL (tools/mod/mod_aisolbl.c, Stufe 2.06: Anzeige im AUTO-ISO-Dialog des Statusbilds).
  * Beide Blobs uebersetzen denselben Quelltext -> die REGEL-ERKENNUNG (FW / 1/N / kXF, AISO = 0) ist identisch.
- * Die Zahlen koennen abweichen (review_aisolbl N1, notes/stage_aisolbl.md 1): MAISO kappt auf die AE-Grenzen, entscheidet
+ * Die Zahlen koennen abweichen (review_aisolbl N1, private notes 1): MAISO kappt auf die AE-Grenzen, entscheidet
  * "ohne Brennweitendaten" ueber Merker statt Objektivtyp und rechnet mit dem FLcode statt mm.
  * Aus mod_aiso.c herausgezogen (2.06); MAISO bleibt bytegleich (build_stage_aisolbl.py prueft das gegen apply_patch).
  *

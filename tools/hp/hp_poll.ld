@@ -1,4 +1,4 @@
-/* hp_poll.ld — Blob HPDC2 (Stufe 1.80, notes/stage_hppoll.md): tools/hp/hp_hooks.c mit -DHP_POLL, Cave 0x02AA2000
+/* hp_poll.ld — Blob HPDC2 (Stufe 1.80, private notes): tools/hp/hp_hooks.c mit -DHP_POLL, Cave 0x02AA2000
  * (Slot von HPDC). Wie hp_hooks.ld, zusaetzlich die zwei Firmware-Ziele der Poll-Aktion. */
 ENTRY(hpd_entry)
 fw_get_otm  = 0x024C4768;   /* tk_get_otm-Stub (svc #6) */

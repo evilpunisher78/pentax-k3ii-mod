@@ -1,5 +1,5 @@
 /*
- * eye_grp.c — Stufe fd3 1.68 (notes/stage_fd3.md 21): Augensuche mit mehreren STARTGRUPPEN auf der anisotropen Kopie
+ * eye_grp.c — Stufe fd3 1.68 (private notes 21): Augensuche mit mehreren STARTGRUPPEN auf der anisotropen Kopie
  * (eye_aniso.c, unveraendert eingebunden; FD3CA bleibt bytegleich).
  *
  * Anlass (Body 1.66): Die Augen liegen relativ zur AHFD-Box der Kamera systematisch anders als in der Emulator-Konvention

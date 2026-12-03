@@ -1,6 +1,6 @@
 /*
- * mod_sw.h — Schalter der eigenen Stufen auf C5 Seite 2 ("6", Stufe 2.30, notes/stage_c5p2.md).
- * Setting 0x2AD (global, nicht gebankt, ROM-Default 0, mitgesichert; notes/feas_lensprofiles.md), Bit gesetzt = AN,
+ * mod_sw.h — Schalter der eigenen Stufen auf C5 Seite 2 ("6", Stufe 2.30, private notes).
+ * Setting 0x2AD (global, nicht gebankt, ROM-Default 0, mitgesichert; private notes), Bit gesetzt = AN,
  * Ausnahme MSW_INV (Auto-ISO-Zeit: gesetzt = AUS, damit nach dem Flash wie 2.28 inkl. SR-Brennweite; review_c5p2 M3).
  * Bit 7 merkt sich nur die angezeigte C5-Seite (tools/c5/c5_menu3.c, C5_PAGE2).
  * Lesen ueber FUN_026f1a50(cam, id): fuer IDs >= 0x180 ignoriert FUN_02701ef4 den Slot (global).

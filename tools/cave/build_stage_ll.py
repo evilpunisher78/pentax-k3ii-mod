@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_ll.py — Stufe 2.10 (Rueckweg 2.11): Lastsenkung der eigenen Augensuche (fd3) auf Basis 2.08.
-Notiz: notes/stage_fd3.md Abschnitt 27.
+Notiz: private notes Abschnitt 27.
 
   FD3CL  C-Blob 0x02AAD000 (Slot wie FD3CM; tools/fd3/fd3_glue.c -DFD3_LL=1 auf den FD3CN-Schaltern + -DFD3_RAM=1):
          Producer wie FD3CN (1.72, nahes Auge bei Yaw), dazu

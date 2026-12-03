@@ -1,5 +1,5 @@
 /*
- * eye_locate.c — fd3 (1): beide Augen direkt aus der Gesichtsbox (notes/fd3_eye_locate_track.md).
+ * eye_locate.c — fd3 (1): beide Augen direkt aus der Gesichtsbox (private notes).
  *
  * Gelerntes Modell (tools/fd3/train_eyes.py, MUCT): Kaskade aus Regressionsbaeumen mit Pixelvergleichen,
  * Tests relativ zum aktuellen Augenpaar (u = halber Augenabstandsvektor -> Massstab und Neigung ohne

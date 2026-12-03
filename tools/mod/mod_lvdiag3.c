@@ -1,5 +1,5 @@
 /*
- * mod_lvdiag3.c — Blob MLVO (Stufe 2.32 "lvdiag3", notes/stage_lvdiag3.md) = MLVN (2.30, mod_lvmeter.c -DMOD_SW) + Diagnose
+ * mod_lvdiag3.c — Blob MLVO (Stufe 2.32 "lvdiag3", private notes) = MLVN (2.30, mod_lvmeter.c -DMOD_SW) + Diagnose
  * fuer die Lichtermessung, nur mit DIAG = 1 in D:\MODCFG.INI (ohne DIAG/ohne INI: Verhalten wie 2.30):
  *   - Periodik A/I/L/F wie 2.24/2.30, dazu Zeile C: LV-Gains g_R/g_B ([AE+0x10]+0x5c/+0x62) und R/Gr/Gb/B/Y des hellsten
  *     Rasterblocks aus der Blockquelle [AE+4] (nur gelesen; lc_update unveraendert).

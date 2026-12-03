@@ -1,5 +1,5 @@
 /*
- * eye_aniso.c — Stufe fd3 1.66 (notes/stage_fd3.md 20): Kopie + Suche wie eye_fast.c (1.60), aber mit GETRENNTEN
+ * eye_aniso.c — Stufe fd3 1.66 (private notes 20): Kopie + Suche wie eye_fast.c (1.60), aber mit GETRENNTEN
  * Schrittweiten sx (Bildspalten je Kopiepixel) und sy (Bildzeilen je Kopiepixel).
  *
  * Anlass (Body 1.64): Der LV-Hauptframe ist anamorph (z. B. 2000 x 570 fuer eine 3:2-Szene, Pixel ~2,33x hoeher als

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build_stage_hpdiag.py — Stufe 1.76 (Rueckweg 1.77): 1.74 + Halbdruck-Diagnose + nummerierte Diagnose-Dateien.
-Notiz: notes/stage_hpdiag.md. KEINE Verhaltensaenderung der Kamera ausser Diagnose.
+Notiz: private notes. KEINE Verhaltensaenderung der Kamera ausser Diagnose.
 
   HPDC   C-Blob 0x02AA2000 (tools/hp/hp_hooks.c): Sprungtabelle +0 Down, +4 Up, +8 Periodik, +0xc op-Senden.
   HDG2   0x02323480  bl CAVED          -> bl HPDC+0   (Down-Handler FUN_02323450; HPDC springt danach nach CAVED)
@@ -43,7 +43,7 @@ MAXSCAN, MAXNUM = 400, 9999
 LIM_HP_INS, LIM_HP_INS_ALLOC, LIM_HP_STK = 900, 9000, 256
 # Stack bei Datei-API-Aufrufen (unter dem Hook-sp): open/close/ready <= FUN_025d671c an derselben Stelle (152 B). write darf
 # tiefer liegen, weil die write-Kette der Firmware flacher ist als die open-Kette (statische Tiefe direkter Aufrufe laut
-# notes/stage_fd3.md 18.3: open 1496 B, write 1272 B): write-Tiefe + 1272 <= 152 + 1496 (am Body mit FD3SC bestaetigt).
+# private notes 18.3: open 1496 B, write 1272 B): write-Tiefe + 1272 <= 152 + 1496 (am Body mit FD3SC bestaetigt).
 CHAIN_OPEN, CHAIN_WRITE = 1496, 1272
 LIM_FS_OPEN, LIM_FS_WRITE = S.FS_DEPTH_FW, 280
 assert LIM_FS_WRITE + CHAIN_WRITE <= LIM_FS_OPEN + CHAIN_OPEN
@@ -480,7 +480,7 @@ def g_busy(s):
 
 
 def g_gate(s, f3b):
-    """Index 0 kein Gate, 1..11 A..K, 12 L, 13 Zeiger. Reihenfolge notes/halfpress_flaky2.md G1..G11."""
+    """Index 0 kein Gate, 1..11 A..K, 12 L, 13 Zeiger. Reihenfolge private notes G1..G11."""
     if s["ok"] != 7:
         return 13
     order = [s["f3"] == 0, s["c14"] == 2, s["c8"] == 4, g_busy(s), s["f0"] == 4, bool(f3b), 1 <= s["c13"] <= 4,
@@ -1139,7 +1139,7 @@ def ref_setstate(m, lvs, num, st, err, now):
 
 
 class FSN:
-    """Testmodell Datei-API (Semantik notes/stage_fd3.md 18.2): open Modus 0 = O_CREAT ohne O_TRUNC, Modus 1 = lesen."""
+    """Testmodell Datei-API (Semantik private notes 18.2): open Modus 0 = O_CREAT ohne O_TRUNC, Modus 1 = lesen."""
     ENOENT = 0x02
 
     def __init__(self, rnd, files=None, ver=b"1.76"):
