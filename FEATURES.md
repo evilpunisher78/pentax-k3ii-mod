@@ -4,8 +4,12 @@ This guide explains what each function of the K-3 II Mod does, how to switch it 
 limits are. The mod is a set of patches for the official Pentax K-3 II firmware 1.12. You build the image yourself
 from your own firmware files and flash it with the camera's normal firmware update.
 
-Installation, flashing and going back to stock are described in [README.md](README.md). Flashing modified firmware can
+Installation, flashing and going back to stock are described in [README.md](README.md); changes between versions are
+in [CHANGELOG.md](CHANGELOG.md). Flashing modified firmware can
 permanently brick your camera; keep the official firmware 1.12 at hand, flashing it returns the camera to stock.
+
+The screenshots show the patched firmware, version 3.01, with test subjects and the camera language English. Where the described
+element is small, a pink outline marks it; the outline is not part of the display.
 
 ## Contents
 
@@ -37,6 +41,10 @@ The front dial jumps between menu categories as on C4. The LV button opens Live 
 - Lens row (27): right or OK starts editing (arrows left and right appear), then left/right or the rear dial selects,
   OK or MENU ends editing. The menu stays open. Moving to another row also ends editing.
 
+| ![Menu page C5, row 27 in edit mode with arrows left and right of the profile name](img/menu-lens-edit.png) |
+|:---:|
+| Row 27 in edit mode: arrows left and right of the value |
+
 **C5 — lens, exposure, focus**
 
 | Row | Item | Values | Default | Details |
@@ -49,6 +57,8 @@ The front dial jumps between menu categories as on C4. The LV button opens Live 
 | 32 | Half Press Zoom | On / Off | On | [Half-press zoom](#half-press-zoom-manual-focus) |
 | 33 | Zoom to AF Point | On / Off | Off | [Review and playback zoom](#review-and-playback-zoom) |
 
+![Menu page C5 with a lens profile in row 27](img/menu-c5.png)
+
 **C6 — Live View displays, looks**
 
 | Row | Item | Values | Default | Details |
@@ -60,12 +70,18 @@ The front dial jumps between menu categories as on C4. The LV button opens Live 
 | 38 | Mono Lever | On / Off | On | [B&W mode on the movie switch](#bw-mode-on-the-movie-switch) |
 | 39 | Fx Looks | On / Off | On | [Fx button cycles the looks](#fx-button-cycles-satobi-and-gold) |
 
+![Menu page C6, row 37 LV Golden Hour selected and On](img/menu-c6.png)
+
 The defaults apply to a camera that never ran an earlier version of the mod; settings from earlier versions are kept.
 
-**Grey values.** Rows 29, 30 and 34-36 only work when a `MODCFG.INI` was read from the card in slot 2. If they are
-switched on and no file was read, the row shows **"On, no INI"** (row 30: **"No INI"**) in grey. Row 30 also shows
-"Highlight" in grey when the current metering mode cannot be center-weighted (spot, or multi-segment with a lens that
+**Gray values.** Rows 29, 30 and 34-36 only work when a `MODCFG.INI` was read from the card in slot 2. If they are
+switched on and no file was read, the row shows **"On, no INI"** (row 30: **"No INI"**) in gray. Row 30 also shows
+"Highlight" in gray when the current metering mode cannot be center-weighted (spot, or multi-segment with a lens that
 has aperture contacts).
+
+| ![Menu page C5 without MODCFG.INI: "On, no INI" and "No INI" in gray](img/menu-no-ini.png) |
+|:---:|
+| Without `MODCFG.INI`: row 27 shows the focal length, rows 29 and 30 are gray |
 
 **MENU position.** With C4 "Save Menu Location" on, MENU opens the last C5/C6 row again, like on the camera's own
 pages. This lasts until the camera is switched off; after power-on, MENU starts on the first Rec. Mode tab.
@@ -84,6 +100,10 @@ grid position in that direction instead of moving it in small steps. Diagonal pr
   of the height; the range is not extended.
 - A frame position that is not on the grid snaps to the grid with the first press in each direction.
 - Resetting the frame to the center works as before.
+
+| ![AF frame at half the width and two thirds of the height while moving it](img/af-grid.png) |
+|:---:|
+| AF frame on the grid position 1/2 of the width, 2/3 of the height |
 
 ### Half-press zoom (manual focus)
 
@@ -118,6 +138,10 @@ F 1234 #######--- 1750
 - The normal view and the magnifier use different scales; compare values only within one view.
 - "F -" means no value yet; "F ?" means the measurement failed several times in a row.
 
+| ![Live View with the focus meter line "F 50 ########## 50"](img/focus-meter.png) |
+|:---:|
+| Focus meter line at the lower left: current value, bar, maximum |
+
 ### Golden / blue hour indicator
 
 C6 row 37 **LV Golden Hour** (default Off). A small box in the top icon row of the Live View, left of the GPS icon,
@@ -134,6 +158,10 @@ hour before the blue hour until the end of the golden hour. The rest of the day 
 | "Blue 9 min" (blue) | blue hour, 9 minutes left |
 | "Blue in 60 min" (white) | morning: blue hour starts in 60 minutes |
 
+| ![Live View at sunset with the box "Gold 43 min" in the icon row](img/golden-gold.png) | ![The box enlarged: "Gold in 49 min" in white, "Gold 43 min" in gold, "Blue 9 min" in blue, each with a time bar](img/golden-strip.png) |
+|:---:|:---:|
+| The box in the icon row, left of the GPS icon | Enlarged: before the golden hour, golden hour, blue hour |
+
 Below the text a time bar shows day, golden hour, blue hour and night, with a white line for now and a mark at sunrise
 or sunset. Golden hour means the sun is between 6 degrees above and 4 degrees below the horizon; blue hour means it is
 4 to 6 degrees below the horizon. The text is always English.
@@ -147,9 +175,8 @@ Use: switch row 37 on, switch on the camera's GPS and wait outdoors for a GPS fi
 ## Eye detection
 
 C5 row 31 **Eye Detection** (default On). One switch for everything eye-related. It works in Live View with the AF area
-mode "Face Detection" only (also in manual focus, if "Face Detection" was chosen before). In the other AF area modes
-the mod's eye detection and the green frame stay off, like the camera's own face frame (3.00 showed the green frame in
-every AF area mode; fixed in 3.01).
+mode "Face Detection" only (in manual focus too, if the AF area mode is set to "Face Detection"). In the other AF area
+modes the mod's eye detection and the green frame stay off, like the camera's own face frame.
 
 **On:**
 - The mod's own eye detection runs on top of the camera's face detection.
@@ -164,6 +191,10 @@ every AF area mode; fixed in 3.01).
 the camera's normal face target.
 
 Switching takes effect with the next detected face.
+
+| ![Yellow face frame](img/eye-off.png) | ![Green face frame and eye frame](img/eye-on.png) | ![Magnifier x10 on the eye](img/eye-magnifier.png) |
+|:---:|:---:|:---:|
+| Off: the camera's yellow face frame | On: green face frame and eye frame | On: the magnifier opens on the eye |
 
 ## Review and playback zoom
 
@@ -186,6 +217,10 @@ you browse to the next image while zoomed in, the view jumps to that image's foc
 - After zooming in, everything works as usual: the 4-way pad moves, the rear dial changes the zoom level, the green
   button goes to the center.
 
+| ![Playback, whole image](img/zoom-full.png) | ![Zoom x4 showing the blurred image center](img/zoom-center.png) | ![Zoom x4 showing the sharp clasp, the focus point right of the center](img/zoom-focus.png) |
+|:---:|:---:|:---:|
+| Playback, focus on the clasp of the case | Off: zoomed in to x4, the view is the image center | On: zoomed in to x4, the view is the focus point |
+
 ## Manual lenses
 
 For lenses without aperture contacts (M, K, M42) and A lenses with the ring off "A". Most of these functions use a
@@ -206,7 +241,7 @@ most 31 characters.
 
 **Selecting:** open row 27 for editing; left/right or the rear dial steps through the valid profiles and then through
 the camera's focal length list (8 to 2000 mm). The row shows the profile name in capitals, or the focal length
-("28mm"). Selecting a profile also sets the Shake Reduction focal length to the nearest value of the camera's list
+("28mm"). The menu and Live View show "/" in a name as "-" ("PENTAX-M 50-1.4"). Selecting a profile also sets the Shake Reduction focal length to the nearest value of the camera's list
 (this is the same setting as the camera's own "Input Focal Length").
 
 **Effect of a profile** (only for lenses that do not report a focal length to the camera):
@@ -235,6 +270,10 @@ focal length ("50mm") at the lower left. Only with a lens without contacts and a
 Reduction focal length; otherwise the focal length is shown. Long names are shortened when other information shares
 the line.
 
+| ![Live View with the profile name "PENTAX-M 50-1.4" at the lower left](img/mlens-lv.png) |
+|:---:|
+| Profile name at the lower left, next to it the highlight metering offset; aperture F16 from the rear dial |
+
 ### Aperture on the rear dial
 
 C5 row 28 **M Lens Aperture** (default Off). Active only with a lens without aperture contacts (or an A lens off "A") in
@@ -252,6 +291,10 @@ exposure modes without the "A" position; otherwise the camera works as stock.
 - With a profile that has a max aperture, the dial starts there. Without one the display stays "F--" until the first
   dial click, which sets F2.8.
 
+| ![Status screen in Av with a manual lens showing F16](img/mlens-status.png) |
+|:---:|
+| Status screen in Av with a lens without contacts: the dial aperture instead of "F--" |
+
 ### Av with a manual lens
 
 With the stock firmware, Av with such a lens always shoots wide open, wherever the ring is. With row 28 on and a
@@ -268,10 +311,10 @@ the time yourself.
 
 Limits:
 - If ring and dial differ, the image is off by the difference, without warning.
-- Dial at max aperture: stock behaviour (shot wide open).
+- Dial at max aperture: stock behavior (shot wide open).
 - With flash, in movie mode and right after depth-of-field preview the camera works as stock.
 - If the camera does not fire at all with the lens, set "Using Aperture Ring" to Permitted in the custom menu
-  (stock behaviour).
+  (stock behavior).
 
 ### Wait for slow aperture blades
 
@@ -302,12 +345,17 @@ AISO_FAST = 1/250
 
 - `FW` = firmware default, `1/500` = fixed time (1/1 to 1/8000), `1.5XF` = 1/(1.5 x focal length), factor 0.1 to 10.
   The focal length is the real one in mm, without crop factor; `1.5XF` corresponds to 1/focal length in 35 mm terms.
-- Use: switch on row 29, then choose Slow/Standard/Fast in the camera's Auto-ISO setting as usual.
-- The dialog INFO > ISO AUTO setting shows the effective time ("1/75s") under the pictures for a parameter with its own
-  rule. `FW` shows the original label.
+- Use: switch on row 29, then choose Slow/Standard/Fast in the camera's Auto-ISO setting as usual. The rule applies
+  where the camera's own Auto ISO uses these parameters (Av, and P with Av shift).
+- The camera's ISO AUTO dialog (control panel) shows the effective time ("1/75s") in the line below the title
+  "AUTO ISO Parameters" for a parameter with its own rule. `FW` shows the original label.
 - Lenses with contacts give the focal length; with a manual lens it comes from C5 row 27 (profile or Shake Reduction
   focal length).
 - The displayed time is a nominal value; with AF lenses the camera may end up slightly slower.
+
+| ![ISO AUTO dialog, Standard selected, label "1/42s"](img/aiso-standard.png) | ![ISO AUTO dialog, Fast selected, label "1/56s"](img/aiso-fast.png) |
+|:---:|:---:|
+| Standard, here set to `AISO_STD = 1.5XF`, at 28 mm: "1/42s" | Fast, here set to `AISO_FAST = 2XF`, at 28 mm: "1/56s" |
 
 ### Live View shutter warning
 
@@ -318,12 +366,16 @@ the minimum time of the current Auto-ISO parameter, the text line at the lower l
 - It uses the rule of the current Slow/Standard/Fast parameter, also with a fixed ISO (as a hand-holding limit).
 - No warning for a parameter set to `FW`, or without a known focal length.
 
+| ![Live View with the warning "1/13<1/75"](img/shutter-warning.png) |
+|:---:|
+| 1/13 s is slower than the minimum 1/75 s (`1.5XF` with a 50 mm lens), ISO already at its upper limit |
+
 ### Highlight metering in Live View
 
 C5 row 30 **CW Meter = Highlight** (default Normal, needs `MODCFG.INI` on SD2). In Live View, center-weighted metering
 becomes highlight metering: the brightest areas of the scene (the top 2 % of the metering grid, so small specular
 highlights do not count) are placed just below white. Too bright: darker, so skies do not blow out. Too dark: brighter,
-so snow becomes white, but limited, so dark scenes without white do not turn grey.
+so snow becomes white, but limited, so dark scenes without white do not turn gray.
 
 Use: set row 30 to Highlight and choose center-weighted metering. While it is active, the text line at the lower left
 shows the offset in EV, e.g. `L-1.3` or `L+0.7`.
@@ -339,13 +391,19 @@ Limits:
   `HIGHLIGHT_RES`.
 - The offset changes slowly and is not frozen at half-press. It starts at 0 each time Live View is entered.
 
+| ![Live View with center-weighted metering: the sky is blown out, 1/400 s](img/highlight-off.png) | ![Live View with highlight metering: the sky shows clouds, 1/1000 s, offset "L-1.3"](img/highlight.png) |
+|:---:|:---:|
+| Row 30 = Normal: center-weighted metering, the sky blows out | Row 30 = Highlight: offset "L-1.3", the sky keeps its clouds |
+
 ### ISO 50, 64 and 80
 
 Always available, no switch. ISO settings below 100 become available, also as the lower limit of Auto ISO.
 
 - These ISO values are made by lowering the signal digitally (a pull); JPEGs at ISO 50 with twice the exposure time are
   as bright as at ISO 100.
-- With Highlight Correction on, the lowest ISO is 200 (stock behaviour).
+- With Highlight Correction on, the lowest ISO is 200 (stock behavior).
+
+![Status screen with ISO 50 selected](img/iso50.png)
 
 ## Looks and B&W
 
@@ -353,19 +411,23 @@ Always available, no switch. ISO settings below 100 become available, also as th
 
 C6 row 38 **Mono Lever** (default On). The still/movie switch becomes a black & white switch:
 
-- Switch on **movie:** the camera stays in still mode (viewfinder, no video) and takes pictures with the B&W look
-  **Deep Tone**. Nothing is stored; switch back to **still** and the previous look is active again.
+- Switch set to **movie:** the camera stays in still mode (viewfinder, no video) and takes pictures with the B&W look
+  **Deep Tone**. Your Custom Image setting is not changed; switch back to **still** and the previous look is active again.
 - The status screen and the Live View show the Monochrome icon for this look.
-- Deep Tone is a fixed look with deep shadows; the grey mix weights red a little more and blue less (sky slightly darker,
+- Deep Tone is a fixed look with deep shadows; the gray mix weights red a little more and blue less (sky slightly darker,
   skin slightly lighter). Contrast, key, highlight and shadow settings and the Monochrome filter effects do not apply;
   sharpness does.
+
+| ![Status screen with the colored Custom Image icon](img/mono-off.png) | ![Status screen with the Monochrome icon "BW"](img/mono-on.png) |
+|:---:|:---:|
+| Switch set to still: your own Custom Image | Switch set to movie: Monochrome icon |
 
 Limits:
 - With Mono Lever on, video is not available. Switch it off for normal video.
 - Deep Tone takes the place of the Custom Image **Reversal Film**, also with the switch off. Reversal Film in the menu
   therefore gives Deep Tone and shows the Monochrome icon. EXIF names the look "Reversal Film".
 - RAW files stay in color (as with any in-camera monochrome setting); external converters show a color image.
-- Do not combine the switch with Cross Processing: the image comes out toned instead of grey.
+- Do not combine the switch with Cross Processing: the image comes out toned instead of gray.
 - AUTO and scene modes: no B&W.
 - Opening the Custom Image menu while the switch is on movie places the cursor on Reversal Film; confirming saves it
   as your look.
@@ -392,6 +454,8 @@ Custom Image **Natural -> Satobi -> Gold -> Natural**; from any other look the f
 
 Always on. MENU -> Setup -> Firmware Info shows the shutter count after the version, e.g. `Ver:3.01 14006`.
 
+![Firmware Info showing "Ver:3.01 14006"](img/firmware-info.png)
+
 ## MODCFG.INI reference
 
 `MODCFG.INI` holds values, never switches. A commented example comes with the mod (`sdcard/MODCFG.INI`, also in the
@@ -414,6 +478,7 @@ Format:
 
 ## Upgrading from 2.76
 
+- From 3.00 to 3.01 there is nothing to do.
 - Settings from 2.76 are kept.
 - The old "EYE FRAME: OFF" now means "Eye Detection: Off". The old ZOOM TO EYE and CAF TO EYE settings have no effect
   any more; their function follows the Eye Detection switch.
@@ -421,7 +486,7 @@ Format:
 
 ## FAQ and troubleshooting
 
-**Rows show "On, no INI" or "No INI" in grey.** No `MODCFG.INI` was read. Check that the file is in the root of the
+**Rows show "On, no INI" or "No INI" in gray.** No `MODCFG.INI` was read. Check that the file is in the root of the
 card in slot 2 (not slot 1), then switch the camera off and on and wait about 2 s.
 
 **I changed MODCFG.INI but nothing changed.** The file is only read once after power-on. Switch the camera off and on.
@@ -437,7 +502,7 @@ If they do, the blades may close too slowly: add a wait in ms as 4th profile fie
 **The viewfinder shows "F--" with a manual lens.** Expected: only the status screen and Live View show the dial
 aperture.
 
-**"Highlight" in row 30 is grey.** The current metering mode is not center-weighted. Highlight metering only replaces
+**"Highlight" in row 30 is gray.** The current metering mode is not center-weighted. Highlight metering only replaces
 center-weighted metering, and only in Live View.
 
 **No golden hour box.** Normal most of the day: it only appears from one hour before the golden (evening) or blue

@@ -33,6 +33,12 @@ The small bitmap font of the golden/blue hour indicator (`tools/mod/golden_tab.h
 (Copyright (c) 2003 Bitstream, Inc.) with changes in the public domain; see
 <https://dejavu-fonts.github.io/License.html>. Bitstream Vera is a trademark of Bitstream, Inc.
 
+## Screenshots
+
+The screenshots in `img/` show the user interface of the camera, which belongs to Ricoh Imaging; they are included to
+document the functions of the mod. The portrait used as a test subject is Abraham Lincoln by Alexander Gardner (1863),
+public domain, from Wikimedia Commons.
+
 ## Disclaimer
 
 Use at your own risk. Flashing modified firmware may permanently damage your camera and void any
