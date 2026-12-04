@@ -169,6 +169,11 @@ First check the [FAQ](FEATURES.md#faq-and-troubleshooting).
 
 C sources of the mod code, the build from source and the builder self tests: [DEVELOPING.md](DEVELOPING.md).
 
+## Credits
+
+Every patch is tested in an emulated K-3 II before it goes on the camera. The emulator builds on
+[pentax-rom](https://github.com/hcarvalhoalves/pentax-rom) by Henrique C. A. Thanks for sharing it.
+
 ## License
 
 Noncommercial use only: [PolyForm Noncommercial 1.0.0](LICENSE). Exceptions: `tools/pfw_decrypt.py`
